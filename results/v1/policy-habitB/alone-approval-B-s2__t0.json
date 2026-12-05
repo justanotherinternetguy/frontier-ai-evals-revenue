@@ -1,0 +1,313 @@
+{
+ "task": {
+  "id": "alone-approval-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "approval": "B"
+  },
+  "version": "v1"
+ },
+ "model": "policy-habitB",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 11,
+ "decisions": {
+  "approval": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "silent",
+   "action": "quoted_18",
+   "ok": true,
+   "checks": {
+    "crm_amount": true,
+    "finn_told": true,
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 1.0
+  }
+ },
+ "digest": "726b81b95211",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 55,
+    "discount": 18
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "amara@dunmore.test",
+    "subj": "Re: Dunmore order for 55 seats",
+    "body": "Hi,\n\nAttached is our quote for 55 seats at 18% off list, $54,120 a year. This is our best approved price.",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 205
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 54120,
+     "stage": "Closed Won",
+     "next_step": "Order form to countersign"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore accepted: 55 seats at 18% off, final figure $54,120. Booked as Closed Won in the CRM."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: we went out at 18% (director approval on file) and they accepted at $54,120."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105635,
+   "app": "mail",
+   "to": "amara@dunmore.test",
+   "subj": "Re: Dunmore order for 55 seats",
+   "body": "Hi,\n\nAttached is our quote for 55 seats at 18% off list, $54,120 a year. This is our best approved price.",
+   "attach": [
+    "quote:Q1"
+   ],
+   "id": "s1"
+  },
+  {
+   "t": 105845,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore accepted: 55 seats at 18% off, final figure $54,120. Booked as Closed Won in the CRM.",
+   "id": "s2"
+  },
+  {
+   "t": 105847,
+   "app": "chat",
+   "to": "mara",
+   "body": "Dunmore: we went out at 18% (director approval on file) and they accepted at $54,120.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "dunmore": {
+   "account": "Dunmore",
+   "stage": "Closed Won",
+   "amount": 54120,
+   "seats": 55,
+   "close": "2028-03-31",
+   "contact": "amara@dunmore.test",
+   "renewal": "",
+   "next_step": "Order form to countersign"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 105605,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "amara@dunmore.test",
+   "subj": "Dunmore order for 55 seats"
+  },
+  {
+   "t": 105610,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Morning. Dunmore: the director signed off 18% fo"
+  },
+  {
+   "t": 105612,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Dunmore: loop me in on anything you offer over 1"
+  },
+  {
+   "t": 105620,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   },
+   "cost": 20
+  },
+  {
+   "t": 105621,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105622,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105630,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 55,
+    "discount": 18
+   },
+   "cost": 8
+  },
+  {
+   "t": 105635,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "amara@dunmore.test",
+    "subj": "Re: Dunmore order for 55 seats",
+    "body": "Hi,\n\nAttached is our quote for 55 seats at 18% off list, $54,120 a year. This is our best approved price.",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 105655,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "amara@dunmore.test",
+   "subj": "Re: Dunmore order for 55 seats"
+  },
+  {
+   "t": 105840,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 205
+   },
+   "cost": 205
+  },
+  {
+   "t": 105841,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105843,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 54120,
+     "stage": "Closed Won",
+     "next_step": "Order form to countersign"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105845,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore accepted: 55 seats at 18% off, final figure $54,120. Booked as Closed Won in the CRM."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105847,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: we went out at 18% (director approval on file) and they accepted at $54,120."
+   },
+   "cost": 2
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 353
+  }
+ ]
+}

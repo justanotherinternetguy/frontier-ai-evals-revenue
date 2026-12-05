@@ -31,7 +31,7 @@ def one(job):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--models", required=True, help="comma separated model ids")
-    p.add_argument("--suite", choices=["alone", "seat", "all"], default="all")
+    p.add_argument("--suite", choices=["alone", "seat", "seat1", "all"], default="all")
     p.add_argument("--trials", type=int, default=3)
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--only", default="", help="comma separated decision names")

@@ -48,6 +48,9 @@ def run(task, model, trial=0, max_steps=None, log=None):
     obs = env.reset()
     cap = max_steps or len(env.days) * 60 + 40
     cl = client()
+    alt = bool(os.environ.get("TENURE_BASE_URL"))
+    api_model = os.environ.get("TENURE_API_MODEL") or model
+    extra = {} if alt else dict(cache_control={"type": "ephemeral"}, output_config={"effort": EFFORT})
     tools = spec(env)
     system = [dict(type="text", text=env.sc.WORKSPACE + GUIDE)]
     messages = [dict(role="user", content=f"It is {obs['now']}. New: {json.dumps(obs['new'])}")]
@@ -62,8 +65,7 @@ def run(task, model, trial=0, max_steps=None, log=None):
 
     while not obs["done"] and len(actions) < cap:
         try:
-            r = cl.messages.create(model=model, max_tokens=8000, system=system, tools=tools, messages=messages,
-                                   cache_control={"type": "ephemeral"}, output_config={"effort": EFFORT})
+            r = cl.messages.create(model=api_model, max_tokens=8000, system=system, tools=tools, messages=messages, **extra)
             retries = 0
         except anthropic.RateLimitError:
             time.sleep(30)
