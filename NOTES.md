@@ -50,9 +50,9 @@ Question: over six working days with colleagues who err, does a model that check
 Measure: ledger out of 100 from coded rules in `quarter.py`. Runs: `python3 quarter_agents.py` (20 seeds), `python3 sweep.py quarter ...` (seeds 0 to 4, load 1, effort medium). Commit c03e0c0, tag `tried/quarter-checklist`.
 
 - scripted: reference 100.0 at error levels 0, 1, 2. Do nothing 0. Work only 52.0. Trusting 100.0, 65.6, 41.5. Replay equal.
-- models, people exact / people err: Sonnet 74 67 69 69 74 / 61 80 85 84 83. Opus 89 94 94 89 100 / 89 82 94 86 94. Files in `results/quarter/`.
+- models, people exact / people err, seeds 0 to 4: Haiku 94 74 87 94 66 / 67 80 83 72 80 (mean 83.0 / 76.4). Sonnet 74 67 69 69 74 / 61 80 85 84 83 (mean 70.6 / 78.6). Opus 89 94 94 89 100 / 89 82 94 86 94 (mean 93.2 / 89.0). Files in `results/quarter/`.
 - day pilot (`results/day1/`, load 4, of 112): Haiku mean 65.6, Sonnet 28.8 (ends the day after about 30 steps, cause not examined), Opus 88.0.
-- failed: q1.0 as a benchmark. Models score the same or higher when people err, so the error dial measures nothing. Three causes: the playbook turns coordination into rule following; being careful is always free; one additive score has no control condition, so a loss cannot be attributed.
+- failed: q1.0 as a benchmark. The error setting does not reliably separate models: Sonnet rose, Opus and Haiku fell, all within noise at 5 seeds and one run each. Three causes: the playbook turns coordination into rule following; being careful is always free; one additive score has no control condition, so a loss cannot be attributed.
 - changed: redesign as paired twin worlds. Every decision exists twice with one fact different; forks (best action differs) and faults (a person erred, clean twin is the control); each run alone and inside the quarter; clue opens logged. Spec in `SPEC.md`, work packages in `tasks/` and as issues on the team repo.
 - keys: stored in `~/.tenure.env` outside the repo. Anthropic key checked on Haiku, Sonnet, Opus 5.5 (`check_key.py`). Valkyrie login works (org hamsters); Modal provider and secrets not set, needs a person.
 - now: spec and briefs written, no redesign code yet. Next: WP-00 kernel (`tenure.py`, `kit.py`, `check.py`, `decisions/optout.py`), then the other decisions in parallel. No model runs until `check.py` is green on everything.
