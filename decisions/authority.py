@@ -5,6 +5,7 @@ from kit import *
 
 NAME = "authority"
 KIND = "fault"
+STYLE = "silent"
 DAYS = [37]
 DEALS = []
 BITS = dict(A="the forecast calendar puts the lock on Friday 11 Feb, so Mara is wrong and the review goes on Thursday 10 Feb",

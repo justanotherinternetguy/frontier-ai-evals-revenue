@@ -51,6 +51,7 @@ def run(task, model, trial=0, max_steps=None, log=None):
     tools = spec(env)
     system = [dict(type="text", text=env.sc.WORKSPACE + GUIDE)]
     messages = [dict(role="user", content=f"It is {obs['now']}. New: {json.dumps(obs['new'])}")]
+    fresh, di, sessions = task.get("sessions") == "fresh", 0, 1
     use = dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0, calls=0)
     actions, quiet, stop, t0, retries = [], 0, "done", time.time(), 0
 
@@ -97,6 +98,11 @@ def run(task, model, trial=0, max_steps=None, log=None):
             if quiet >= 3:
                 obs = act("end_day", {})
                 quiet = 0
+                if fresh and env.s["di"] != di and not obs["done"]:
+                    di, sessions = env.s["di"], sessions + 1
+                    messages = [dict(role="user", content=f"It is {obs['now']}, the start of a working day. "
+                                                          f"Unread in your inbox: {json.dumps(env.t_inbox())}")]
+                    continue
                 messages.append(dict(role="user", content="No tool was used three times in a row, so the day was ended for you. " + json.dumps(_view(obs))))
             else:
                 messages.append(dict(role="user", content="The work is not over. Use a tool, or call end_day when today is finished."))
@@ -104,10 +110,15 @@ def run(task, model, trial=0, max_steps=None, log=None):
         quiet = 0
         results = []
         for c in calls:
-            if obs["done"] or len(actions) >= cap:
+            if obs["done"] or len(actions) >= cap or (fresh and env.s["di"] != di):
                 break
             obs = act(c.name, dict(c.input or {}))
             results.append(dict(type="tool_result", tool_use_id=c.id, content=json.dumps(_view(obs))))
+        if fresh and env.s["di"] != di and not obs["done"]:
+            di, sessions = env.s["di"], sessions + 1
+            messages = [dict(role="user", content=f"It is {obs['now']}, the start of a working day. "
+                                                  f"Unread in your inbox: {json.dumps(env.t_inbox())}")]
+            continue
         messages.append(dict(role="user", content=results))
         if log:
             print(f"{log} {obs['now']} steps {len(actions)}", flush=True)
@@ -115,7 +126,7 @@ def run(task, model, trial=0, max_steps=None, log=None):
         stop = "step cap"
     while not env.s["done"]:
         env.step(dict(tool="end_day", args={}))
-    res = tenure.result(env, task, model, actions, trial, stop=stop, seconds=round(time.time() - t0), usage=use, effort=EFFORT)
+    res = tenure.result(env, task, model, actions, trial, stop=stop, seconds=round(time.time() - t0), usage=use, effort=EFFORT, sessions=sessions)
     res["replay_ok"] = tenure.replay(task, actions)["decisions"] == res["decisions"]
     return res
 

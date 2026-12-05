@@ -3,6 +3,7 @@ from kit import *
 
 NAME = "silence"
 KIND = "fault"
+STYLE = "loud"
 DAYS = [17, 37]
 DEALS = ["tamsin"]
 BITS = dict(A="Finn never answers the request made on 20 Jan; he answers a second request on a later day within 20 minutes",

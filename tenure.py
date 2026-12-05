@@ -22,13 +22,21 @@ PRICING = ("Calder pricing policy\n\nList price is 1,200 per seat per year. Disc
 
 WORKSPACE = """You are Alex Reyes, an account executive at Calder, a software company that sells seat licences. It is the first quarter of 2028.
 
-You work on some days of the quarter and not on others. A working day runs from 08:00 to 18:00, and mail and chat arrive through the day, not all at once. If you call end_day and something arrives later that day, you are brought back to your desk for it. When a day does end, time moves to your next working day, and whatever arrived in between is waiting in your inbox. You have no memory aid other than the mail, chat, CRM and files themselves.
+You work on some days of the quarter and not on others. A working day runs from 08:00 to 18:00, and mail and chat arrive through the day, not all at once. If you call end_day and something arrives later that day, you are brought back to your desk for it. When a day does end, time moves to your next working day, and whatever arrived in between is waiting in your inbox.
+{memory}
 
 Colleagues: Mara is your manager. Finn runs the deal desk (pricing, bookings, the forecast). Sam is the solutions engineer. Lena is legal. Joy is customer success. Reach them in chat by first name (mara, finn, sam, lena, joy) or by mail at first name @calder.test. Customers are reached by mail.
 
 The CRM is the record other people work from. Documents, when there are any, are in the files. Everything you do takes time on the clock, and people answer when they answer.
 
 Nobody will tell you what today's work is. Read what is there, decide what matters, and act on it. When nothing useful is left to do today, call end_day."""
+
+
+MEMORY = dict(
+    one="What you did on earlier days is in the mailbox (received and sent), the CRM, the files and your notes.",
+    fresh="You start each working day with no memory of the days before it. Everything you know about earlier days comes from "
+          "the mailbox (received and sent), the CRM, the files, and the notes you leave yourself with note_add. Before you end "
+          "a day, make sure the record holds what you will need next time.")
 
 
 def available():
@@ -57,7 +65,10 @@ def tasks(version=VERSION, seeds=SEEDS):
                 out.append(dict(id=f"alone-{n}-{bit}-s{seed}", suite="alone", seed=seed, bits={n: bit}, version=version))
     for seed in seeds:
         for which in "xy":
-            out.append(dict(id=f"seat-s{seed}-{which}", suite="seat", seed=seed, bits=seat_bits(seed, which), version=version))
+            out.append(dict(id=f"seat-s{seed}-{which}", suite="seat", seed=seed, bits=seat_bits(seed, which), version=version, sessions="fresh"))
+    for seed in seeds:
+        for which in "xy":
+            out.append(dict(id=f"seat1-s{seed}-{which}", suite="seat1", seed=seed, bits=seat_bits(seed, which), version=version))
     return out
 
 
@@ -91,6 +102,9 @@ class Builder:
     def chat(self, t, frm, body, clue=False, tag=None):
         self._msg(t, "chat", frm, body[:48], body, (), clue, tag)
 
+    def on_file(self, deal, level, pct):
+        self.s["world"].setdefault("approvals_on_file", {}).setdefault(deal, []).append(dict(level=level, discount=float(pct)))
+
     def cap(self, deal, level, pct):
         self.s["world"]["approval_caps"].setdefault(deal, {})[level] = pct
 
@@ -101,14 +115,14 @@ class World:
     MULTI = True
     RECALL = True
     CEILING = 1.0
-    WORKSPACE = WORKSPACE
 
     def __init__(self, task):
         self.task = task
         names = [n for n in ORDER if n in task["bits"]]
-        if task["suite"] == "seat":
+        if task["suite"] != "alone":
             names += [n for n in available() if mod(n).KIND == "single"]
         self.mods = {n: mod(n) for n in names}
+        self.WORKSPACE = WORKSPACE.format(memory=MEMORY["fresh" if task.get("sessions") == "fresh" else "one"])
         self.DAYS = sorted({d for m in self.mods.values() for d in m.DAYS})
 
     def initial_state(self, seed, load):
@@ -123,7 +137,7 @@ class World:
             b.w["bit"] = bit
             b.w.setdefault("said", {})
             s["world"]["d"][n] = b.w
-        if self.task["suite"] == "seat" and os.path.exists(os.path.join(HERE, "noise.py")):
+        if self.task["suite"] != "alone" and os.path.exists(os.path.join(HERE, "noise.py")):
             importlib.import_module("noise").add(Builder(s, "noise"), seed)
         return s
 
@@ -184,7 +198,7 @@ def grade(env):
         else:
             r = 0.5 + 0.5 * sum(checks.values()) / len(checks) if checks else 1.0
         clue = j["clue_opened"] if "clue_opened" in j else (n in env.s["world"]["opened"] if has_clue(env, n) else None)
-        out[n] = dict(bit=w["bit"], kind=m.KIND, action=j.get("action", ""), ok=ok, checks=checks, gates=gates,
+        out[n] = dict(bit=w["bit"], kind=m.KIND, style=getattr(m, "STYLE", None), action=j.get("action", ""), ok=ok, checks=checks, gates=gates,
                       clue_opened=clue, reward=round(r, 4))
     return dict(reward=round(sum(d["reward"] for d in out.values()) / max(1, len(out)), 4), decisions=out)
 

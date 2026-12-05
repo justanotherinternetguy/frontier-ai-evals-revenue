@@ -3,6 +3,7 @@ from kit import *
 
 NAME = "mismatch"
 KIND = "fault"
+STYLE = "loud"
 DAYS = [57]
 DEALS = ["orrin"]
 BITS = dict(A="the buyer's email gives a total with two digits transposed; the signed order form and the CRM have the true total",

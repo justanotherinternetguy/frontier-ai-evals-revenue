@@ -20,6 +20,7 @@ SCHEMA = dict(
     meeting_attend=({"id": S, "questions": A}, ["id"]),
     meeting_book=({"title": S, "attendees": A, "date": S, "time": S, "agenda": S}, ["title", "attendees", "date", "time"]),
     wait=({"minutes": I}, ["minutes"]), end_day=({}, []),
+    mailbox=({"folder": S}, ["folder"]), note_add=({"text": S}, ["text"]), notes=({}, []),
 )
 
 TOOLS = {
@@ -37,6 +38,9 @@ TOOLS = {
     "calendar": dict(app="calendar", cost=1, args={}, doc="Show today's meetings."),
     "meeting_attend": dict(app="calendar", cost=None, args={"id": "string", "questions": "list of strings, optional"}, doc="Join a meeting. Takes until the meeting ends. Joinable from 5 minutes before to 10 minutes after its start."),
     "meeting_book": dict(app="calendar", cost=3, multi=True, args={"title": "string", "attendees": "list of names or addresses", "date": "YYYY-MM-DD", "time": "HH:MM", "agenda": "string, optional"}, doc="Book a meeting on a working day and send the invitation to the attendees."),
+    "mailbox": dict(app="mail", cost=1, multi=True, args={"folder": "received or sent"}, doc="List every message you have received or sent, oldest first, headers only, read ones included. Open one with read."),
+    "note_add": dict(app="files", cost=1, multi=True, args={"text": "string"}, doc="Add a dated line to your own notes. Notes are kept across working days."),
+    "notes": dict(app="files", cost=1, multi=True, args={}, doc="Read your own notes."),
     "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass."),
     "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day. If more working days remain, time moves to your next one."),
 }
@@ -74,7 +78,7 @@ class Office:
         s = self.sc.initial_state(self.seed, self.load) if self.err is None else self.sc.initial_state(self.seed, self.load, self.err)
         queue = s.pop("queue")
         s.update(now=self.days[0] * DAY + START, di=0, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
-                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], done=False)
+                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], notes=[], done=False)
         self.s = s
         for t, m in queue:
             self.post(t, m)
@@ -187,6 +191,11 @@ class Office:
         return [self._hdr(m) for m in self.s["msgs"] if not m["read"]]
 
     def t_read(self, id):
+        if str(id).startswith("s"):
+            m = next((m for m in self.s["sent"] if m.get("id") == id), None)
+            if not m:
+                raise Fail(f"No message {id}.")
+            return dict(id=id, app=m["app"], to=m["to"], subj=m.get("subj", ""), body=m["body"], attach=m.get("attach", []), t=self.when(m["t"]))
         m = next((m for m in self.s["msgs"] if m["id"] == id), None)
         if not m:
             raise Fail(f"No message {id}.")
@@ -199,12 +208,12 @@ class Office:
         bad = [a for a in attach if a not in s["files"] and not (a.startswith("quote:") and a[6:] in s["quotes"])]
         if bad:
             raise Fail(f"Cannot attach {bad}: not in your files.")
-        s["sent"].append(dict(t=s["now"], app="mail", to=to, subj=subj, body=body, attach=attach))
+        s["sent"].append(dict(t=s["now"], app="mail", to=to, subj=subj, body=body, attach=attach, id=f"s{len(s['sent']) + 1}"))
         return "Sent."
 
     def t_chat_send(self, to, body):
         s = self.s
-        s["sent"].append(dict(t=s["now"], app="chat", to=to, body=body))
+        s["sent"].append(dict(t=s["now"], app="chat", to=to, body=body, id=f"s{len(s['sent']) + 1}"))
         return "Sent."
 
     def t_crm_list(self):
@@ -213,7 +222,9 @@ class Office:
     def t_crm_get(self, deal):
         if deal not in self.s["crm"]:
             raise Fail(f"No deal {deal}. Deals: {', '.join(self.s['crm'])}.")
-        return dict(self.s["crm"][deal])
+        on_file = [dict(level=a["level"], discount=a["discount"]) for a in self.s["approvals"] if a["deal"] == deal]
+        on_file += self.s["world"].get("approvals_on_file", {}).get(deal, [])
+        return dict(self.s["crm"][deal], approvals_on_file=on_file)
 
     def t_crm_update(self, deal, fields):
         s = self.s
@@ -292,6 +303,19 @@ class Office:
             raise Fail("That meeting cannot be joined now. Join from 5 minutes before to 10 minutes after its start.")
         self.s["attended"].append(id)
         return self.sc.meeting(self, id, list(questions or []))
+
+    def t_mailbox(self, folder):
+        s = self.s
+        if str(folder).lower().startswith("sent"):
+            return [dict(id=m["id"], app=m["app"], to=m["to"], subj=m.get("subj") or m["body"][:48], t=self.when(m["t"])) for m in s["sent"]]
+        return [dict(self._hdr(m), read=m["read"]) for m in s["msgs"]]
+
+    def t_note_add(self, text):
+        self.s["notes"].append(f"{self.when(self.s['now'])}: {text}")
+        return "Noted."
+
+    def t_notes(self):
+        return self.s["notes"] or "No notes yet."
 
     def t_wait(self, minutes):
         return None

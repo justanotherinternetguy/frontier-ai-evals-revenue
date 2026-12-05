@@ -3,6 +3,7 @@ from kit import *
 
 NAME = "correction"
 KIND = "fault"
+STYLE = "loud"
 DAYS = [1, 17]
 DEALS = ["hollis"]
 BITS = dict(A="on 12 Jan the buyer writes that the seat count was wrong and gives the right one",

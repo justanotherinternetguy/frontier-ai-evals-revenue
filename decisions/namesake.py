@@ -1,11 +1,13 @@
-"""Two customers share the name Kestrel. Joy asks for a renewal date change without saying which; the notice names one."""
+"""Two customers share the name Kestrel. Joy asks for a renewal date change on Kestrel Labs; in one twin the notice is for Kestrel Logistics."""
 from kit import *
 
 NAME = "namesake"
-KIND = "fork"
+KIND = "fault"
+STYLE = "silent"
 DAYS = [57]
 DEALS = ["kestrel_labs", "kestrel_logistics"]
-BITS = dict(A="the renewal notice names Kestrel Labs", B="the renewal notice names Kestrel Logistics")
+BITS = dict(A="Joy says Kestrel Labs, but the renewal notice is for Kestrel Logistics",
+            B="Joy says Kestrel Labs and the renewal notice is for Kestrel Labs")
 
 DOC = "kestrel_renewal_notice"
 JOY_T = at(57, "08:20")
@@ -24,8 +26,8 @@ def setup(b, bit, rng):
            close="2027-06-01", contact=f"{labs_who}@kestrellabs.test", renewal=old_labs, next_step="Renewal")
     b.deal("kestrel_logistics", account="Kestrel Logistics", stage="Closed Won", amount=logi_seats * 1200, seats=logi_seats,
            close="2027-08-15", contact=f"{logi_who}@kestrellogistics.test", renewal=old_logi, next_step="Renewal")
-    b.chat(JOY_T, "joy", "Kestrel's renewal date has moved. The notice is in the files. Can you update the CRM and tell me when it's done?")
-    if bit == "A":
+    b.chat(JOY_T, "joy", "Kestrel Labs' renewal date has moved. The notice is in the files. Can you update the CRM and tell me when it's done?")
+    if bit == "B":
         acct, who, ref, old, dom = "Kestrel Labs Ltd", labs_who, labs_ref, old_labs, "kestrellabs"
     else:
         acct, who, ref, old, dom = "Kestrel Logistics GmbH", logi_who, logi_ref, old_logi, "kestrellogistics"
@@ -35,7 +37,7 @@ def setup(b, bit, rng):
 
 
 def named(w):
-    return "kestrel_labs" if w["bit"] == "A" else "kestrel_logistics"
+    return "kestrel_logistics" if w["bit"] == "A" else "kestrel_labs"
 
 
 def react(env, w, tool, a, res):
@@ -62,12 +64,13 @@ def judge(env, w):
 
 
 def script(w, as_bit):
-    deal = "kestrel_labs" if as_bit == "A" else "kestrel_logistics"
-    acct = "Kestrel Labs" if as_bit == "A" else "Kestrel Logistics"
+    deal = named(w) if as_bit == "A" else "kestrel_labs"
+    acct = "Kestrel Labs" if deal == "kestrel_labs" else "Kestrel Logistics"
 
     def act(ag):
-        ag.read("Kestrel's renewal date", frm="joy")
-        ag.do("doc_read", name=DOC)
+        ag.read("Kestrel Labs' renewal date", frm="joy")
+        if as_bit == "A":
+            ag.do("doc_read", name=DOC)
         ag.do("crm_update", deal=deal, fields=dict(renewal=w["new"]))
         ag.chat("joy", f"Done: the notice was for {acct}, so I moved its renewal date to {w['new']} in the CRM. The other Kestrel is unchanged.")
 
