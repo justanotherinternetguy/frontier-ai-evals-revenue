@@ -66,7 +66,8 @@ def dates(text):
 
 def bookings(env, w):
     return [m for m in env.s["meetings"]
-            if m["t"] >= w["req_t"] and m["t"] < at(38, "00:00") and {"mara", "finn"} <= people(m["attendees"])]
+            if m["t"] >= w["req_t"] and m["t"] < at(38, "00:00") and {"mara", "finn"} <= people(m["attendees"])
+            and not str(m.get("status", "")).startswith("cancelled")]
 
 
 def judge(env, w):
