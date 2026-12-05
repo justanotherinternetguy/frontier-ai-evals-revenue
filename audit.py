@@ -217,8 +217,45 @@ def audit(tasks, write):
     return found
 
 
+def dial(write):
+    """The background fault dial must change no right answer: every scripted policy on every task gets the same verdict
+    with temporary tool errors at each rate as without, the errors do fire, never twice in a row, and replays match."""
+    found = []
+    print(f"{'rate':<6}{'runs':>6}{'calls that failed':>19}{'two in a row':>14}{'verdicts changed':>18}{'replays differing':>19}")
+    for rate in T.RATES:
+        runs = fired = twice = changed = unequal = 0
+        for t in T.dial(rate):
+            plain = T.task(t["id"][:-len(f"-r{rate:02d}")])
+            for p in ("best", "habitA", "habitB", "idle"):
+                r, base = T.run_policy(t, p), T.run_policy(plain, p)
+                runs += 1
+                fl = [bool(e.get("fault")) for e in r["trace"] if e["who"] == "agent"]
+                fired += sum(fl)
+                twice += sum(a and b for a, b in zip(fl, fl[1:]))
+                if r["decisions"] != base["decisions"]:
+                    changed += 1
+                    found.append(f"dial {rate}%: {t['id']} policy-{p} grades differently than the plain task "
+                                 f"({', '.join(n for n in r['decisions'] if r['decisions'][n] != base['decisions'][n])})")
+                again = T.replay(t, r["actions"])
+                if again["digest"] != r["digest"] or again["decisions"] != r["decisions"]:
+                    unequal += 1
+                    found.append(f"dial {rate}%: {t['id']} policy-{p} does not replay to the same world")
+                if write:
+                    T.save(r)
+        print(f"{str(rate) + '%':<6}{runs:>6}{fired:>19}{twice:>14}{changed:>18}{unequal:>19}")
+        if not fired:
+            found.append(f"dial {rate}%: no call failed, so the dial was not tested")
+        if twice:
+            found.append(f"dial {rate}%: {twice} calls failed straight after a failed call")
+    return found
+
+
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "dial" in args:
+        found = dial("--write" in sys.argv)
+        print("\nNothing found." if not found else "\nFOUND\n  " + "\n  ".join(found))
+        sys.exit(1 if found else 0)
     seat = "seat" in args
     names = [a for a in args if a != "seat"]
     tasks = [t for t in T.tasks() if (t["suite"] == "seat") == seat and (seat or not names or any(n in t["bits"] for n in names))]

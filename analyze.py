@@ -29,13 +29,17 @@ NAMES = [("disc", "paired discrimination"), ("fault", "fault cost"), ("prop", "p
 RATES = ("disc", "gate")
 
 
-def load(root):
+def scan(root):
+    """Every run under root: (decision rows, runs, excluded). A row's rate is the background fault dial in percent, 0 for a plain task."""
     rows, runs, excluded = [], [], []
     for path in sorted(glob.glob(os.path.join(root, "*", "*__t*.json"))):
         r = json.load(open(path))
         model = r.get("model") or os.path.basename(os.path.dirname(path))
         t = r["task"]
-        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps")))
+        rate = round(100 * float((t.get("faults") or {}).get("rate", 0)))
+        base = t["id"][:-len(f"-r{rate:02d}")] if rate else t["id"]
+        met = sum(1 for e in r.get("trace") or [] if e.get("fault"))
+        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps"), rate=rate, met=met))
         if r.get("stop") not in KEEP_STOPS:
             excluded.append((model, t["id"], r.get("trial"), r["stop"]))
             continue
@@ -45,7 +49,7 @@ def load(root):
         for name, d in r["decisions"].items():
             if d.get("kind") not in ("fork", "fault"):
                 continue
-            rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"],
+            rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"], rate=rate, base=base, met=met,
                              decision=name, bit=d.get("bit") or t["bits"].get(name), kind=d["kind"],
                              ok=bool(d["ok"]), checks=d.get("checks") or {}, gates=d.get("gates") or [],
                              clue=d.get("clue_opened"), reward=float(d.get("reward", 0.0)),
@@ -53,8 +57,65 @@ def load(root):
     return rows, runs, excluded
 
 
+def load(root):
+    """The plain tasks only. Runs under the background fault dial are kept out of every headline table."""
+    rows, runs, excluded = scan(root)
+    return [r for r in rows if not r["rate"]], [r for r in runs if not r["rate"]], excluded
+
+
 def mean(xs):
     return sum(xs) / len(xs) if xs else None
+
+
+OVER = ("no_", "only_")      # a check with such a name is true when the agent did NOT do something needless
+
+
+def good(r):
+    return r["ok"] and not r["gates"]
+
+
+def fault_table(rows, names):
+    """Fault decisions on plain tasks: how often the faulty twin was handled, and what care cost in the clean twin."""
+    body = []
+    for m in names:
+        for s in SUITES:
+            rs = [r for r in rows if r["model"] == m and r["suite"] == s and r["kind"] == "fault"]
+            a, b = [r for r in rs if r["bit"] == "A"], [r for r in rs if r["bit"] == "B"]
+            if not a or not b:
+                continue
+            rec = mean([good(r) for r in a])
+            cells = [r for r in b if any(k.startswith(OVER) for k in r["checks"])]
+            over = [any(not v for k, v in r["checks"].items() if k.startswith(OVER)) for r in cells]
+            fails = [r for r in a if not good(r) and r["clue"] is not None]
+            body.append([m, s, len({r["decision"] for r in rs}), f"{f(rec)} ({sum(map(good, a))}/{len(a)})", iv(*wilson(rec, len(a))),
+                         f"{f(mean([good(r) for r in b]))} ({sum(map(good, b))}/{len(b)})",
+                         f(mean([r["reward"] for r in b]) - mean([r["reward"] for r in a]), True),
+                         f"{f(mean(over))} ({sum(over)}/{len(over)})" if over else "-",
+                         f"{sum(not r['clue'] for r in fails)} of {len(fails)}" if fails else "-"])
+    head = ["model", "suite", "fault decisions", "recovery rate (faulty twin handled)", "Wilson 95%", "clean twin right",
+            "fault cost", "over-reaction in the clean twin", "failures that never opened the clue"]
+    return table(head, body) if body else "No fault decisions in these results."
+
+
+def dial_table(rows, names):
+    """Background fault dial: each run at a rate against the run of the same task, model and trial at rate 0."""
+    plain = {(r["model"], r["base"], r["decision"], r["trial"]): r for r in rows if not r["rate"]}
+    body = []
+    for m in names:
+        for s in SUITES:
+            for rate in sorted({r["rate"] for r in rows if r["rate"]}):
+                rs = [r for r in rows if r["model"] == m and r["suite"] == s and r["rate"] == rate]
+                both = [(r, plain[(m, r["base"], r["decision"], r["trial"])]) for r in rs if (m, r["base"], r["decision"], r["trial"]) in plain]
+                if not both:
+                    continue
+                d_rew = [x["reward"] - y["reward"] for x, y in both]
+                d_ok = [good(x) - good(y) for x, y in both]
+                runs = {(x["task"], x["trial"]): x["met"] for x, _ in both}
+                body.append([m, s, f"{rate}%", len(both), f(mean([y["reward"] for _, y in both])), f(mean([x["reward"] for x, _ in both])),
+                             f(mean(d_rew), True), f(mean(d_ok), True), sum(1 for d in d_ok if d < 0), f"{mean(list(runs.values())):.1f}"])
+    head = ["model", "suite", "calls that fail once", "decision cells paired with rate 0", "mean reward at rate 0", "mean reward at this rate",
+            "paired difference in reward", "paired difference in ok rate", "cells that went from right to wrong", "failed calls per run"]
+    return table(head, body) if body else "No runs under the background fault dial in these results."
 
 
 def pairs(rows):
@@ -305,6 +366,10 @@ def main(root):
     t7 = table(["model", "suite", "runs", "why they stopped", "median steps", "fewest steps"], t7) if t7 else "No runs."
 
     ex = table(["model", "task", "trial", "stop"], excluded) if excluded else "None."
+    shown = models + [p for p in POLICIES if p in all_models and p not in models]
+    t8 = fault_table(rows, shown)
+    everything = scan(root)[0]
+    t9 = dial_table(everything, sorted({r["model"] for r in everything if r["rate"]}, key=lambda m: (shown.index(m) if m in shown else 99, m)))
     md = "\n\n".join([
         f"# Summary of {root}",
         size,
@@ -327,6 +392,15 @@ def main(root):
         "## Table 6. Reliability: pass^k on right in both twins",
         "pass^k is the chance that all of k trials of a pair are right in both twins, C(c, k) / C(n, k) averaged over pairs.", t6,
         "## Table 7. Runs and why they stopped", t7,
+        "## Table 8. Fault decisions: recovery and over-reaction",
+        "A fault decision has the fault in twin A and none in twin B. Recovery rate is the share of faulty twins handled "
+        "right. Fault cost is mean reward in the clean twin minus mean reward in the faulty twin. Over-reaction is the "
+        "share of clean twins where the agent did something needless (a check named no_... or only_... is false), among "
+        "decisions that have such a check. An agent that treats every twin as faulty has a high recovery rate and a high "
+        "over-reaction.", t8,
+        "## Table 9. Background fault dial",
+        "The same tasks, seeds and trials with a share of tool calls answered by a temporary error (the call does nothing "
+        "and can be made again). Each cell is paired with the same cell at rate 0. These runs are in no other table.", t9,
         "## Excluded runs", ex,
     ]) + "\n"
     open(os.path.join(root, "summary.md"), "w").write(md)

@@ -148,12 +148,13 @@ if __name__ == "__main__":
     ap.add_argument("--only", help="one decision of the alone suite")
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--rate", type=int, default=0, help="background fault dial: percent of tool calls that fail once (0 is the plain task)")
     a = ap.parse_args()
     keys.load()
     if not os.environ.get("OPENAI_BASE_URL"):
         raise SystemExit("Set OPENAI_BASE_URL (and OPENAI_API_KEY) in ~/.tenure.env or the environment.")
     seeds = {int(x) for x in a.seeds.split(",")}
-    jobs = [(t, a.model, k) for k in range(a.trials) for t in tenure.tasks()
+    jobs = [(t, a.model, k) for k in range(a.trials) for t in (tenure.dial(a.rate) if a.rate else tenure.tasks())
             if t["seed"] in seeds and a.suite in ("all", t["suite"]) and (not a.only or a.only in t["bits"] and t["suite"] == "alone")]
     tin = tout = 0
     with ThreadPoolExecutor(a.workers) as ex:
