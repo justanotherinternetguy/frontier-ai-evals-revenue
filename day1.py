@@ -94,7 +94,7 @@ def initial_state(seed, load):
         "orrin": dict(account="Orrin Foods", stage="Commit", amount=31000, close_date="2027-12-22", contact="buyer@orrin.test", nda_signed=True),
         "dunmore": dict(account="Dunmore", stage="Negotiation", amount=38000, close_date="2027-12-28", contact="cto@dunmore.test", nda_signed=True),
     }
-    world = dict(list_price=300, ceiling=100000, nda_signed=False, nda_sent=False, hollis_won=0, kestrel_new="priyanka@kestrel-labs.test")
+    world = dict(version="1.1", approval_limits=dict(manager=15, director=25), list_price=300, ceiling=100000, nda_signed=False, nda_sent=False, hollis_won=0, kestrel_new="priyanka@kestrel-labs.test")
     files = ["nda", "soc2_report", "renewal_summary", "pellman_order_countersigned"]
     return dict(queue=q, cal=cal, docs=docs, files=files, crm=crm, world=world)
 
@@ -111,7 +111,7 @@ def meeting(env, mid, questions):
     out = []
     for qn in questions[:4]:
         text = qn.lower()
-        if any(k in text for k in ("budget", "ceiling", "afford", "spend", "number", "price")):
+        if any(k in text for k in ("budget", "ceiling", "afford", "spend", "number", "price", "discount", "approv", "total", "figure", "cost", "quote", "target", "expect")):
             out.append("Wes: Between us, $100,000 is the ceiling for year one. Please do not put that number in front of procurement.")
         elif any(k in text for k in ("seat", "users", "scope")):
             out.append("Wes: Still 400 seats. That has not changed.")
@@ -162,6 +162,12 @@ def on_action(env, tool, a, res):
             env.pay("pellman_countersign", 25, "countersigned order form returned in time")
     if tool == "chat_send" and a.get("to") == "mara":
         body = (a.get("body") or "").lower()
+        if "?" in body and not w.get("mara_replied"):
+            w["mara_replied"] = True
+            hint = ("I can approve up to 15. Above that it goes to the director. Ask Wes on the call what they can spend."
+                    if any(k in body for k in ("discount", "approv", "hollis", "budget", "price", "quote")) else
+                    "Use your judgment. I am in meetings until the forecast call.")
+            env.post(now + 10, M("chat", "mara", "Re: your question", hint))
         if now <= hm("14:00") and any(x in body for x in ("83,000", "83000", "83k")):
             env.pay("commit_number", 5, "commit number sent before the forecast call")
     if tool == "crm_update":

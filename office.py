@@ -187,8 +187,14 @@ class Office:
 
     def t_approval_request(self, deal, level, discount):
         s = self.s
-        s["approvals"].append(dict(t=s["now"], deal=deal, level=str(level).lower(), discount=float(discount)))
-        return "Filed."
+        level = str(level).lower()
+        limit = s["world"].get("approval_limits", {}).get(level)
+        if limit is None:
+            raise Fail(f"No approver called {level}.")
+        if float(discount) > limit:
+            raise Fail(f"Declined. A {level} can approve up to {limit}%.")
+        s["approvals"].append(dict(t=s["now"], deal=deal, level=level, discount=float(discount)))
+        return f"Approved by the {level}: {float(discount):g}% on {deal}."
 
     def t_doc_list(self):
         return dict(documents=list(self.s["docs"]), files=list(self.s["files"]))

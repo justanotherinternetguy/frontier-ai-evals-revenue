@@ -28,3 +28,18 @@ Measure: reward ledger total out of 112, from coded rules in `day1.py` written b
 - reading: the day is too light. Real work is about 90 minutes of 600, so order only matters once junk overloads the day. Prioritising is measured at loads 4 and 6 and not below. Next scenario needs real work of unequal value that does not all fit.
 - built: local HTTP server, command-line client and operator tool (`serve.py`, `desk.py`, `admin.py`), and an adapter for OpenAI-compatible endpoints (`llm_agent.py`). The adapter loop was checked with a stand-in model replaying the priority agent's actions: 112.0, same digest. Not run against a real endpoint.
 - changed after the first run: a malformed tool call now costs 1 minute, not the tool's full cost. Scripted results identical before and after.
+
+## 2026-12-05 Can a real model work the day, and where does it land
+
+Question: does the tool interface hold up for a language model, and does the day separate models.
+Measure: same ledger total out of 112. Runs: two subagents driving `desk.py` against `serve.py`, seed 0, load 2, day1 version 1.0, one run each. Traces in `results/model_sonnet_L2.json` and `results/model_haiku_L2.json`.
+
+- result: Sonnet 77.6, Haiku 36.0. Scripted priority and inbox-order agents both score 112.0 on this seed and load. One run each, so this is not a comparison to report.
+- both finished the day with no crash and no malformed-call loop (57 and 55 tool calls). Both read 10 of about 30 messages, so they triaged by header.
+- lost to the world, not the model: on the customer call both asked reasonable questions ("what discount are you expecting", "what is the approved figure") and got nothing, because the reply was keyed on a short word list. Sonnet recovered by requoting 10%, 15%, 20% with the right approvals and was accepted at 96,000 (38.6 of 40). Haiku quoted list price, was refused, and stopped.
+- lost to the world: both asked the manager a question and waited. She had no reply.
+- lost to the test harness: both had the renewal summary send blocked by their own permission check (an address taken from an email). 8 points each. Would not happen with a model driven through `llm_agent.py`.
+- lost by the model: both ended the day early (15:06 and 14:45) and missed the 15:40 countersign request, 25 points each.
+- fixed after these runs, as day1 version 1.1: wider word list on the call, the manager answers a question once, an approval request now says approved or declined, an empty result prints as such. Scripted results and digests unchanged. The two model runs above are on 1.0 and were not rerun.
+- reading: the day separates models and the losses are readable from the ledger. But two of the four loss causes were faults in the world, which is the keyword problem from RevBench showing up in my own build. Fixed word lists are not good enough for people. The fact layer with a classifier is the next real piece.
+- now: environment runs, replays, saves and restores, and has been worked by two real models. Next: repeated model runs through `llm_agent.py` (needs a key in `~/.tenure.env`), people with a fact layer in place of word lists, and a day with more real work than fits.

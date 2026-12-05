@@ -26,7 +26,7 @@ except ValueError as e:
 obs = call("/step", dict(tool=sys.argv[1], args=args)).get("obs")
 if not obs:
     sys.exit("The office is not running.")
-print(f"[{obs['now']}] " + json.dumps(obs["result"], indent=1))
+print(f"[{obs['now']}] " + ("ok, nothing returned" if obs["result"] is None else json.dumps(obs["result"], indent=1)))
 if obs["new"]:
     print("new since your last action:")
     for h in obs["new"]:
