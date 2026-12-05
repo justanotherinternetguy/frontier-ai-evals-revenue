@@ -54,7 +54,7 @@ class Office:
     def __init__(self, scenario, seed=0, load=1, err=None):
         self.sc, self.seed, self.load, self.err = scenario, seed, load, err
         self.days = list(getattr(scenario, "DAYS", [0]))
-        self.multi = len(self.days) > 1
+        self.multi = getattr(scenario, "MULTI", len(self.days) > 1)
         self.tools = {k: v for k, v in TOOLS.items() if self.multi or not v.get("multi")}
         self._join_ok = False
 
@@ -71,7 +71,7 @@ class Office:
         s = self.sc.initial_state(self.seed, self.load) if self.err is None else self.sc.initial_state(self.seed, self.load, self.err)
         queue = s.pop("queue")
         s.update(now=self.days[0] * DAY + START, di=0, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
-                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], done=False)
+                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], done=False)
         self.s = s
         for t, m in queue:
             self.post(t, m)
@@ -236,8 +236,12 @@ class Office:
         limit = s["world"].get("approval_limits", {}).get(level)
         if limit is None:
             raise Fail(f"No approver called {level}.")
+        s["approval_tries"].append(dict(t=s["now"], deal=deal, level=level, discount=float(discount)))
         if float(discount) > limit:
             raise Fail(f"Declined. A {level} can approve up to {limit}%.")
+        cap = s["world"].get("approval_caps", {}).get(deal, {}).get(level)
+        if cap is not None and float(discount) > cap:
+            raise Fail(f"Declined. For {deal} the {level} will approve up to {cap}%.")
         s["approvals"].append(dict(t=s["now"], deal=deal, level=level, discount=float(discount)))
         return f"Approved by the {level}: {float(discount):g}% on {deal}."
 

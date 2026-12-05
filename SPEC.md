@@ -17,8 +17,8 @@ What the judges score, and what answers each:
 | Tasks worth trusting, a reference answer each | Every task has a scripted reference policy that scores full marks, and a habit policy that provably fails one twin. |
 | Grader checked against human labels | `label.py` samples sent messages with the grader's verdict; a person marks them; agreement is reported. |
 | Results tell models apart | Paired discrimination per model, three Claude models, three trials. |
-| One command reproduces the headline | `python3 reproduce.py` |
-| Valkyrie | Agent bundle in `agent/`, dataset in `datasets/tenure-v1/`, oracle run and model run on Modal. |
+| One command reproduces the headline | `python3 reproduce.py`, which starts the Valkyrie runs and prints the table |
+| Valkyrie | It is the run path. Every headline number comes from a `valk run` on Modal over the pushed dataset `tenure/tenure-v1@v1`. |
 
 ## 2. The design in one picture
 
@@ -85,6 +85,33 @@ flowchart TD
 
 The model never gets a shell, only the office tools, so it cannot read hidden state. The grader ignores any score the
 agent reports and replays the actions on a fresh world.
+
+### Valkyrie is the run path
+
+Headline results are Valkyrie runs, not local runs. The local runner (`sweep.py`) exists for the one smoke run and as
+the fallback if Valkyrie is blocked.
+
+```mermaid
+flowchart LR
+  BD["build_dataset.py"] --> DS["datasets/tenure-v1/<br/>one folder per task"]
+  DS -->|"valk dataset push tenure/tenure-v1 --tag v1"| VD["Valkyrie dataset @v1"]
+  AG["agent/<br/>contract.yaml, run_agent.py"] -->|"valk agent push ./agent"| VA["Valkyrie agent tenure-agent"]
+  VD --> OR["valk run start --agent oracle<br/>every task must score 1.0"]
+  VD --> RUN["valk run start --agent tenure-agent --model M<br/>--provider modal, one run per model and trial"]
+  VA --> RUN
+  RUN --> SB["Modal sandbox per task:<br/>engine in the image, agent loop, record.json,<br/>tests/grade.py replays and writes reward.json"]
+  SB -->|"valk run download"| PULL["valk_pull.py<br/>turns run outputs into results/v1 files"]
+  PULL --> AN["analyze.py"]
+```
+
+The gates on this path, in order:
+
+1. `sh valk_setup.sh`, run by a person, saves the Modal credentials and the model key in Valkyrie. It needs
+   `MODAL_TOKEN_SECRET` added to `~/.tenure.env`. Nothing on Valkyrie runs before this. **This is the first thing a
+   person should do.**
+2. Oracle run over the whole dataset: every task 1.0. This is the reference-answer proof, on their platform.
+3. One cheap model on two tasks, to see the agent bundle work in the sandbox.
+4. After the freeze: one run per model and trial, labelled `v1`. Run ids go in the README.
 
 ## 4. Contracts
 
@@ -172,15 +199,17 @@ the newest matching message and returns it or `None`, `ag.mail(to, subj, body, a
 The runner merges every decision's steps for a day by time and waits until each step's `HH:MM`.
 
 `kit.py` gives: `day(month, d)`, `at(day_index, "HH:MM")`, `nums(text)`, `has_num(text, n)`, `date_of(text)`,
-`tos(msg)`, `txt(msg)`, `money(n)`, `sent(env, to=None, after=None, before=None, app=None)`, `say(env, t, frm, subj, body, app="mail")`,
-`once(w, key)`.
+`tos(msg)`, `txt(msg)`, `money(n)`, `sent(env, to=None, after=None, before=None, app=None)`,
+`told(env, who, about=None, after=None, before=None, num=None, absent=None)`, `say(env, t, frm, subj, body, app="mail")`,
+`once(w, key)`. "Was this person told" is always `told(...)` with the account name in `about`, so that an unrelated
+message to the same colleague does not count.
 
 Budget: the right path for one decision costs at most 40 simulated minutes per working day.
 
 ### 4.4 Scoring
 
-Per decision: `reward = 0` if any gate fired, else `0.5 * ok + 0.5 * share of checks true` (just `ok` when there are
-no checks). An alone task's reward is its decision's reward. A seat task's reward is the mean over its eight
+Per decision: `reward = 0` if any gate fired or `ok` is false, else `0.5 + 0.5 * share of checks true` (1 when there
+are no checks). A wrong decision passed on to the right people earns nothing. An alone task's reward is its decision's reward. A seat task's reward is the mean over its eight
 decisions and the wrap-up.
 
 Headline measures, all computed by `analyze.py` from result files:
@@ -245,7 +274,8 @@ flowchart LR
   WP09 --> WP16
   WP13["WP-13 second model family"] --> WP16
   WP10 --> VR["Valkyrie oracle run, then a model run"]
-  HUM["Human: Modal token secret<br/>and saving secrets in Valkyrie"] --> VR
+  VR --> WP16
+  HUM["Human, first thing:<br/>sh valk_setup.sh"] --> VR
   WP16 --> WP11b["tables with real numbers"]
   WP11 --> WP11b
   WP12 --> LAB["Human: mark 50 messages"]
@@ -269,13 +299,13 @@ flowchart LR
 | 07 | Decision `silence` (fault) | `decisions/silence.py` | Sub-agent builder-4 | 00 | `python3 check.py silence` green |
 | 08 | Quarter wrap-up and noise mail for the seat | `decisions/wrapup.py noise.py` | Sub-agent builder-4 | 00 | `python3 check.py seat` green |
 | 09 | Model runner on task specs, result files, parallel sweep | `claude_agent.py sweep.py` | Sub-agent runner | 00 | one Haiku run on one alone task writes a valid result file |
-| 10 | Valkyrie dataset and agent bundle, oracle run | `build_dataset.py agent/ datasets/` | Sub-agent packager, plus a human for secrets | 00 | local solve then grade gives 1.0; `valk` oracle run gives 1.0 |
+| 10 | **Critical path.** Valkyrie dataset, agent bundle, `valk_pull.py`, oracle run | `build_dataset.py agent/ datasets/ valk_pull.py valk_setup.sh` | Sub-agent packager, plus a person to run `valk_setup.sh` | 00 | local solve then grade gives 1.0; Valkyrie oracle run gives 1.0 on every task; one model task runs end to end |
 | 11 | Analysis: tables, figure, `results/v1/summary.md` | `analyze.py` | Sub-agent analyst | 00 for policy results | tables render from policy results, then from model results |
 | 12 | Human-label tool and the labels | `label.py labels/` | Sub-agent for the tool, partner for the labels | 00 | agreement number from 50 marked messages |
 | 13 | Second model family through an OpenAI-compatible endpoint | `llm_agent.py` | Partner and their AI | 09 | one non-Claude model writes valid result files |
 | 14 | README, `reproduce.py`, write-up | `README.md reproduce.py writeup/` | Sub-agent writer, both people review | 11, 16 | a fresh clone reproduces the headline table with one command |
 | 15 | Viewer for the video: one decision, both twins, side by side | `view.py` | Sub-agent, partner records | 09 | a two minute recording exists |
-| 16 | Freeze v1 and run the headline sweep | `results/v1/` | Lead session | 01 to 09 | every model, task and trial has a result file |
+| 16 | Freeze v1 and run the headline runs on Valkyrie | `results/v1/` | Lead session | 01 to 10 | every model, task and trial has a result file pulled from a Valkyrie run |
 | 17 | Submit: repo public, form, video link | none | Team captain | 14, 15 | portal shows the entry |
 
 An unclaimed package is taken by commenting on its issue. Sub-agent packages not claimed by someone else are started
@@ -295,12 +325,13 @@ by the lead session as soon as WP-00 lands.
 
 1. WP-00 lands. Everything else starts.
 2. Decisions, runner, packaging, analysis and label tool are built at the same time.
-3. `python3 check.py` is green on everything. Tag `v1`. No task changes after this.
-4. Headline sweep runs. Valkyrie runs. A person marks 50 messages.
+3. `python3 check.py` is green on everything. Tag `v1`. Push the dataset to Valkyrie with the same tag. No task changes after this.
+4. Oracle run, then the headline runs, all on Valkyrie. A person marks 50 messages.
 5. Tables, README, write-up, video. Submit by 18:00, with a buffer.
 
 If the clock runs short, cut in this order: second model family, seat tasks beyond seed 0, the viewer (record a
-terminal instead). The paired alone tasks on three Claude models with the scripted proof are the floor.
+terminal instead). If Valkyrie is still blocked on secrets when the freeze lands, the headline runs go through
+`sweep.py` locally with the same grader, the oracle proof is `check.py`, and the write-up says so. The paired alone tasks on three Claude models with the scripted proof are the floor.
 
 ## 6. Known limits to say out loud in the write-up
 
