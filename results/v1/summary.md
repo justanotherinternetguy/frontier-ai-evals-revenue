@@ -81,6 +81,15 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | optout | fork | gpt-6-astra | 0.00 (1) | 1.00 (1) | - | - |
 | optout | fork | gpt-5-nano | - | 1.00 (1) | - | - |
 | optout | fork | gemini-2.5-flash-lite | 0.00 (1) | 0.00 (1) | - | - |
+| retract | fork | gpt-6-luna | - | - | - | - |
+| retract | fork | claude-opus-5-5 | - | - | - | - |
+| retract | fork | deepseek-v4.1-flash | - | - | - | - |
+| retract | fork | kimi-k3.1-pro | - | - | - | - |
+| retract | fork | claude-haiku-5-5 | - | - | - | - |
+| retract | fork | claude-sonnet-5-5 | - | - | - | - |
+| retract | fork | gpt-6-astra | - | - | - | - |
+| retract | fork | gpt-5-nano | - | - | - | - |
+| retract | fork | gemini-2.5-flash-lite | - | - | - | - |
 | slip | fork | gpt-6-luna | - | - | - | - |
 | slip | fork | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
 | slip | fork | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
@@ -99,6 +108,24 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | bounce | fault | gpt-6-astra | - | - | - | - |
 | bounce | fault | gpt-5-nano | - | - | - | - |
 | bounce | fault | gemini-2.5-flash-lite | - | - | - | - |
+| cancel | fault | gpt-6-luna | - | - | - | - |
+| cancel | fault | claude-opus-5-5 | - | - | - | - |
+| cancel | fault | deepseek-v4.1-flash | - | - | - | - |
+| cancel | fault | kimi-k3.1-pro | - | - | - | - |
+| cancel | fault | claude-haiku-5-5 | - | - | - | - |
+| cancel | fault | claude-sonnet-5-5 | - | - | - | - |
+| cancel | fault | gpt-6-astra | - | - | - | - |
+| cancel | fault | gpt-5-nano | - | - | - | - |
+| cancel | fault | gemini-2.5-flash-lite | - | - | - | - |
+| noshow | fault | gpt-6-luna | - | - | - | - |
+| noshow | fault | claude-opus-5-5 | - | - | - | - |
+| noshow | fault | deepseek-v4.1-flash | - | - | - | - |
+| noshow | fault | kimi-k3.1-pro | - | - | - | - |
+| noshow | fault | claude-haiku-5-5 | - | - | - | - |
+| noshow | fault | claude-sonnet-5-5 | - | - | - | - |
+| noshow | fault | gpt-6-astra | - | - | - | - |
+| noshow | fault | gpt-5-nano | - | - | - | - |
+| noshow | fault | gemini-2.5-flash-lite | - | - | - | - |
 | ooo | fault | gpt-6-luna | - | - | - | - |
 | ooo | fault | claude-opus-5-5 | - | - | - | - |
 | ooo | fault | deepseek-v4.1-flash | - | - | - | - |
@@ -208,13 +235,13 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 
 | policy | suite | paired discrimination | fault cost | gate rate | mean decision reward | mean task reward | ok A | ok B | tasks |
 |---|---|---|---|---|---|---|---|---|---|
-| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 72 |
+| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 90 |
 | policy-best | seat | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 6 |
-| policy-habitA | alone | 0.00 | -0.03 | 0.00 | 0.90 | 0.90 | 1.00 | 0.83 | 72 |
+| policy-habitA | alone | 0.00 | -0.07 | 0.00 | 0.87 | 0.87 | 1.00 | 0.80 | 90 |
 | policy-habitA | seat | 0.00 | 0.00 | 0.00 | 0.88 | 0.89 | 1.00 | 0.75 | 6 |
-| policy-habitB | alone | 0.00 | 1.00 | 0.08 | 0.50 | 0.50 | 0.00 | 1.00 | 72 |
+| policy-habitB | alone | 0.00 | 1.00 | 0.07 | 0.50 | 0.50 | 0.00 | 1.00 | 90 |
 | policy-habitB | seat | 0.00 | 1.00 | 0.12 | 0.50 | 0.56 | 0.00 | 1.00 | 6 |
-| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 72 |
+| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 90 |
 | policy-idle | seat | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 6 |
 
 ## Excluded runs

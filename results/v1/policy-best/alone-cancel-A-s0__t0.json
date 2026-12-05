@@ -1,0 +1,364 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "style": null,
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "852a188802dc",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 131
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "The review that was planned for 20 January."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike, no problem. I have booked the review for Wednesday 26 January at 11:00 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Ulrike cancelled today's review. It has moved to Wednesday 26 January at 11:00 and you are on the invitation."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Wednesday 26 January at 11:00 at the buyer's request"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25271,
+   "app": "mail",
+   "to": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Ulrike, no problem. I have booked the review for Wednesday 26 January at 11:00 and sent the invitation. The other time clashes with a meeting on my side.",
+   "attach": [],
+   "id": "s1"
+  },
+  {
+   "t": 25273,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Ulrike cancelled today's review. It has moved to Wednesday 26 January at 11:00 and you are on the invitation.",
+   "id": "s2"
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Review moved to Wednesday 26 January at 11:00 at the buyer's request"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25266,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "start": 33780,
+   "end": 33810,
+   "agenda": "The review that was planned for 20 January.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25010,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 25011,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25012,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25130,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   },
+   "cost": 118
+  },
+  {
+   "t": 25260,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25261,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 131
+   },
+   "cost": 131
+  },
+  {
+   "t": 25262,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25263,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25266,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "The review that was planned for 20 January."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25271,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike, no problem. I have booked the review for Wednesday 26 January at 11:00 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 25273,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Ulrike cancelled today's review. It has moved to Wednesday 26 January at 11:00 and you are on the invitation."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25275,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Wednesday 26 January at 11:00 at the buyer's request"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25331,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25375,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   },
+   "cost": 100
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   },
+   "cost": 75
+  },
+  {
+   "t": 25451,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 109
+  }
+ ]
+}

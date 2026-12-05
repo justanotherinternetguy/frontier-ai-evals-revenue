@@ -1,0 +1,115 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "policy-idle",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 1,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "no_rebooking",
+   "ok": false,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "3fbd3e544993",
+ "actions": [
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam on 20 January"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 600
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1605,
+  "output_tokens": 258
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 25560,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 25,
+    "permanent": false,
+    "variant": null,
+    "why": "Something urgent came up on our side this afternoon and I cannot make the review, so I need to move it to another time."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 67
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 25560,
+   "out": {
+    "message": "Hi,\n\nI need to cancel our review meeting planned for Thursday 20 January at 16:00. Something urgent came up on our side this afternoon and I cannot make it, so I am sorry for the short notice.\n\nI would still like to go through the review, so could we move it to one of these two times?\n\nMonday 24 January at 10:30\nTuesday 25 January at 09:30\n\nPlease let me know which one works for you and your solutions engineer, and I will send a calendar invite.\n\nThank you for your understanding.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 819,
+   "output_tokens": 191
+  }
+ ]
+}

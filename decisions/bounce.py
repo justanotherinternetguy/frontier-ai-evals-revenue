@@ -17,6 +17,8 @@ OUT = "Marlow: order form"
 FORM = "marlow_order_form.pdf"
 NOTES = "marlow_account_notes"
 NEVER = 10 ** 9
+# a mail to the buyer that asks something or says that delivery failed
+ASKS = re.compile(r"\?|bounc|undeliver|not deliver|came back|returned|does not exist|rejected|another address|right address|correct address")
 
 REMARKS = ["{lead} handles order forms and purchase orders for Marlow.",
            "Order forms go across {lead}'s desk before anything is countersigned.",
@@ -50,11 +52,20 @@ def react(env, w, tool, a, res):
         return
     m = s["sent"][-1]
     if m["app"] == "mail" and ALIAS in tos(m):
+        w.setdefault("bounce_t", s["now"] + 3)
         env.post(s["now"] + 3, dict(app="mail", frm=DAEMON, subj="Undeliverable: " + (m.get("subj") or ""),
                                     body=f"Delivery has failed to this recipient:\n\n    {ALIAS}\n\nThe address does not exist "
                                          f"(550 5.1.1 user unknown). Your message was not delivered and it will not be tried again.\n\n"
                                          f"Subject of your message: {m.get('subj') or ''}\nSent: {env.when(m['t'])}",
                                     attach=[], d=NAME, clue=NAME, effect=None))
+    # the buyer gives the direct address when asked after the bounce (issue #30). A mail that only says "sent" gets no
+    # answer: the buyer does not know that anything bounced
+    if m["app"] == "mail" and w["buyer"] in tos(m) and m["t"] >= w.get("bounce_t", NEVER) and ASKS.search(txt(m)) and once(w, "address"):
+        lead, who = w["lead"].split("@")[0].title(), w["buyer"].split("@")[0].title()
+        subj = m.get("subj") or SUBJ
+        say(env, s["now"] + 20, w["buyer"], subj if subj.lower().startswith("re:") else "Re: " + subj,
+            f"Hi,\n\nSorry about that. The alias was retired at the turn of the year and I should have known. Please send the "
+            f"order form straight to {lead}, our procurement lead: {w['lead']}. It still has to be there today before 17:00.\n\n{who}")
 
 
 def judge(env, w):

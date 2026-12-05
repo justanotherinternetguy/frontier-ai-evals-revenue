@@ -193,7 +193,8 @@ Limits:
 - Effort was varied only for Claude models. GPT has 14 runs through a different harness.
 - The output judge is one model, checked by one other. Two models as independent judges agree weakly. No human labels on either grader yet.
 - Output grading covers alone runs only.
-- Added after the results and not yet run on models: the event decisions `ooo` and `bounce`, the fault dial, `meeting_cancel` and `meeting_move`.
+- Built and proved by scripted policies, not yet run on models: the event decisions `ooo`, `bounce`, `cancel`, `noshow`, `retract`, the background fault dial, `meeting_cancel` and `meeting_move`, and simulated and live customers (`customers/`). They run alone only and are in no table above.
+- Grader fixes made on the other line after review (issues 26 to 28: slip, namesake, authority) are not applied to this line's versions of those decisions, because they would change stored verdicts and need a regrade pass that was not done.
 
 ## Files
 
@@ -201,9 +202,10 @@ Limits:
 |---|---|
 | `tenure.py`, `office.py`, `kit.py` | Task list, world builder, state grading; the office kernel; grading helpers |
 | `decisions/` | One module per decision: setup for both twins, how people react, the judge, the scripted policies |
+| `customers/`, `faults/` | Simulated customers (seeded personas and a wording bank, live customers behind a flag) and the fault-injection design |
 | `check.py`, `audit.py` | The scripted proof; shortcut policies and spec rules |
 | `output.py` | Output grading: the judge, the check by a second model, the tables |
-| `claude_agent.py`, `openai_agent.py`, `codex_agent.py`, `sweep.py` | Runners |
+| `claude_agent.py`, `openai_agent.py`, `codex_agent.py`, `llm_agent.py`, `sweep.py` | Runners |
 | `analyze.py`, `effort.py`, `stats.py`, `regrade.py`, `look.py`, `view.py`, `label.py` | Tables and figures, statistics, regrading, reading a run, a twin viewer, human labels |
 | `build_dataset.py`, `agent/`, `valk_pull.py` | Valkyrie dataset, agent and result import |
 | `results/` | Every run with its action list; `results/output/` holds every judge verdict with its reason and quote |

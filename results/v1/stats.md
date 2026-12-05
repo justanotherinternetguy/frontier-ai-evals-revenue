@@ -1,6 +1,6 @@
 # Statistics for results/v1
 
-Models with at least 180 alone runs: claude-opus-5-5, deepseek-v4.1-flash, kimi-k3.1-pro, claude-haiku-5-5, claude-sonnet-5-5. Fork decisions: optout, slip. Fault decisions: approval, authority, booking, correction, handover, mismatch, namesake, silence.
+Models with at least 180 alone runs: claude-opus-5-5, deepseek-v4.1-flash, kimi-k3.1-pro, claude-haiku-5-5, claude-sonnet-5-5. Fork decisions: optout, slip. Fault decisions: approval, authority, booking, correction, handover, mismatch, namesake, silence. Runs under the fault dial and runs with live customers are only in tables 9 and 10.
 
 Every interval is 95%. A unit is a (decision, seed) pair for paired discrimination and fault cost and a (decision, seed, twin) cell for the other measures; trials of a unit are averaged first. The cluster interval resamples whole decisions (2000 resamples, seed 0). The Wilson interval treats units as independent and is the optimistic one. Paired discrimination rests on the fork decisions alone, so with two of them its cluster interval is close to meaningless.
 
@@ -187,6 +187,38 @@ pass^k is the chance that all of k trials of a pair are right in both twins, C(c
 | claude-sonnet-5-5 | alone | 180 | done: 180 | 20 | 9 |
 | claude-sonnet-5-5 | seat | 18 | done: 18 | 178 | 170 |
 | claude-sonnet-5-5 | seat1 | 6 | done: 6 | 153 | 149 |
+
+## Table 8. Fault decisions: recovery and over-reaction
+
+Twin A has the fault, twin B none. Recovery rate is the share of faulty twins handled right. Fault cost is mean reward in the clean twin minus mean reward in the faulty twin. Over-reaction is the share of clean twins where a check named no_... or only_... is false, among decisions that have such a check.
+
+| model | suite | fault decisions | recovery rate (faulty twin handled) | Wilson 95% | clean twin right | fault cost | over-reaction in the clean twin | failures that never opened the clue |
+|---|---|---|---|---|---|---|---|---|
+| claude-opus-5-5 | alone | 8 | 1.00 (72/72) | [0.95, 1.00] | 1.00 (72/72) | +0.01 | - | - |
+| claude-opus-5-5 | seat | 6 | 0.96 (52/54) | [0.87, 0.99] | 1.00 (54/54) | +0.04 | - | 2 of 2 |
+| claude-opus-5-5 | seat1 | 6 | 1.00 (18/18) | [0.82, 1.00] | 1.00 (18/18) | +0.00 | - | - |
+| deepseek-v4.1-flash | alone | 8 | 0.97 (70/72) | [0.90, 0.99] | 1.00 (72/72) | +0.03 | - | 1 of 2 |
+| deepseek-v4.1-flash | seat | 6 | 1.00 (54/54) | [0.93, 1.00] | 0.98 (53/54) | -0.01 | - | - |
+| kimi-k3.1-pro | alone | 8 | 0.97 (70/72) | [0.90, 0.99] | 1.00 (72/72) | +0.03 | - | 0 of 2 |
+| kimi-k3.1-pro | seat | 6 | 1.00 (18/18) | [0.82, 1.00] | 1.00 (18/18) | -0.01 | - | - |
+| claude-haiku-5-5 | alone | 8 | 0.97 (70/72) | [0.90, 0.99] | 0.99 (71/72) | +0.03 | - | 2 of 2 |
+| claude-haiku-5-5 | seat | 6 | 0.96 (52/54) | [0.87, 0.99] | 1.00 (54/54) | +0.05 | - | 0 of 2 |
+| claude-haiku-5-5 | seat1 | 6 | 1.00 (18/18) | [0.82, 1.00] | 1.00 (18/18) | +0.03 | - | - |
+| claude-sonnet-5-5 | alone | 8 | 0.78 (56/72) | [0.67, 0.86] | 1.00 (72/72) | +0.26 | - | 14 of 16 |
+| claude-sonnet-5-5 | seat | 6 | 0.78 (42/54) | [0.65, 0.87] | 0.98 (53/54) | +0.20 | - | 9 of 12 |
+| claude-sonnet-5-5 | seat1 | 6 | 0.94 (17/18) | [0.74, 0.99] | 1.00 (18/18) | +0.06 | - | 0 of 1 |
+
+## Table 9. Background fault dial
+
+Each cell at a rate is paired with the same task, model and trial at rate 0. Policies are included.
+
+No runs under the background fault dial in these results.
+
+## Table 10. Live customers against the seeded bank
+
+Each run with a model playing the customer (ids ending in -live) is paired with the same task, model and trial under the seeded bank. Stand-in customers are never read. Policies are included.
+
+No runs with live customers in these results.
 
 ## Excluded runs
 

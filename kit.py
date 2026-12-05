@@ -119,3 +119,27 @@ def once(w, key):
         return False
     said[key] = True
     return True
+
+
+def year_of(text):
+    """The year a text names, or None."""
+    m = re.search(r"(?<!\d)(20\d\d)(?!\d)", str(text or ""))
+    return int(m.group(1)) if m else None
+
+
+def day_num(text, n):
+    """True when n stands in the text as a number of its own and not as a clock time: 11, 11th, 11 Feb or 2028-02-11,
+    but not 11:00, 10:11 or 11 am."""
+    return bool(re.search(rf"(?<![\d:.,]){int(n)}(?:st|nd|rd|th)?(?![\d:]|[.,]\d|\s*(?:am|pm|a\.m|p\.m|o'clock)\b)", str(text or "").lower()))
+
+
+def where(text, n):
+    """The place in the text where the number n first stands, or None. Reads numbers as nums() does."""
+    for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s?([kK]\b)?", str(text or "")):
+        try:
+            v = float(m.group(1).replace(",", ""))
+        except ValueError:
+            continue
+        if (round(v * 1000) if m.group(2) else round(v)) == int(n):
+            return m.start()
+    return None
