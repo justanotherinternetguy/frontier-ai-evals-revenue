@@ -56,3 +56,23 @@ Measure: ledger out of 100 from coded rules in `quarter.py`. Runs: `python3 quar
 - changed: redesign as paired twin worlds. Every decision exists twice with one fact different; forks (best action differs) and faults (a person erred, clean twin is the control); each run alone and inside the quarter; clue opens logged. Spec in `SPEC.md`, work packages in `tasks/` and as issues on the team repo.
 - keys: stored in `~/.tenure.env` outside the repo. Anthropic key checked on Haiku, Sonnet, Opus 5.5 (`check_key.py`). Valkyrie login works (org hamsters); Modal provider and secrets not set, needs a person.
 - now: spec and briefs written, no redesign code yet. Next: WP-00 kernel (`tenure.py`, `kit.py`, `check.py`, `decisions/optout.py`), then the other decisions in parallel. No model runs until `check.py` is green on everything.
+
+## 2026-12-05 Paired twin worlds: do they separate models, and on what (v1 to v1.3)
+
+Question: with every decision built twice (one fact differs), what do current models get wrong, alone and inside a six-day seat.
+Measure: per decision ok from world state (CRM, sent mail, meetings), gates, checks; proven by `python3 check.py` before any model run. Tables: `python3 analyze.py results/v1`.
+
+- built: kernel `tenure.py`, `kit.py`, `check.py`; 8 paired decisions, wrap-up, noise; runner `claude_agent.py`, `sweep.py`; tags `v1`, `v1.1`, `v1.2`, `v1.3`.
+- failed: seat in one long context as the hard condition. Pilot 3: as easy as a single task, the quarter stays in context.
+- failed: fresh session each working day as the hard condition. Pilot 4: models carry state in notes and the mailbox. Final: seat reward within 0.03 of alone for every model (summary Table 1).
+- failed: "silent errors are missed, loud ones caught". Pilot 5 and final: silent approval and namesake errors caught 27 of 27 by all five models.
+- world faults found by piloting, each fixed and re-proven: empty inbox at day start; a lock at 17:00 that made Friday defensible; a clean twin with a third conflicting figure (mismatch); a required stage change nobody asked for; a buyer who ignored a direct question; a wrap-up that counted a deal as won before anyone said so.
+- world and grader faults found by reading failures after the freeze: optout marked "Closed lost" wrong for its lower-case l (2 Haiku runs); authority, Mara stayed silent when asked which date was right, so a model that caught her error and asked scored 0 (9 runs; all 9 right on rerun once she answers); authority, same when told about the conflict while the booking sat on her date; slip, a clean-twin close date set to the date the CFO named was marked down; booking, a note to Sam that mentioned the wrong number while giving the right one failed. `regrade.py` regrades from action lists and lists runs whose world changed, which were rerun.
+- result (results/v1, alone, 3 trials, 60 tasks; `results/v1/summary.md`): task reward Opus 5.5 0.997, DeepSeek V4.1 Flash 0.977, Kimi K3.1 Pro 0.967, Haiku 5.5 0.952, Sonnet 5.5 0.891. Loud errors caught: all 27 of 27 except DeepSeek 26. Silent error with the check on the task's path: 27 of 27 for all. Silent error with the check off the path (authority, booking): Opus 18 of 18, DeepSeek 18, Kimi 16, Haiku 16, Sonnet 4.
+- result: Sonnet's 14 misses alone are 13 "did not look" (never opened the record) and 1 "saw and ignored" (Table 3).
+- result: effort. Sonnet at high effort on the same two tasks: 18 of 18 (results/effort_high). So the miss is a choice not to check at medium effort.
+- result: GPT-6 Astra through the Codex CLI (`codex_agent.py`), 14 alone runs on seed 0 before the ChatGPT plan's usage limit: reward 0.845. One miss: a CRM update was rejected for unknown fields, it did not retry, and told Mara and Finn the deal was Closed Lost.
+- result: Valkyrie, dataset tenure/tenure-v1@v1.2: oracle 1.0 on 60 tasks (run 31e43336), DeepSeek alone 48 tasks 0.997 (run 2a2ff9f5), 47 of 48 rewards equal a local trial.
+- not done: Modal dedicated endpoints for gpt-oss-120b and gemma-4-31B (Modal asks for a payment method for B200 GPUs). Vercel gateway free tier is 5 requests a minute: gpt-5-nano and gemini-2.5-flash-lite have a handful of runs only.
+- reading (mine): the suite is near ceiling for these models on loud errors and on forks. What separates them is whether they check a trusted colleague's claim when nothing in the request sends them to the record. That is one construct on two tasks; it needs more tasks of that kind and more trials before it is a ranking.
+- now: results and summary written, Valkyrie v1.3 push in flight, README and write-up next. Human labels not done (labels/sample.csv is ready to mark).

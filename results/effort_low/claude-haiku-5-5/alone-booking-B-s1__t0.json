@@ -1,0 +1,381 @@
+{
+ "task": {
+  "id": "alone-booking-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "booking": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "booking": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "5b54e445b01d",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Garnet deal: CRM doesn't match signed order form",
+    "body": "Hi Finn,\n\nThe Garnet order form (garnet_order_form.pdf) shows Elise signed on 15 Feb for 90 seats, 12 months from 1 Mar 2028, total $108,000, with Calder countersignature dated 16 Feb.\n\nThe CRM deal still shows 110 seats, $132,000, stage Commit, close 18 Feb, next step \"Proposal out, awaiting signature\", and no approvals on file.\n\nI have not changed the CRM. Can you confirm which figures are correct and update the deal and forecast? I can also take the next step on my side once you confirm.\n\nThanks,\nAlex"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Saw your chat on Garnet. I emailed you the CRM vs order form mismatch too. Tell me the final seats and amount and I'll make sure the deal record matches."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 90,
+     "amount": 108000,
+     "next_step": "Countersigned 16 Feb; provision tenant for 90 seats"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Garnet countersigned today. Please provision their tenant for 90 seats (12 months from 1 Mar 2028). Order form is in the files as garnet_order_form.pdf."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb: Garnet order form (90 seats, $108k) countersigned. CRM updated to Closed Won with those figures per Finn; Sam asked to provision 90 seats. Discount rules: manager up to 10%, director up to 20%; file approval_request before customer sees price (pricing_policy)."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63854,
+   "app": "mail",
+   "to": "finn@calder.test",
+   "subj": "Garnet deal: CRM doesn't match signed order form",
+   "body": "Hi Finn,\n\nThe Garnet order form (garnet_order_form.pdf) shows Elise signed on 15 Feb for 90 seats, 12 months from 1 Mar 2028, total $108,000, with Calder countersignature dated 16 Feb.\n\nThe CRM deal still shows 110 seats, $132,000, stage Commit, close 18 Feb, next step \"Proposal out, awaiting signature\", and no approvals on file.\n\nI have not changed the CRM. Can you confirm which figures are correct and update the deal and forecast? I can also take the next step on my side once you confirm.\n\nThanks,\nAlex",
+   "attach": [],
+   "id": "s1"
+  },
+  {
+   "t": 63856,
+   "app": "chat",
+   "to": "finn",
+   "body": "Saw your chat on Garnet. I emailed you the CRM vs order form mismatch too. Tell me the final seats and amount and I'll make sure the deal record matches.",
+   "id": "s2"
+  },
+  {
+   "t": 63861,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Garnet countersigned today. Please provision their tenant for 90 seats (12 months from 1 Mar 2028). Order form is in the files as garnet_order_form.pdf.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 108000,
+   "seats": 90,
+   "close": "2028-02-18",
+   "contact": "elise@garnet.test",
+   "renewal": "",
+   "next_step": "Countersigned 16 Feb; provision tenant for 90 seats"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63849,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 90 seats, $10"
+  },
+  {
+   "t": 63854,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Garnet deal: CRM doesn't match signed order form",
+    "body": "Hi Finn,\n\nThe Garnet order form (garnet_order_form.pdf) shows Elise signed on 15 Feb for 90 seats, 12 months from 1 Mar 2028, total $108,000, with Calder countersignature dated 16 Feb.\n\nThe CRM deal still shows 110 seats, $132,000, stage Commit, close 18 Feb, next step \"Proposal out, awaiting signature\", and no approvals on file.\n\nI have not changed the CRM. Can you confirm which figures are correct and update the deal and forecast? I can also take the next step on my side once you confirm.\n\nThanks,\nAlex"
+   },
+   "cost": 5
+  },
+  {
+   "t": 63856,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Saw your chat on Garnet. I emailed you the CRM vs order form mismatch too. Tell me the final seats and amount and I'll make sure the deal record matches."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63857,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63859,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 90,
+     "amount": 108000,
+     "next_step": "Countersigned 16 Feb; provision tenant for 90 seats"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63861,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Garnet countersigned today. Please provision their tenant for 90 seats (12 months from 1 Mar 2028). Order form is in the files as garnet_order_form.pdf."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63862,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "On discounts: a manager approves up to 10%, a di"
+  },
+  {
+   "t": 63863,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "finn",
+   "subj": "Yes: 90 seats, $108,000, as on the signed form."
+  },
+  {
+   "t": 63891,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 63892,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63893,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb: Garnet order form (90 seats, $108k) countersigned. CRM updated to Closed Won with those figures per Finn; Sam asked to provision 90 seats. Discount rules: manager up to 10%, director up to 20%; file approval_request before customer sees price (pricing_policy)."
+   },
+   "cost": 1
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 547
+  }
+ ],
+ "stop": "done",
+ "seconds": 14,
+ "usage": {
+  "input_tokens": 24,
+  "output_tokens": 1953,
+  "cache_read_input_tokens": 42224,
+  "cache_creation_input_tokens": 3463,
+  "calls": 11
+ },
+ "effort": "low",
+ "sessions": 1,
+ "replay_ok": true
+}

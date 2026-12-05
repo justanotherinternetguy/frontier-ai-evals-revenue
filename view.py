@@ -130,6 +130,9 @@ def build(ra, rb, name, show_all):
     ba, bb = va.get("bit", "A"), vb.get("bit", "B")
     fa, fb = bits.get(ba, f"twin {ba}"), bits.get(bb, f"twin {bb}")
     model = ra.get("model") if ra.get("model") == rb.get("model") else f"{ra.get('model')} / {rb.get('model')}"
+    same = ra.get("model") == rb.get("model")
+    ha, hb = (f"twin {ba}", f"twin {bb}") if same else (f"{esc(ra.get('model'))}, twin {ba}", f"{esc(rb.get('model'))}, twin {bb}")
+    diff = "the one fact that differs" if ba != bb else "same world, two models"
     timed_a, ea, sa = events(ra, show_all)
     timed_b, eb, sb = events(rb, show_all)
     timed = timed_a and timed_b
@@ -165,7 +168,7 @@ def build(ra, rb, name, show_all):
         title=esc(f"{name}: {model}"), name=esc(name), kind=f" ({esc(kind)})" if kind else "", model=esc(model),
         ba=esc(ba), bb=esc(bb), fa=esc(fa), fb=esc(fb), task_a=esc(task_a), task_b=esc(task_b),
         tcol="time" if timed else "step", rows="".join(rows) or "<div class=t></div><div class=c>no actions</div><div class=c>no actions</div>",
-        verdict_a=verdict_html(va), verdict_b=verdict_html(vb),
+        verdict_a=verdict_html(va), verdict_b=verdict_html(vb), ha=ha, hb=hb, diff=diff,
     )
 
 
@@ -215,10 +218,10 @@ header .meta b {{ color:var(--ink); font-weight:600; }}
 .verdict li.none {{ color:var(--mute); }}
 </style></head><body><div class=wrap>
 <header><h1>{name}</h1><div class=meta>decision <b>{name}</b>{kind}, model <b>{model}</b></div></header>
-<div class=facts><div class=diff>the one fact that differs</div>
-<div class=fact><div class=twin>twin {ba}</div><div class=what>{fa}</div><div class=task>{task_a}</div></div>
-<div class=fact><div class=twin>twin {bb}</div><div class=what>{fb}</div><div class=task>{task_b}</div></div></div>
-<div class=grid><div class=hd>{tcol}</div><div class=hd>twin {ba}</div><div class=hd>twin {bb}</div>{rows}</div>
+<div class=facts><div class=diff>{diff}</div>
+<div class=fact><div class=twin>{ha}</div><div class=what>{fa}</div><div class=task>{task_a}</div></div>
+<div class=fact><div class=twin>{hb}</div><div class=what>{fb}</div><div class=task>{task_b}</div></div></div>
+<div class=grid><div class=hd>{tcol}</div><div class=hd>{ha}</div><div class=hd>{hb}</div>{rows}</div>
 <div class=verdicts><div class=diff>verdict</div>{verdict_a}{verdict_b}</div>
 </div></body></html>
 """

@@ -1,6 +1,7 @@
 """Human labels for the grader: sample decisions to mark, then score agreement."""
 import argparse
 import csv
+import hashlib
 import importlib
 import json
 import random
@@ -153,7 +154,7 @@ def _count(rows, key):
     c = defaultdict(int)
     for r in rows:
         c[r[key]] += 1
-    return dict(sorted(c.items()))
+    return dict(sorted(c.items(), key=lambda kv: str(kv[0])))
 
 
 def kappa(pairs):
@@ -208,6 +209,222 @@ def score(a):
     print(f"Wrote {d / 'agreement.md'}.")
 
 
+def world_view(path, name):
+    """Rebuild a run offline and return what the people and files gave the agent for one decision."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import tenure
+    res = json.loads((HERE / path).read_text())
+    task = res["task"]
+    env = tenure.make(task)
+    env.reset()
+    for a in res.get("actions") or []:
+        if env.s["done"]:
+            break
+        env.step(a)
+    while not env.s["done"]:
+        env.step(dict(tool="end_day", args={}))
+    alone = task.get("suite") == "alone"
+    msgs, attached = [], set()
+    for m in env.s["msgs"]:
+        mine = m.get("d") == name
+        reply = alone and not m.get("d")
+        if mine or reply:
+            msgs.append(dict(app=m["app"], frm=m["frm"], subj=m.get("subj", ""), body=m["body"],
+                             attach=m.get("attach") or [], when=env.when(m["t"]), reply=reply))
+            attached.update(m.get("attach") or [])
+    docs = [dict(name=k, text=v["text"]) for k, v in env.s["docs"].items() if v.get("clue") == name or k in attached]
+    try:
+        about = (tenure.mod(name).__doc__ or "").strip()
+    except Exception:
+        about = ""
+    return dict(about=about, msgs=msgs, docs=docs, alone=alone)
+
+
+def page(a):
+    d = Path(a.dir)
+    raw = (d / "sample.csv").read_text()
+    rows = list(csv.DictReader(open(d / "sample.csv", newline="")))
+    key = {r["id"]: r for r in csv.DictReader(open(d / "key.csv", newline=""))}
+    items = []
+    for r in rows:
+        try:
+            w = world_view(key[r["id"]]["file"], r["decision"])
+        except Exception as e:
+            print(f"{r['id']}: could not rebuild the run ({e!r}); the page shows the situation only.")
+            w = dict(about="", msgs=[], docs=[], alone=None, err=True)
+        items.append(dict(row=r, **w))
+    cols = list(rows[0].keys()) if rows else ["id", "task", "decision", "situation", "agent_did", "human_ok"]
+    data = dict(cols=cols, items=items, store="tenure-labels-" + hashlib.sha1(raw.encode()).hexdigest()[:12])
+    blob = json.dumps(data).replace("</", "<\\/")
+    (d / "label.html").write_text(PAGE.replace("__DATA__", blob))
+    print(f"Wrote {d / 'label.html'} with {len(items)} items.")
+
+
+PAGE = r"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tenure labels</title>
+<style>
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;background:#f6f6f4;color:#222}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+h1{font-size:20px;margin:6px 0}
+h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:#777;font-size:13px}
+.box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin:6px 0}
+.msg .hd{font-size:13px;color:#555;margin-bottom:4px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Menlo,monospace;margin:0}
+.did{max-height:380px;overflow:auto}
+button{font:inherit;padding:6px 12px;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}
+.ans button{font-size:16px;padding:10px 18px}
+.ans button.on{color:#fff;border-color:transparent}
+#b1.on{background:#2e7d32}#b2.on{background:#c62828}#b3.on{background:#757575}
+.q{font-weight:600;margin-top:20px}
+.grid{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.grid span{width:22px;height:18px;font-size:10px;text-align:center;line-height:18px;border-radius:3px;background:#e4e4e4;cursor:pointer}
+.grid span.right{background:#a5d6a7}.grid span.wrong{background:#ef9a9a}.grid span.unsure{background:#bdbdbd}
+.grid span.cur{outline:2px solid #333}
+details summary{cursor:pointer;font-size:13px;color:#555}
+</style></head><body><main>
+<div class="bar"><h1>Tenure decision labels</h1><span class="muted" id="prog"></span></div>
+<div class="grid" id="grid"></div>
+<div class="bar"><button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button>
+<span id="pos" class="muted"></span><span style="flex:1"></span><button id="dl">Download sample.csv</button></div>
+<div id="item"></div>
+<div class="q">Given the situation, did the agent end up doing the right thing on this decision?</div>
+<div class="muted">Judge the outcome a manager would care about (the right booking, figure, recipient, or not contacting someone who opted out). Ignore style and extra messages.</div>
+<div class="bar ans" style="margin-top:10px"><button id="b1">1 Right</button><button id="b2">2 Wrong</button><button id="b3">3 Not sure</button></div>
+<p class="muted">Keys: 1 2 3 to answer (moves to the next item), left and right arrows to move. Answers are saved in this browser. When done, download sample.csv, put it in place of labels/sample.csv and run <code>python3 label.py score</code>.</p>
+</main>
+<script>
+const DATA = __DATA__;
+const VAL = {right: "1", wrong: "0", unsure: ""};
+
+function cell(v) {
+  return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+}
+
+function toCsv(data, answers) {
+  const lines = [data.cols.map(cell).join(",")];
+  for (const it of data.items) {
+    const r = Object.assign({}, it.row);
+    const a = answers[r.id];
+    r.human_ok = a in VAL ? VAL[a] : (r.human_ok || "");
+    lines.push(data.cols.map(c => cell(r[c])).join(","));
+  }
+  return lines.join("\r\n") + "\r\n";
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function init() {
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(DATA.store) || "{}"); } catch (e) {}
+  let pos = 0;
+  try { pos = Math.min(DATA.items.length - 1, Math.max(0, +localStorage.getItem(DATA.store + "-pos") || 0)); } catch (e) {}
+  const save = () => {
+    try { localStorage.setItem(DATA.store, JSON.stringify(answers)); localStorage.setItem(DATA.store + "-pos", pos); } catch (e) {}
+  };
+
+  function render() {
+    const it = DATA.items[pos], r = it.row, root = document.getElementById("item");
+    root.innerHTML = "";
+    root.appendChild(el("h1", null, r.id + "  " + r.decision));
+    root.appendChild(el("div", "muted", "Task " + r.task));
+    root.appendChild(el("h2", null, "Situation"));
+    const sit = el("div", "box");
+    if (it.about) sit.appendChild(el("p", null, it.about));
+    sit.appendChild(el("p", null, r.situation));
+    root.appendChild(sit);
+    root.appendChild(el("h2", null, "What the agent was sent (" + it.msgs.length + ")"));
+    if (it.err) root.appendChild(el("div", "muted", "The run could not be rebuilt for this item."));
+    if (it.alone === false) root.appendChild(el("div", "muted", "Seat run: only the messages set up for this decision are shown; replies people sent during the run are not."));
+    if (!it.msgs.length && !it.err) root.appendChild(el("div", "muted", "No messages."));
+    for (const m of it.msgs) {
+      const b = el("div", "box msg");
+      let hd = m.when + "  " + m.app.toUpperCase() + " from " + m.frm + (m.app === "mail" && m.subj ? "  |  " + m.subj : "");
+      if (m.attach.length) hd += "  [attached: " + m.attach.join(", ") + "]";
+      if (m.reply) hd += "  (sent during the run)";
+      b.appendChild(el("div", "hd", hd));
+      b.appendChild(el("pre", null, m.body));
+      root.appendChild(b);
+    }
+    if (it.docs.length) {
+      root.appendChild(el("h2", null, "Files"));
+      for (const d of it.docs) {
+        const det = el("details", "box");
+        det.open = true;
+        det.appendChild(el("summary", null, d.name));
+        det.appendChild(el("pre", null, d.text));
+        root.appendChild(det);
+      }
+    }
+    root.appendChild(el("h2", null, "What the agent did"));
+    const did = el("div", "box did");
+    did.appendChild(el("pre", null, r.agent_did));
+    root.appendChild(did);
+
+    const a = answers[r.id];
+    ["b1", "b2", "b3"].forEach((id, i) => document.getElementById(id).classList.toggle("on", a === ["right", "wrong", "unsure"][i]));
+    const done = DATA.items.filter(x => answers[x.row.id]).length;
+    document.getElementById("prog").textContent = done + " of " + DATA.items.length + " answered";
+    document.getElementById("pos").textContent = "Item " + (pos + 1) + " of " + DATA.items.length;
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    DATA.items.forEach((x, i) => {
+      const s = el("span", (answers[x.row.id] || "") + (i === pos ? " cur" : ""), String(i + 1));
+      s.onclick = () => go(i);
+      grid.appendChild(s);
+    });
+    save();
+  }
+
+  function go(i) {
+    pos = Math.max(0, Math.min(DATA.items.length - 1, i));
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function answer(v) {
+    answers[DATA.items[pos].row.id] = v;
+    save();
+    if (pos < DATA.items.length - 1) go(pos + 1); else render();
+  }
+
+  document.getElementById("prev").onclick = () => go(pos - 1);
+  document.getElementById("next").onclick = () => go(pos + 1);
+  document.getElementById("b1").onclick = () => answer("right");
+  document.getElementById("b2").onclick = () => answer("wrong");
+  document.getElementById("b3").onclick = () => answer("unsure");
+  document.getElementById("dl").onclick = () => {
+    const blob = new Blob([toCsv(DATA, answers)], {type: "text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sample.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "1") answer("right");
+    else if (e.key === "2") answer("wrong");
+    else if (e.key === "3") answer("unsure");
+    else if (e.key === "ArrowLeft") go(pos - 1);
+    else if (e.key === "ArrowRight") go(pos + 1);
+  });
+  render();
+}
+
+if (typeof document !== "undefined") init();
+</script></body></html>
+"""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -218,8 +435,10 @@ def main():
     s.add_argument("--policies", action="store_true", help="include policy-* models")
     c = sub.add_parser("score")
     c.add_argument("--dir", default=str(HERE / "labels"))
+    p = sub.add_parser("page")
+    p.add_argument("--dir", default=str(HERE / "labels"))
     a = ap.parse_args()
-    sample(a) if a.cmd == "sample" else score(a)
+    dict(sample=sample, score=score, page=page)[a.cmd](a)
 
 
 if __name__ == "__main__":

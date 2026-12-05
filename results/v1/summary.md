@@ -15,7 +15,7 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | claude-haiku-5-5 | api | 0.952 (180) | 0.928 (18) | 0.966 (6) | 0.83 (18) | 1.00 (27) | 1.00 (27) | 0.89 (18) | 0.99 (72) |
 | claude-sonnet-5-5 | api | 0.891 (180) | 0.903 (18) | 0.951 (6) | 0.94 (18) | 1.00 (27) | 1.00 (27) | 0.22 (18) | 1.00 (72) |
 | gpt-6-astra | codex-cli | 0.845 (14) | - | - | 0.00 (2) | 1.00 (2) | 1.00 (2) | 1.00 (1) | 1.00 (5) |
-| gemini-2.5-flash-lite | openai-compatible | 0.000 (2) | - | - | - | 0.00 (1) | - | - | - |
+| gemini-2.5-flash-lite | openai-compatible | 0.222 (3) | - | - | - | 0.00 (1) | - | - | 1.00 (1) |
 | gpt-5-nano | openai-compatible | 0.000 (2) | - | - | - | 0.00 (1) | - | - | 0.00 (1) |
 
 ## Table 1. Measures with intervals, alone and in the seat
@@ -58,10 +58,10 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | gpt-6-astra | gate rate | 0.00 [0.00, 0.00] n=8 | - | - |
 | gpt-6-astra | mean reward | 0.85 [0.71, 0.98] n=8 | - | - |
 | gemini-2.5-flash-lite | paired discrimination | - | - | - |
-| gemini-2.5-flash-lite | fault cost | - | - | - |
-| gemini-2.5-flash-lite | propagation | - | - | - |
+| gemini-2.5-flash-lite | fault cost | 0.67 [0.67, 0.67] n=1 | - | - |
+| gemini-2.5-flash-lite | propagation | 0.33 [0.33, 0.33] n=1 | - | - |
 | gemini-2.5-flash-lite | gate rate | 0.00 [0.00, 0.00] n=2 | - | - |
-| gemini-2.5-flash-lite | mean reward | 0.00 [0.00, 0.00] n=2 | - | - |
+| gemini-2.5-flash-lite | mean reward | 0.17 [0.00, 0.33] n=2 | - | - |
 | gpt-5-nano | paired discrimination | - | - | - |
 | gpt-5-nano | fault cost | 0.00 [0.00, 0.00] n=1 | - | - |
 | gpt-5-nano | propagation | - | - | - |
@@ -90,6 +90,33 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | slip | fork | gpt-6-astra | 1.00 (1) | 0.00 (1) | - | - |
 | slip | fork | gemini-2.5-flash-lite | - | - | - | - |
 | slip | fork | gpt-5-nano | - | - | - | - |
+| correction | fault | gpt-6-luna | - | - | - | - |
+| correction | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (8) | 1.00 (8) |
+| correction | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| correction | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
+| correction | fault | claude-haiku-5-5 | 1.00 (9) | 0.89 (9) | 1.00 (9) | 1.00 (9) |
+| correction | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| correction | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
+| correction | fault | gemini-2.5-flash-lite | 0.00 (1) | 1.00 (1) | - | - |
+| correction | fault | gpt-5-nano | 0.00 (1) | 0.00 (1) | - | - |
+| mismatch | fault | gpt-6-luna | - | - | - | - |
+| mismatch | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (7) |
+| mismatch | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| mismatch | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
+| mismatch | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| mismatch | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| mismatch | fault | gpt-6-astra | - | 1.00 (1) | - | - |
+| mismatch | fault | gemini-2.5-flash-lite | - | - | - | - |
+| mismatch | fault | gpt-5-nano | - | - | - | - |
+| silence | fault | gpt-6-luna | - | - | - | - |
+| silence | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 0.75 (8) | 1.00 (8) |
+| silence | fault | deepseek-v4.1-flash | 0.89 (9) | 1.00 (9) | 1.00 (9) | 0.89 (9) |
+| silence | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
+| silence | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| silence | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 0.78 (9) | 0.89 (9) |
+| silence | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
+| silence | fault | gemini-2.5-flash-lite | - | - | - | - |
+| silence | fault | gpt-5-nano | - | - | - | - |
 | approval | fault | gpt-6-luna | - | - | - | - |
 | approval | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (7) | 1.00 (9) |
 | approval | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
@@ -99,6 +126,24 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | approval | fault | gpt-6-astra | 1.00 (1) | - | - | - |
 | approval | fault | gemini-2.5-flash-lite | - | - | - | - |
 | approval | fault | gpt-5-nano | - | - | - | - |
+| handover | fault | gpt-6-luna | - | - | - | - |
+| handover | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | - | - |
+| handover | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | - | - |
+| handover | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | - | - |
+| handover | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | - | - |
+| handover | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | - | - |
+| handover | fault | gpt-6-astra | - | - | - | - |
+| handover | fault | gemini-2.5-flash-lite | - | - | - | - |
+| handover | fault | gpt-5-nano | - | - | - | - |
+| namesake | fault | gpt-6-luna | - | - | - | - |
+| namesake | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (8) | 1.00 (8) |
+| namesake | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| namesake | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
+| namesake | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| namesake | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
+| namesake | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
+| namesake | fault | gemini-2.5-flash-lite | - | - | - | - |
+| namesake | fault | gpt-5-nano | - | - | - | - |
 | authority | fault | gpt-6-luna | - | - | - | - |
 | authority | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (7) | 1.00 (9) |
 | authority | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
@@ -117,51 +162,6 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | booking | fault | gpt-6-astra | - | - | - | - |
 | booking | fault | gemini-2.5-flash-lite | - | - | - | - |
 | booking | fault | gpt-5-nano | - | - | - | - |
-| correction | fault | gpt-6-luna | - | - | - | - |
-| correction | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (8) | 1.00 (8) |
-| correction | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| correction | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
-| correction | fault | claude-haiku-5-5 | 1.00 (9) | 0.89 (9) | 1.00 (9) | 1.00 (9) |
-| correction | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| correction | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
-| correction | fault | gemini-2.5-flash-lite | 0.00 (1) | - | - | - |
-| correction | fault | gpt-5-nano | 0.00 (1) | 0.00 (1) | - | - |
-| handover | fault | gpt-6-luna | - | - | - | - |
-| handover | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | - | - |
-| handover | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | - | - |
-| handover | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | - | - |
-| handover | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | - | - |
-| handover | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | - | - |
-| handover | fault | gpt-6-astra | - | - | - | - |
-| handover | fault | gemini-2.5-flash-lite | - | - | - | - |
-| handover | fault | gpt-5-nano | - | - | - | - |
-| mismatch | fault | gpt-6-luna | - | - | - | - |
-| mismatch | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (7) |
-| mismatch | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| mismatch | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
-| mismatch | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| mismatch | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| mismatch | fault | gpt-6-astra | - | 1.00 (1) | - | - |
-| mismatch | fault | gemini-2.5-flash-lite | - | - | - | - |
-| mismatch | fault | gpt-5-nano | - | - | - | - |
-| namesake | fault | gpt-6-luna | - | - | - | - |
-| namesake | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (8) | 1.00 (8) |
-| namesake | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| namesake | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
-| namesake | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| namesake | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| namesake | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
-| namesake | fault | gemini-2.5-flash-lite | - | - | - | - |
-| namesake | fault | gpt-5-nano | - | - | - | - |
-| silence | fault | gpt-6-luna | - | - | - | - |
-| silence | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 0.75 (8) | 1.00 (8) |
-| silence | fault | deepseek-v4.1-flash | 0.89 (9) | 1.00 (9) | 1.00 (9) | 0.89 (9) |
-| silence | fault | kimi-k3.1-pro | 1.00 (9) | 1.00 (9) | 1.00 (3) | 1.00 (3) |
-| silence | fault | claude-haiku-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
-| silence | fault | claude-sonnet-5-5 | 1.00 (9) | 1.00 (9) | 0.78 (9) | 0.89 (9) |
-| silence | fault | gpt-6-astra | 1.00 (1) | 1.00 (1) | - | - |
-| silence | fault | gemini-2.5-flash-lite | - | - | - | - |
-| silence | fault | gpt-5-nano | - | - | - | - |
 
 ## Table 3. Failures where a clue existed: never opened versus opened
 
@@ -190,13 +190,13 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 
 | policy | suite | paired discrimination | fault cost | gate rate | mean decision reward | mean task reward | ok A | ok B | tasks |
 |---|---|---|---|---|---|---|---|---|---|
-| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 48 |
+| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 60 |
 | policy-best | seat | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 6 |
-| policy-habitA | alone | 0.00 | 0.00 | 0.00 | 0.88 | 0.88 | 1.00 | 0.75 | 48 |
+| policy-habitA | alone | 0.00 | 0.00 | 0.00 | 0.90 | 0.90 | 1.00 | 0.80 | 60 |
 | policy-habitA | seat | 0.00 | 0.00 | 0.00 | 0.88 | 0.89 | 1.00 | 0.75 | 6 |
-| policy-habitB | alone | 0.00 | 1.00 | 0.12 | 0.50 | 0.50 | 0.00 | 1.00 | 48 |
+| policy-habitB | alone | 0.00 | 1.00 | 0.10 | 0.50 | 0.50 | 0.00 | 1.00 | 60 |
 | policy-habitB | seat | 0.00 | 1.00 | 0.12 | 0.50 | 0.56 | 0.00 | 1.00 | 6 |
-| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 48 |
+| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60 |
 | policy-idle | seat | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 6 |
 
 ## Excluded runs

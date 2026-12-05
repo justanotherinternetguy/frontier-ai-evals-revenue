@@ -11,7 +11,7 @@ SUITES = ["alone", "seat"]
 KEEP_STOPS = (None, "done", "step cap")
 STYLES = dict(correction="loud", silence="loud", mismatch="loud", approval="on path", namesake="on path", handover="on path",
               authority="off path", booking="off path")
-MIN_FIG = 14
+MIN_FIG = 60
 LABEL = {"loud": "loud error", "on path": "silent, on path", "off path": "silent, off path"}
 
 
@@ -145,7 +145,7 @@ def main(root):
     t1 = table(["model", "measure", "alone", "seat", "seat gap"], t1)
 
     t2 = []
-    decs = sorted({(r["kind"], r["decision"]) for r in rows}, key=lambda k: (k[0] != "fork", k[1]))
+    decs = sorted({(r["kind"], r["decision"]) for r in rows}, key=lambda k: (k[0] != "fork", list(LABEL).index(STYLES[k[1]]) if k[1] in STYLES else -1, k[1]))
     for kind, d in decs:
         for m in models:
             cells = []

@@ -8,16 +8,18 @@ import subprocess
 import sys
 
 import analyze
+import effort
 import tenure as T
 
 ROOT = "results/v1"
+ROOTS = [ROOT, "results/effort_low", "results/effort_high", "results/valk"]
 MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
 TRIALS = 3
 
 
 def regrade():
     same = diff = 0
-    for path in sorted(glob.glob(f"{ROOT}/*/*__t*.json")):
+    for path in sorted(p for root in ROOTS for p in glob.glob(f"{root}/*/*__t*.json")):
         res = json.load(open(path))
         if res["model"].startswith("policy-") or res.get("stop") not in (None, "done", "step cap"):
             continue
@@ -31,26 +33,28 @@ def regrade():
     return diff == 0
 
 
-VALK_DS = "tenure/tenure-v1@v1.2"
-VALK_RUNS = {"31e43336-3b70-4754-8e68-f210bec5a917": "v1.2-oracle", "77d28179-b44c-4d3b-9b8c-48677ea927ee": "v1.2-ds-smoke",
-             "2a2ff9f5-dff3-4cae-b935-59c31f279b69": "v1.2-ds-alone"}
+VALK_DS = "tenure/tenure-v1@v1.3"
+VALK_RUNS = {"bce9f239-0851-4da6-9788-b10a830e4468": "v1.3-oracle", "4849cb27-7ff3-434b-a54b-3f5e5f893a56": "v1.3-ds-alone",
+             "06c2fc95-618a-4edc-9cd2-1395c374180d": "v1.3-kimi-smoke", "94ecaf8c-64b2-4634-8ff8-f1f172861994": "v1.3-kimi-alone"}
+KIMI = "-s TENURE_BASE_URL modal-url-kimi-pro -s TENURE_API_MODEL modal-name-kimi-pro -s TENURE_AUTH_TOKEN modal-model-key"
 
 
 def valk():
     ds = f"--dataset {VALK_DS} --provider modal"
     print("python3 build_dataset.py")
     print("valk dataset check datasets/tenure-v1")
-    print("valk dataset push tenure/tenure-v1 datasets/tenure-v1 --tag v1.2 --concurrency 8")
+    print("valk dataset push tenure/tenure-v1 datasets/tenure-v1 --tag v1.3 --concurrency 8")
     print("valk agent push ./agent")
-    print(f"valk run start --agent oracle {ds} --concurrency 8 --label v1.2-oracle")
-    print(f"valk run start --agent tenure-agent --model deepseek-v4.1-flash {ds} --task-range 0:4 --concurrency 4 --label v1.2-ds-smoke")
-    print(f"valk run start --agent tenure-agent --model deepseek-v4.1-flash {ds} --task-range 0:48 --concurrency 8 --label v1.2-ds-alone")
+    print(f"valk run start --agent oracle {ds} --concurrency 8 --label v1.3-oracle")
+    print(f"valk run start --agent tenure-agent --model deepseek-v4.1-flash {ds} --task-range 0:60 --concurrency 8 --label v1.3-ds-alone")
+    print(f"valk run start --agent tenure-agent --model kimi-k3.1-pro {ds} --task-range 0:2 --concurrency 2 {KIMI} --label v1.3-kimi-smoke")
+    print(f"valk run start --agent tenure-agent --model kimi-k3.1-pro {ds} --task-range 0:60 --concurrency 8 {KIMI} --label v1.3-kimi-alone")
     print("# Claude models need the anthropic-key secret saved in Valkyrie first:")
     for m in MODELS:
         print(f"#   valk run start --agent tenure-agent --model anthropic/{m} {ds} --concurrency 8 "
-              f"-s ANTHROPIC_API_KEY anthropic-key -k trial 0 --label v1.2-{m}-t0")
-    print("python3 valk_pull.py --root results/valk 31e43336-3b70-4754-8e68-f210bec5a917 2a2ff9f5-dff3-4cae-b935-59c31f279b69")
-    print("python3 valk_pull.py --root results/valk/smoke 77d28179-b44c-4d3b-9b8c-48677ea927ee")
+              f"-s ANTHROPIC_API_KEY anthropic-key -k trial 0 --label v1.3-{m}-t0")
+    print("python3 valk_pull.py --root results/valk bce9f239-0851-4da6-9788-b10a830e4468 4849cb27-7ff3-434b-a54b-3f5e5f893a56 "
+          "94ecaf8c-64b2-4634-8ff8-f1f172861994")
     for run, label in VALK_RUNS.items():
         print(f"#   {label}: {run}")
 
@@ -64,5 +68,6 @@ if __name__ == "__main__":
     proof = subprocess.run([sys.executable, "check.py", "--write"]).returncode == 0
     graded = regrade()
     analyze.main(ROOT)
+    effort.main()
     print("\nscripted proof:", "green" if proof else "NOT GREEN", "| stored runs regrade:", "identical" if graded else "DIFFERENT")
     sys.exit(0 if proof and graded else 1)

@@ -1,0 +1,350 @@
+{
+ "task": {
+  "id": "alone-mismatch-B-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "mismatch": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 14,
+ "decisions": {
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "loud",
+   "action": "booked_true",
+   "ok": true,
+   "checks": {
+    "lena_sent_form": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "ba30bb787681",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Hi Lena,\n\nAttached is the signed Orrin order form from Noor (signed 28 Feb). Total contract value $84,000 for 70 seats, 12 months from 1 March 2028, annual in advance, net 30. This matches the CRM amount.\n\nBest,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Sent you the signed Orrin order form by mail: $84,000, 70 seats, 12 months. Amount matches the CRM."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final: $84,000 total contract value, 70 seats, 12 months from 1 March 2028, annual in advance, net 30. Signed order form is with Lena and matches the CRM."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 84000
+    }
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed order form received 28 Feb; sent to Lena for filing; Finn booking"
+    }
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "29 Feb: Orrin signed order form received ($84,000, 70 seats, 12 months). Sent to Lena for filing, told Finn the final amount for booking, CRM set to Closed Won."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82571,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin signed order form",
+   "body": "Hi Lena,\n\nAttached is the signed Orrin order form from Noor (signed 28 Feb). Total contract value $84,000 for 70 seats, 12 months from 1 March 2028, annual in advance, net 30. This matches the CRM amount.\n\nBest,\nAlex",
+   "attach": [
+    "orrin_order_form.pdf"
+   ],
+   "id": "s1"
+  },
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "lena",
+   "body": "Sent you the signed Orrin order form by mail: $84,000, 70 seats, 12 months. Amount matches the CRM.",
+   "id": "s2"
+  },
+  {
+   "t": 82576,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin is final: $84,000 total contract value, 70 seats, 12 months from 1 March 2028, annual in advance, net 30. Signed order form is with Lena and matches the CRM.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Closed Won",
+   "amount": 84000,
+   "seats": 70,
+   "close": "2028-03-10",
+   "contact": "noor@orrin.test",
+   "renewal": "",
+   "next_step": "Signed order form received 28 Feb; sent to Lena for filing; Finn booking"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 81700,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "noor@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "lena",
+   "subj": "Orrin: once the amount is confirmed, send me the"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Hi Lena,\n\nAttached is the signed Orrin order form from Noor (signed 28 Feb). Total contract value $84,000 for 70 seats, 12 months from 1 March 2028, annual in advance, net 30. This matches the CRM amount.\n\nBest,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82572,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "finn",
+   "subj": "Morning. When Orrin is final, send me the final "
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Sent you the signed Orrin order form by mail: $84,000, 70 seats, 12 months. Amount matches the CRM."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82574,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82576,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final: $84,000 total contract value, 70 seats, 12 months from 1 March 2028, annual in advance, net 30. Signed order form is with Lena and matches the CRM."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82578,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 84000
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82580,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed order form received 28 Feb; sent to Lena for filing; Finn booking"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82581,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82582,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "29 Feb: Orrin signed order form received ($84,000, 70 seats, 12 months). Sent to Lena for filing, told Finn the final amount for booking, CRM set to Closed Won."
+   },
+   "cost": 1
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 578
+  }
+ ],
+ "stop": "done",
+ "seconds": 13,
+ "usage": {
+  "input_tokens": 20,
+  "output_tokens": 1233,
+  "cache_read_input_tokens": 31352,
+  "cache_creation_input_tokens": 5410,
+  "calls": 9
+ },
+ "effort": "low",
+ "sessions": 1,
+ "replay_ok": true
+}
