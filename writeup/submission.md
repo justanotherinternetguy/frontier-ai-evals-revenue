@@ -488,7 +488,18 @@ every run is graded by replay with the same grader. `python3 check.py` is the or
 - "Was this person told" passes on any message that names the account, so a model that messages everyone raises its
   propagation score. It cannot rescue a wrong decision, which scores 0.
 - The numbers behind the size line (pass rate near one half, models correlated at 0.5) are assumed. A pilot has to
-  measure them.
+  measure them. This pilot says the first is wrong for these forks: six of seven models pass most pairs, so the forks
+  are too easy to separate them.
+- Seven models from five labs, each through one endpoint and one setting. The four open models ran through shared
+  endpoints whose serving settings we did not choose.
+- The alone suite ends on the last day of its decision, so an agent that ends its day early cannot make up for it
+  there. In the seat a later working day follows. The seat gap mixes this with everything else the seat does.
+- The tasks changed three times after models first ran, each time because the harness had decided a score: the
+  working hours went into the instructions, two colleagues answer a question in `approval`, and the customer answers
+  a proposed time in `noshow`. Results made before a change that touched their task were set aside and made again.
+- The grader changed once after results were seen: the `noshow` gate for pestering. It removed 24 zeros and moved
+  four open models up. `NOTES.md` gives the runs.
+- No person has marked a sample, and no run went through Valkyrie.
 
 ## What the full benchmark needs
 
