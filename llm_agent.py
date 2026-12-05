@@ -43,9 +43,10 @@ def spec(env):
 def chat(model, messages, tools, tries=6):
     """One completion. Returns (message, usage, finish reason). Raises RuntimeError with a short reason when the endpoint will not answer."""
     body = json.dumps(dict(model=model.split(":", 1)[-1], messages=messages, tools=tools)).encode()
-    req = urllib.request.Request(os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", data=body,
-                                 headers={"Content-Type": "application/json",
-                                          "Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "none")})
+    headers = {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "none")}
+    if os.environ.get("MODAL_PROXY_KEY"):       # an endpoint on Modal behind proxy auth
+        headers.update({"Modal-Key": os.environ["MODAL_PROXY_KEY"], "Modal-Secret": os.environ.get("MODAL_PROXY_SECRET", "")})
+    req = urllib.request.Request(os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", data=body, headers=headers)
     why = "no attempt"
     for n in range(tries):
         try:
@@ -135,7 +136,7 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
     elif not obs["done"] and stop == "done":
         stop = "step cap"
     return tenure.replay(task, actions, model=label(model), trial=trial, tape=env.sc.desk.tape if env.sc.desk else None, stop=stop, seconds=round(time.time() - t0),
-                         usage=use, endpoint_model=model.split(":", 1)[-1])
+                         usage=use, endpoint_model=model.split(":", 1)[-1], prompt=tenure.PROMPT)
 
 
 def path(task, model, trial, root="results/v1"):

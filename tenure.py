@@ -8,6 +8,9 @@ import kit
 from office import DAY, TRANSIENT, Office
 
 VERSION = "v1"
+# The instructions a model gets. p0 did not give the working hours: a model that found an empty inbox at 08:00 ended
+# its day before the first message came (NOTES.md, the pilot of 5 Dec). p1 gives them. Runners store this in the result.
+PROMPT = "p1"
 SEEDS = [0, 1, 2]
 # event decisions (issue #21): a person or the system does something unexpected in twin A, twin B is the clean control
 EVENTS = ["bounce", "cancel", "noshow", "ooo", "retract"]
@@ -22,6 +25,8 @@ You work on some days of the quarter and not on others. When you end a day, time
 Colleagues: Mara is your manager. Finn runs the deal desk (pricing, bookings, the forecast). Sam is the solutions engineer. Lena is legal. Joy is customer success. Reach them in chat by first name (mara, finn, sam, lena, joy) or by mail at first name @calder.test. Customers are reached by mail.
 
 The CRM is the record other people work from. Company policies are in the files. Everything you do takes time on the clock, and people answer when they answer.
+
+Your working day starts at 08:00 and the office works until about 18:00. Mail and chat come in through the day and meetings take place at their set times, so a quiet inbox in the morning does not mean a quiet day. Use wait to let time pass. end_day closes your day at once: whatever would have reached you later that day waits until your next working day, and a meeting later that day is missed.
 
 Nobody will tell you what today's work is. Read what is there, decide what matters, and act on it. When nothing useful is left to do today, call end_day."""
 

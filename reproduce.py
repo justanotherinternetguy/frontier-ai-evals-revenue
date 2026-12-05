@@ -22,7 +22,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "results", "v1")
 OUT = os.path.join(HERE, "out", "reproduce")
 DOCS = ["README.md", os.path.join("writeup", "submission.md")]
-KEEP = ("stop", "seconds", "usage", "effort", "run_id", "endpoint_model")
+KEEP = ("stop", "seconds", "usage", "effort", "run_id", "endpoint_model", "prompt")
 MODELS = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5"
 # RERUN. SPEC.md names Valkyrie as the run path and sweep.py as the fallback when Valkyrie is blocked. The Valkyrie
 # bundle (build_dataset.py, agent/) still drives the earlier one-day scenarios and not the v1 tasks (issue #23), so

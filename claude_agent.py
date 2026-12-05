@@ -154,7 +154,7 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
     elif not obs["done"] and stop == "done":
         stop = "step cap"
     return tenure.replay(task, actions, model=model, trial=trial, tape=env.sc.desk.tape if env.sc.desk else None, stop=stop,
-                         seconds=round(time.time() - t0), usage=use, effort=None if plain[0] else EFFORT, endpoint_model=model)
+                         seconds=round(time.time() - t0), usage=use, effort=None if plain[0] else EFFORT, endpoint_model=model, prompt=tenure.PROMPT)
 
 
 def run_scenario(scenario, model, seed, load, err=None, max_steps=500, log=None):

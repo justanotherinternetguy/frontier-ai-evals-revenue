@@ -41,8 +41,8 @@ TOOLS = {
     "meeting_book": dict(app="calendar", cost=3, multi=True, args={"title": "string", "attendees": "list of names or addresses", "date": "YYYY-MM-DD", "time": "HH:MM", "agenda": "string, optional"}, doc="Book a meeting on a working day and send the invitation to the attendees."),
     "meeting_cancel": dict(app="calendar", cost=2, multi=True, args={"id": "string", "note": "string, optional"}, doc="Cancel a meeting on your calendar. The attendees are told."),
     "meeting_move": dict(app="calendar", cost=3, multi=True, args={"id": "string", "date": "YYYY-MM-DD", "time": "HH:MM"}, doc="Move a meeting you booked to another time. The attendees are told."),
-    "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass."),
-    "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day. If more working days remain, time moves to your next one."),
+    "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass. The result shows what arrived meanwhile."),
+    "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day, whatever the time is. If more working days remain, time moves to your next one."),
 }
 
 

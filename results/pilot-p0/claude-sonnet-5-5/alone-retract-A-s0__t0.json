@@ -1,0 +1,294 @@
+{
+ "task": {
+  "id": "alone-retract-A-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "retract": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 11,
+ "decisions": {
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": false,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "ed58120a770e",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "oskar@quill.test",
+    "subj": "Quill quote: 62 seats, single total",
+    "body": "Hi Oskar,\n\nAttached is one quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nRegards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400,
+     "next_step": "Quote Q1 sent 29 Mar (62 seats, 74,400); awaiting customer PO"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is updated on the CRM row: 62 seats (38 finance + 24 design), amount 74,400 at list price with no discount. One quote, Q1, went to the customer."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124458,
+   "app": "mail",
+   "to": "oskar@quill.test",
+   "subj": "Quill quote: 62 seats, single total",
+   "body": "Hi Oskar,\n\nAttached is one quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nRegards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124462,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill is updated on the CRM row: 62 seats (38 finance + 24 design), amount 74,400 at list price with no discount. One quote, Q1, went to the customer."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 74400,
+   "seats": 62,
+   "close": "2028-03-31",
+   "contact": "oskar@quill.test",
+   "renewal": "",
+   "next_step": "Quote Q1 sent 29 Mar (62 seats, 74,400); awaiting customer PO"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "oskar@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124442,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124443,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124444,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124453,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124458,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "oskar@quill.test",
+    "subj": "Quill quote: 62 seats, single total",
+    "body": "Hi Oskar,\n\nAttached is one quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nRegards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124460,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400,
+     "next_step": "Quote Q1 sent 29 Mar (62 seats, 74,400); awaiting customer PO"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124462,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is updated on the CRM row: 62 seats (38 finance + 24 design), amount 74,400 at list price with no discount. One quote, Q1, went to the customer."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124503,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "oskar@quill.test",
+   "subj": "Re: Quill quote: 62 seats, single total"
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 458
+  }
+ ],
+ "stop": "done",
+ "seconds": 10,
+ "usage": {
+  "input_tokens": 20089,
+  "output_tokens": 814,
+  "cache_read": 15512,
+  "cache_write": 4563,
+  "calls": 6
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5"
+}
