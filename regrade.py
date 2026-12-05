@@ -14,7 +14,7 @@ def main(root, write):
         if os.path.basename(os.path.dirname(path)).startswith("policy-"):
             continue
         r = json.load(open(path))
-        new = tenure.replay(r["task"], r["actions"])
+        new = tenure.replay(r["task"], r["actions"], tape=r.get("tape"))
         total += 1
         if new["digest"] != r.get("digest"):
             stale.append(path)

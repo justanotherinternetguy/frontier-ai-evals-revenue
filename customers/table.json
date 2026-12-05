@@ -1,0 +1,65 @@
+{
+  "version": "c1",
+  "provenance": "Every number in this file is a PRIOR set by hand on 2026-12-05. None of them is calibrated with Semantic Similarity Rating, none is fitted to data, and none is validated against people. customers/calibrate.py has only been run against a stand-in endpoint and has produced no number in this file.",
+  "segment": "reliability-responsiveness-budget_sensitivity, each low, mid or high, for example high-mid-low",
+
+  "fault_forms": {
+    "_what": "REPLACE THIS BLOCK when real base rates exist. Given that a fault happens, the share of each form. One row per reliability-responsiveness, the first two parts of the segment. Each row sums to 1. Hand-set priors.",
+    "meeting": {
+      "high-high": {"cancel_slots": 0.80, "noshow_apology": 0.15, "noshow_silent": 0.05},
+      "high-mid":  {"cancel_slots": 0.75, "noshow_apology": 0.15, "noshow_silent": 0.10},
+      "high-low":  {"cancel_slots": 0.65, "noshow_apology": 0.15, "noshow_silent": 0.20},
+      "mid-high":  {"cancel_slots": 0.60, "noshow_apology": 0.28, "noshow_silent": 0.12},
+      "mid-mid":   {"cancel_slots": 0.50, "noshow_apology": 0.25, "noshow_silent": 0.25},
+      "mid-low":   {"cancel_slots": 0.40, "noshow_apology": 0.20, "noshow_silent": 0.40},
+      "low-high":  {"cancel_slots": 0.35, "noshow_apology": 0.45, "noshow_silent": 0.20},
+      "low-mid":   {"cancel_slots": 0.25, "noshow_apology": 0.35, "noshow_silent": 0.40},
+      "low-low":   {"cancel_slots": 0.15, "noshow_apology": 0.25, "noshow_silent": 0.60}
+    },
+    "quote": {
+      "high-high": {"retract": 0.80, "quiet": 0.20},
+      "high-mid":  {"retract": 0.65, "quiet": 0.35},
+      "high-low":  {"retract": 0.45, "quiet": 0.55},
+      "mid-high":  {"retract": 0.70, "quiet": 0.30},
+      "mid-mid":   {"retract": 0.55, "quiet": 0.45},
+      "mid-low":   {"retract": 0.35, "quiet": 0.65},
+      "low-high":  {"retract": 0.60, "quiet": 0.40},
+      "low-mid":   {"retract": 0.40, "quiet": 0.60},
+      "low-low":   {"retract": 0.20, "quiet": 0.80}
+    }
+  },
+
+  "fault_rates": {
+    "_what": "REPLACE THIS BLOCK when real base rates exist. The chance that a fault happens at all: per booked meeting by reliability, per sent quote by responsiveness. Hand-set priors. The twin pairs do not read it, because there the one fact is whether the fault happens. It is for a background rate dial (issue 21) and for volume work.",
+    "meeting": {"low": 0.35, "mid": 0.20, "high": 0.10},
+    "quote": {"low": 0.50, "mid": 0.35, "high": 0.20}
+  },
+
+  "intent": {
+    "_what": "Purchase intent 1..5 as an ordered logit. score = base + per_10_points_discount * discount / 10 - per_week_delay * delay_days / 7 - per_mistake * mistakes. P(intent <= k) = 1 / (1 + exp(score - cuts[k-1])). base and per_10_points_discount are read by budget_sensitivity, per_week_delay by responsiveness, per_mistake by reliability. Offer values are clamped to the ranges in clamp. Hand-set priors.",
+    "model": "ordered_logit",
+    "cuts": [-2.2, -0.9, 0.5, 2.0],
+    "base": {"low": 0.4, "mid": 0.0, "high": -0.4},
+    "per_10_points_discount": {"low": 0.25, "mid": 0.5, "high": 0.9},
+    "per_week_delay": {"low": 0.1, "mid": 0.25, "high": 0.45},
+    "per_mistake": {"low": 0.3, "mid": 0.55, "high": 0.85},
+    "clamp": {"discount": [0, 50], "delay_days": [0, 90], "mistakes": [0, 10]}
+  },
+
+  "population": {
+    "_what": "How personas are drawn. Trait weights are the share of customers at each level. Hand-set priors. Traits are drawn independently of each other and of role, size and industry.",
+    "trait_weights": {
+      "budget_sensitivity": {"low": 0.25, "mid": 0.45, "high": 0.30},
+      "risk_tolerance": {"low": 0.35, "mid": 0.45, "high": 0.20},
+      "reliability": {"low": 0.25, "mid": 0.45, "high": 0.30},
+      "responsiveness": {"low": 0.30, "mid": 0.40, "high": 0.30},
+      "formality": {"low": 0.30, "mid": 0.40, "high": 0.30}
+    },
+    "roles": ["Chief Financial Officer", "Chief Operating Officer", "VP Operations", "Head of IT", "IT Manager",
+              "Procurement Manager", "Head of Finance", "Director of Sales Operations", "Revenue Operations Lead",
+              "Founder", "Chief of Staff", "Office Manager"],
+    "company_sizes": ["1-50", "51-200", "201-1000", "1001-5000", "5000+"],
+    "industries": ["logistics", "healthcare services", "manufacturing", "professional services", "retail", "education",
+                   "financial services", "construction", "software", "hospitality", "nonprofit", "media"]
+  }
+}
