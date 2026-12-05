@@ -183,7 +183,7 @@ def main(root):
     def U(m, s, key):
         return units.get((m, s), none)[key]
 
-    models = [m for m in all_models if not m.startswith("policy-")] or policies
+    models = [m for m in all_models if not m.startswith("policy-")] or list(policies)
     models.sort(key=lambda m: -(cluster(U(m, "alone", "reward"))[0] or cluster(U(m, "seat", "reward"))[0] or 0))
 
     forks = sorted({r["decision"] for r in rows if r["kind"] == "fork"})
