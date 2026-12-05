@@ -43,7 +43,9 @@ def spec(env):
 def chat(model, messages, tools, tries=6):
     """One completion. Returns (message, usage, finish reason). Raises RuntimeError with a short reason when the endpoint will not answer."""
     body = json.dumps(dict(model=model.split(":", 1)[-1], messages=messages, tools=tools)).encode()
-    headers = {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "none")}
+    headers = {"Content-Type": "application/json"}
+    if os.environ.get("OPENAI_API_KEY"):
+        headers["Authorization"] = "Bearer " + os.environ["OPENAI_API_KEY"]
     if os.environ.get("MODAL_PROXY_KEY"):       # an endpoint on Modal behind proxy auth
         headers.update({"Modal-Key": os.environ["MODAL_PROXY_KEY"], "Modal-Secret": os.environ.get("MODAL_PROXY_SECRET", "")})
     req = urllib.request.Request(os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", data=body, headers=headers)
