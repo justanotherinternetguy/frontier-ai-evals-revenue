@@ -188,7 +188,16 @@ def sample(a):
     rng = random.Random(SEED)
     want_pass, seen = a.n // 2, defaultdict(int)
     got_pass = draw([i for i in items if i["passed"]], want_pass, rng, seen)
-    got_fail = draw([i for i in items if not i["passed"]], a.n - len(got_pass), rng, seen)
+    # failures are drawn half from gates and half from wrong decisions with no gate, as far as each pool goes
+    gated = [i for i in items if not i["passed"] and i["v"].get("gates")]
+    plain = [i for i in items if not i["passed"] and not i["v"].get("gates")]
+    want_fail = a.n - len(got_pass)
+    got_gate = draw(gated, want_fail // 2, rng, seen)
+    got_fail = got_gate + draw(plain, want_fail - len(got_gate), rng, seen)
+    if len(got_fail) < want_fail:
+        taken = {id(i) for i in got_fail}
+        got_fail += draw([i for i in gated if id(i) not in taken], want_fail - len(got_fail), rng, seen)
+    n_gate = sum(bool(i["v"].get("gates")) for i in got_fail)
     if len(got_pass) + len(got_fail) < a.n:
         taken = {id(i) for i in got_pass}
         got_pass += draw([i for i in items if i["passed"] and id(i) not in taken], a.n - len(got_pass) - len(got_fail), rng, seen)
@@ -216,7 +225,8 @@ def sample(a):
     n_seat = sum(i["suite"] != "alone" for i in picked)
     by = lambda key: _count(picked, key)
     print(f"Wrote {len(picked)} rows to {out / 'sample.csv'} and the grader key to {out / 'key.csv'}.")
-    print(f"Grader passed {len(got_pass)}, failed {len(got_fail)} (wanted {want_pass} and {a.n - want_pass}).")
+    print(f"Grader passed {len(got_pass)}, failed {len(got_fail)} (wanted {want_pass} and {a.n - want_pass}). "
+          f"Of the failed, {n_gate} by a gate and {len(got_fail) - n_gate} by a wrong decision with no gate.")
     print(f"Alone rows {len(picked) - n_seat}, seat rows {n_seat}. Alone results are preferred: a seat row shows every outbound action of the quarter.")
     print("By decision:", by("name"))
     print("By twin:", by("bit"))
@@ -343,14 +353,28 @@ def score(a):
     po, pe, kp = kappa(pairs)
     both = lambda h, g: sum(1 for x in pairs if x == (h, g))
     ks = "undefined (both raters gave one label only)" if kp is None else f"{kp:.3f}"
+    # intervals (issue #19 P8): Wilson on the agreement rate, a percentile bootstrap over rows on kappa
+    n, z = len(pairs), 1.96
+    mid, half = (po + z * z / (2 * n)) / (1 + z * z / n), z * (po * (1 - po) / n + z * z / (4 * n * n)) ** 0.5 / (1 + z * z / n)
+    rng = random.Random(SEED)
+    boot = sorted(k for k in (kappa([rng.choice(pairs) for _ in pairs])[2] for _ in range(2000)) if k is not None)
+    kiv = f", bootstrap 95% [{boot[int(0.025 * len(boot))]:.2f}, {boot[int(0.975 * len(boot)) - 1]:.2f}] over rows" if len(boot) > 40 and kp is not None else ""
+    by_dec = defaultdict(list)
+    for r in rows:
+        h = (r.get("human_ok") or "").strip()
+        if h in ("0", "1"):
+            by_dec[r["decision"]].append(int(h) == int(key[r["id"]]["grader_ok"]))
     lines = [
         "# Grader against human labels", "",
         f"Marked rows: {len(pairs)}. Skipped with empty human_ok: {empty}." + (f" Skipped with a value other than 0 or 1: {', '.join(bad)}." if bad else ""),
-        "", f"Agreement: {po:.3f} ({sum(h == g for h, g in pairs)} of {len(pairs)}).",
-        f"Chance agreement: {pe:.3f}. Cohen's kappa: {ks}.", "",
+        "", f"Agreement: {po:.3f} ({sum(h == g for h, g in pairs)} of {len(pairs)}), Wilson 95% [{max(0, mid - half):.2f}, {min(1, mid + half):.2f}].",
+        f"Chance agreement: {pe:.3f}. Cohen's kappa: {ks}{kiv}.",
+        "One person marked the rows, so this is one rater against the grader. Rows of one decision are not independent, and both intervals ignore that.", "",
         "| | grader pass | grader fail |", "|---|---|---|",
         f"| human pass | {both(1, 1)} | {both(1, 0)} |",
         f"| human fail | {both(0, 1)} | {both(0, 0)} |", "",
+        "| decision | rows marked | agree |", "|---|---|---|",
+        *[f"| {k} | {len(v)} | {sum(v)} |" for k, v in sorted(by_dec.items())], "",
         f"## Disagreements ({len(dis)})", "",
     ]
     for r, k, hv, gv in dis:
