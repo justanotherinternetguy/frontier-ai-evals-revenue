@@ -348,6 +348,8 @@ def table_cmd(a):
     others = [d for d in sorted(os.listdir(OUT)) if d != judge and os.path.isdir(os.path.join(OUT, d, "v1"))] if os.path.isdir(OUT) else []
     if others:
         L.append("\n## 5. A second judge on the same runs\n")
+        L.append("The same sheet given to another model as an independent judge, before any check. Agreement is on fail against "
+                 "not fail.\n")
         L.append("| second judge | runs in common | verdict | " + " | ".join(CRIT) + " |")
         L.append("|---|---|---|" + "---|" * len(CRIT))
         mine = {(r["model"], r["task"], r["trial"]): r for r in rows}
@@ -355,7 +357,7 @@ def table_cmd(a):
             both = [(mine[k], r) for r in load(o) if (k := (r["model"], r["task"], r["trial"])) in mine]
             if not both:
                 continue
-            L.append(f"| {o} | {len(both)} | {agree([(x['output_ok'], y['output_ok']) for x, y in both])} | "
+            L.append(f"| {o} | {len(both)} | {agree([(verdict(x['criteria']), verdict(y['criteria'])) for x, y in both])} | "
                      + " | ".join(agree([(x["criteria"][c]["v"] != "fail", y["criteria"][c]["v"] != "fail") for x, y in both]) for c in CRIT) + " |")
 
     L.append("\n## 6. Does the judge quote what was written\n")

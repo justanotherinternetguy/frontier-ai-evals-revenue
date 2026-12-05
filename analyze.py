@@ -207,7 +207,7 @@ def main(root):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     shown = [m for m in models if len({(r["task"], r["trial"]) for r in by[(m, "alone")]}) >= MIN_FIG]
-    cols = [d for _, d in decs]
+    cols = [d for _, d in decs if any(r["decision"] == d for m in shown for r in by[(m, "alone")])]
     kinds = dict((d, k) for k, d in decs)
     grid, text = [], []
     for m in shown:

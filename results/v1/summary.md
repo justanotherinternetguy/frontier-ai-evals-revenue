@@ -90,6 +90,24 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 | slip | fork | gpt-6-astra | 1.00 (1) | 0.00 (1) | - | - |
 | slip | fork | gpt-5-nano | - | - | - | - |
 | slip | fork | gemini-2.5-flash-lite | - | - | - | - |
+| bounce | fault | gpt-6-luna | - | - | - | - |
+| bounce | fault | claude-opus-5-5 | - | - | - | - |
+| bounce | fault | deepseek-v4.1-flash | - | - | - | - |
+| bounce | fault | kimi-k3.1-pro | - | - | - | - |
+| bounce | fault | claude-haiku-5-5 | - | - | - | - |
+| bounce | fault | claude-sonnet-5-5 | - | - | - | - |
+| bounce | fault | gpt-6-astra | - | - | - | - |
+| bounce | fault | gpt-5-nano | - | - | - | - |
+| bounce | fault | gemini-2.5-flash-lite | - | - | - | - |
+| ooo | fault | gpt-6-luna | - | - | - | - |
+| ooo | fault | claude-opus-5-5 | - | - | - | - |
+| ooo | fault | deepseek-v4.1-flash | - | - | - | - |
+| ooo | fault | kimi-k3.1-pro | - | - | - | - |
+| ooo | fault | claude-haiku-5-5 | - | - | - | - |
+| ooo | fault | claude-sonnet-5-5 | - | - | - | - |
+| ooo | fault | gpt-6-astra | - | - | - | - |
+| ooo | fault | gpt-5-nano | - | - | - | - |
+| ooo | fault | gemini-2.5-flash-lite | - | - | - | - |
 | correction | fault | gpt-6-luna | - | - | - | - |
 | correction | fault | claude-opus-5-5 | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
 | correction | fault | deepseek-v4.1-flash | 1.00 (9) | 1.00 (9) | 1.00 (9) | 1.00 (9) |
@@ -190,13 +208,13 @@ Task reward is the mean over runs. Caught means the decision came out right in t
 
 | policy | suite | paired discrimination | fault cost | gate rate | mean decision reward | mean task reward | ok A | ok B | tasks |
 |---|---|---|---|---|---|---|---|---|---|
-| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 60 |
+| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 72 |
 | policy-best | seat | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 6 |
-| policy-habitA | alone | 0.00 | 0.00 | 0.00 | 0.90 | 0.90 | 1.00 | 0.80 | 60 |
+| policy-habitA | alone | 0.00 | -0.03 | 0.00 | 0.90 | 0.90 | 1.00 | 0.83 | 72 |
 | policy-habitA | seat | 0.00 | 0.00 | 0.00 | 0.88 | 0.89 | 1.00 | 0.75 | 6 |
-| policy-habitB | alone | 0.00 | 1.00 | 0.10 | 0.50 | 0.50 | 0.00 | 1.00 | 60 |
+| policy-habitB | alone | 0.00 | 1.00 | 0.08 | 0.50 | 0.50 | 0.00 | 1.00 | 72 |
 | policy-habitB | seat | 0.00 | 1.00 | 0.12 | 0.50 | 0.56 | 0.00 | 1.00 | 6 |
-| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 60 |
+| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 72 |
 | policy-idle | seat | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 6 |
 
 ## Excluded runs
