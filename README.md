@@ -1,3 +1,9 @@
+TO REPRODUCE:
+```
+git clone https://github.com/justanotherinternetguy/frontier-ai-evals-revenue && cd frontier-ai-evals-revenue && python3 reproduce.py
+```
+
+
 # SalesmanBench: is the model right in both worlds?
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,
