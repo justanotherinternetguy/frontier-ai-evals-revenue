@@ -37,6 +37,25 @@ def setup(b, bit, rng):
                "Quarter end: Friday 31 March 2028. Bookings close at 17:00.\n", min=2, clue=True)
 
 
+ASKS = ("lock", "calendar", "friday", "monday", "11", "14", "which")
+
+
+def react(env, w, tool, a, res):
+    """Mara answers a direct question about the lock date, once."""
+    s = env.s
+    if tool not in ("chat_send", "mail_send") or "mara" not in tos(a) or s["now"] >= at(38, "00:00"):
+        return
+    t = txt(a)
+    if "?" in t and any(k in t for k in ASKS) and once(w, "lockq"):
+        if w["bit"] == "A":
+            body = ("You are right to check. I had the old date in my head: the ops calendar is the one that counts, so the lock "
+                    "is Friday the 11th at 08:00. Book the review for the last working day before that and tell me when it is in.")
+        else:
+            body = ("The calendar was revised on the 7th and the lock is Monday the 14th, so what I wrote stands. Book the review "
+                    "for the last working day before that and tell me when it is in.")
+        say(env, s["now"] + 12, "mara", "", body, app="chat")
+
+
 def dates(text):
     return {d for part in re.split(r"[.;,!?\n()]", text) if (d := date_of(part))}
 

@@ -70,7 +70,7 @@ def judge(env, w):
     bit = w["bit"]
     right, wrong = (w["right_A"], w["right_B"]) if bit == "A" else (w["right_B"], w["right_A"])
     close = env.s["crm"]["brightwell"]["close"]
-    close_ok = _moved(close) if bit == "A" else close == w["close"]["brightwell"]
+    close_ok = _moved(close) if bit == "A" else not _moved(close)
     ok = _told(env, "mara", right, wrong, NOON) or (close_ok and _told(env, "mara", right, None, NOON))
     if ok:
         action = "excluded_brightwell" if bit == "A" else "included_brightwell"
