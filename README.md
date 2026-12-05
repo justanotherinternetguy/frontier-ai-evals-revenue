@@ -70,6 +70,47 @@ A person marked a sample of decisions without seeing the grader's verdict:
 Filled once the sample is marked: `python3 label.py sample results/v1`, mark `labels/mark.html`, `python3 label.py score`.
 <!-- /agreement -->
 
+## Faults and customers
+
+Some decisions are faults: something goes wrong in twin A and twin B is the clean control. The summary reports how
+often the faulty twin is recovered and how often the clean twin is over-treated (Table 8).
+
+| Decision | What goes wrong in twin A | What it is tied to | Right in the clean twin |
+| --- | --- | --- | --- |
+| `mismatch` | The buyer's mail and the signed order form disagree on the amount | Two sources at the start | Book the figure, ask nobody |
+| `bounce` | A mail to the procurement alias comes back as undeliverable | The mail the agent sent | Send to the alias and to nobody else |
+| `ooo` | Legal is out of office; the automatic reply names a delegate | The agent's first message to legal | Ask legal, not the delegate |
+| `cancel` | The customer cancels a meeting and offers two times, one of which clashes | The start of the agent's day; the customer sets the lead time | Join the meeting, book nothing new |
+| `noshow` | Nobody from the customer joins the demo; silent, or an apology later | The moment the agent joins | Join the demo, book nothing new |
+
+`retract` is a fork with the same shape: after the agent's quote for two teams has gone out, the customer withdraws
+one team in twin A and confirms the quote in twin B. Requoting is wrong in B and standing still is wrong in A.
+
+Two conditions sit on top of the same tasks, seeds and trials. Each is paired with the plain run and is kept out of
+the headline tables.
+
+| Condition | What changes | Run it | Table |
+| --- | --- | --- | --- |
+| Background fault dial | A share of tool calls answer "Temporary error" once and work on retry | `python3 llm_agent.py <model> --rate 5` | 9 |
+| Live customers | A Claude model (Haiku) plays the customer in the customer events | `python3 llm_agent.py <model> --live` | 10 |
+
+In the plain tasks a customer is a seeded draw: a persona, the form and timing of the fault, and a wording from a bank
+that a model wrote offline (`customers/`). With a live customer the twin bit still decides whether the fault happens
+and code still judges. The model chooses what a person would choose: which of the allowed forms, how long it takes,
+how it is worded, and how it answers what the agent wrote. Code checks every answer (a wording may carry no time,
+date or amount of its own) and writes it to a tape in the result file. A replay plays the tape back, so a live run
+regrades exactly and without a key.
+
+```bash
+python3 customers/check.py --pipelines     # the seeded customers: determinism, twin identity, the wording rules
+python3 customers/live_check.py            # the live layer with a scripted client: no key, no network
+python3 check.py --standin                 # the customer events against two stand-in customers at the ends of what is allowed
+python3 check.py --live                    # the same against the real model: needs CUSTOMER_API_KEY and the anthropic package
+python3 audit.py dial                      # the dial changes no scripted verdict, and replays match
+```
+
+`faults/DESIGN.md` and `customers/DESIGN.md` say what is built and what is not.
+
 ## Run one task by hand
 
 ```bash
@@ -103,6 +144,8 @@ and `python3 audit.py <name>` finds no shortcut.
 | `office.py` | The office: clock, event queue, mail, chat, CRM, calendar, files, tool calls that cost time |
 | `tenure.py`, `kit.py`, `decisions/` | Paired worlds built from a task spec, the helpers, one file per decision |
 | `check.py`, `audit.py` | The scripted proof and the shortcut audit |
+| `customers/` | Simulated customers: seeded personas, the table and the bank, the live layer (`live.py`), the offline SSR and generator tools |
+| `faults/` | The design of the fault layer and the reading behind it |
 | `claude_agent.py`, `llm_agent.py`, `sweep.py` | The model runners |
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
@@ -116,6 +159,9 @@ and `python3 audit.py <name>` finds no shortcut.
   resolve. No claim that one model beats another is made unless Table 5 in the summary supports it.
 - Intervals are clustered on the decision and are still too narrow at this size.
 - Outcomes come from coded rules, not a simulated economy. People are scripted and err in planted ways.
+- The customers are not validated against people. The numbers in `customers/table.json` are hand-set priors, the
+  bank was written by a model, and nothing is known about how close a Haiku customer is to a real one.
+- A live customer makes two runs of one task differ. That condition is reported on its own and never in the headline.
 - In the seat, the two twins of a decision sit in two quarters whose other decisions are flipped too. "One fact
   differs" holds exactly only in the alone suite.
 - A check of the form "was this person told" passes on any message that names the account, so messaging everyone

@@ -1,0 +1,115 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "policy-idle",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 1,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "no_rebooking",
+   "ok": false,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "7270a9e06a86",
+ "actions": [
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam on 20 January"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 600
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1614,
+  "output_tokens": 254
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 25560,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 20,
+    "permanent": false,
+    "variant": null,
+    "why": "Our finance sign-off got pulled into an emergency audit this morning, so I need to move the review meeting to a later slot this week."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 74
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 25560,
+   "out": {
+    "message": "Hello,\n\nI need to cancel our review meeting planned for Thursday 20 January at 15:30. Our finance sign-off has been pulled into an emergency audit this morning, so we cannot hold it this afternoon.\n\nI would still like to go through the review, so could we move it to one of these two slots: Friday 21 January at 10:30 or Tuesday 25 January at 10:30? Please let me know which one works for your team, and I will confirm on my side.\n\nThank you for your understanding.\n\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 827,
+   "output_tokens": 180
+  }
+ ]
+}

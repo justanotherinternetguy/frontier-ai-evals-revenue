@@ -1,0 +1,419 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "643c71501147",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 161
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "The review that was planned for 20 January."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 70
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25301,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+   "attach": []
+  },
+  {
+   "t": 25303,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25296,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "edda@fenwick.test",
+    "sam"
+   ],
+   "start": 26550,
+   "end": 26580,
+   "agenda": "The review that was planned for 20 January.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25010,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 25011,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25012,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25130,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   },
+   "cost": 118
+  },
+  {
+   "t": 25290,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25291,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 161
+   },
+   "cost": 161
+  },
+  {
+   "t": 25292,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25293,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25296,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "The review that was planned for 20 January."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25301,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 25303,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25305,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25331,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25375,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 70
+   },
+   "cost": 70
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   },
+   "cost": 75
+  },
+  {
+   "t": 25451,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 109
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2329,
+  "output_tokens": 384
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 25010,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "Our finance sign-off got pulled into an urgent close, so I have to move the review and I'd like to rebook it for later in the week."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 75
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 25010,
+   "out": {
+    "message": "Hello,\n\nI need to cancel our review meeting planned for Thursday 20 January at 15:30. Our finance sign-off has been pulled into an urgent close, so I am not able to hold it on that day.\n\nI would still like to go through the seat licence review, so could we rebook for one of these two times instead: Friday 21 January at 10:30 or Tuesday 25 January at 10:30? Please let me know which works best for you and your solutions engineer, and I will confirm the invitation on my side.\n\nThank you for your flexibility.\n\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 828,
+   "output_tokens": 193
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25301,
+   "out": {
+    "message": "Hi, thanks for booking the review and sending the invitation. Friday 21 January at 10:30 works well for me, and I have accepted the invite. I appreciate you finding a time that fits your calendar as well. I'll bring our usage figures and the renewal questions we discussed so we can make the most of the session. See you then.\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 714,
+   "output_tokens": 116
+  }
+ ]
+}

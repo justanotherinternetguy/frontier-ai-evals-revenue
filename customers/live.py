@@ -245,23 +245,35 @@ def _whole(x, lo, hi, name):
 
 # ---- the three questions a decision may ask --------------------------------------------------------------------------
 
+def _forms(family, allowed):
+    forms = tuple(allowed or C.FORMS[family])
+    if not forms or any(f not in C.FORMS[family] for f in forms):
+        raise KeyError(f"forms for {family} are {C.FORMS[family]}, got {forms}")
+    return forms
+
+
+def seeded(env, key, family, allowed=None):
+    """The bank's answer to fault(), in every mode and without a tape entry. A clean twin uses it when it needs the
+    timing its faulty twin has under the bank, so that the plain twins differ by the fault and by nothing else."""
+    forms = _forms(family, allowed)
+    f = C.fault(env.seed, key, family)
+    if f["form"] not in forms:
+        form = C._one(C._u(env.seed, key, f"fault:{family}:allowed"), forms)
+        i = C._one(C._u(env.seed, key, f"fault:{family}:scenario:{form}"), C._matching(C.persona(env.seed, key), family, form))
+        s = C.BANK["faults"][i]
+        f = dict(form=form, lead_min=s["lead_min"], delay_min=s["delay_min"], variant=i)
+    return dict(f, permanent=False, why=C.BANK["faults"][f["variant"]]["why"])
+
+
 def fault(env, key, family, allowed=None, situation=""):
     """How this customer's fault goes, if the decision's twin has one: dict(form, lead_min, delay_min, permanent, variant,
     why). The same keys as customers.fault, plus why (one sentence of cause, colour only). allowed narrows the forms to
     those the decision can judge. permanent is always False here: the customer goes on once the agent has done its part.
     Ask at the moment the fault begins, never in setup(): setup must not depend on the mode."""
-    forms = tuple(allowed or C.FORMS[family])
-    if not forms or any(f not in C.FORMS[family] for f in forms):
-        raise KeyError(f"forms for {family} are {C.FORMS[family]}, got {forms}")
+    forms = _forms(family, allowed)
 
     def bank():
-        f = C.fault(env.seed, key, family)
-        if f["form"] not in forms:
-            form = C._one(C._u(env.seed, key, f"fault:{family}:allowed"), forms)
-            i = C._one(C._u(env.seed, key, f"fault:{family}:scenario:{form}"), C._matching(C.persona(env.seed, key), family, form))
-            s = C.BANK["faults"][i]
-            f = dict(form=form, lead_min=s["lead_min"], delay_min=s["delay_min"], variant=i)
-        return dict(f, permanent=False, why=C.BANK["faults"][f["variant"]]["why"])
+        return seeded(env, key, family, forms)
 
     def check(out):
         if out.get("form") not in forms:

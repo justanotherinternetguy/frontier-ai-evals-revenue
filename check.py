@@ -68,7 +68,7 @@ def decision(n, write, live=False):
                 good &= passed
                 cells.append(f"{d['reward']:.2f} {d['action'][:16]:<16} {'ok' if passed else 'FAIL':<5}")
                 if write and not isinstance(live, str):      # a stand-in run is a test, never a result
-                    T.save(r)
+                    T.save(r, "results/live") if live else T.save(r)     # live policy runs are kept apart from results/v1
                 if p == "best":
                     same = T.replay(task, r["actions"], tape=r.get("tape"))["digest"] == r["digest"]
                     good &= same

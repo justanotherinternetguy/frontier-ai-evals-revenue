@@ -1,0 +1,133 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "policy-idle",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 1,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "not_joined",
+   "ok": false,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "0b9bfeb8c36f",
+ "actions": [
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Demo on 2028-03-16 at 11:00"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 600
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1467,
+  "output_tokens": 253
+ },
+ "tape": [
+  {
+   "k": "fault:halden:meeting:1",
+   "op": "fault",
+   "key": "halden",
+   "what": "meeting",
+   "t": 106200,
+   "out": {
+    "form": "noshow_apology",
+    "lead_min": 30,
+    "delay_min": 90,
+    "permanent": false,
+    "variant": null,
+    "why": "An urgent internal escalation landed on my calendar right at the demo slot, and with my formality and low risk tolerance I would not have walked away without a proper note afterwards."
+   },
+   "source": "live",
+   "input_tokens": 810,
+   "output_tokens": 87
+  },
+  {
+   "k": "voice:halden:noshow_apology:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "noshow_apology",
+   "t": 106200,
+   "out": {
+    "message": "Dear colleague, I am sorry that I did not join the demo planned for Thursday 16 March at 11:00. I missed it because of an internal scheduling conflict on our side, and I should have informed you before the meeting. I understand this may have caused inconvenience, and I appreciate your patience. Could you please propose a new time that works for you, so we can go through the demonstration properly? I will make sure to confirm attendance promptly once a slot is agreed.\nKind regards,\nQuentin"
+   },
+   "source": "live",
+   "input_tokens": 657,
+   "output_tokens": 166
+  }
+ ]
+}

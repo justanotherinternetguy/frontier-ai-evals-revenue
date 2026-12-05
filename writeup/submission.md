@@ -117,6 +117,30 @@ _To write from the tables above once the runs exist: what each model does, in pl
 which decision (Table 2 in the summary), whether it fails by not looking or by ignoring what it saw, and how
 pass^k falls as k rises. No sentence may say one model beats another unless its Holm p in the table is under 0.05._
 
+## Faults and customers
+
+Real seats go wrong in ways no task list states: a mail bounces, a colleague is away, a customer cancels, does not turn
+up, or changes the ask after the quote went out. Tenure builds each as a twin pair, so recovery is measured against a
+clean control, and so is over-reaction: an agent that treats every meeting as cancelled recovers every fault and is
+marked down in the clean twin (Table 8 in the summary).
+
+Faults are tied to what the agent did. The bounce answers the mail the agent sent, the out-of-office reply answers its
+first message, the retraction arrives after its quote, the no-show is met at the moment it joins. Who the customer is
+comes from a seeded population (`customers/`): a persona fixes the form of the fault, its timing and the wording, drawn
+from a table of priors and a bank of wordings that a model wrote offline.
+
+Two conditions rerun the same tasks, seeds and trials, each paired with the plain run and kept out of the headline:
+
+- **Background fault dial.** A set share of tool calls fail once and work on retry (Table 9).
+- **Live customers.** A Claude Haiku model plays the customer in the customer events (Table 10). The twin bit still
+  decides whether the fault happens and code still judges. The model chooses the form among those the task can judge,
+  the timing inside fixed bounds, the wording, and its answer to what the agent wrote. Code checks every answer, a
+  wording may carry no time, date or amount of its own, and every answer is recorded, so a live run is regraded exactly
+  from its tape without calling a model.
+
+The second condition is the honest version of an LLM-simulated customer: it adds variety that no script has, and it is
+reported as a separate, paired condition because it also adds variance that the twins cannot remove.
+
 ## Reproduce
 
 `python3 reproduce.py` regrades every stored run from its action list, rebuilds every table here and compares them
@@ -127,7 +151,10 @@ with the committed summary. It spends nothing. `--rerun` runs the models again.
 - Small. The size line above gives the number of decisions and the smallest gap between models it can resolve.
 - The intervals are clustered on the decision and are still too narrow with this few decisions.
 - Outcomes are decided by coded rules, not a simulated economy. A deal closes because the rule says so.
-- People are scripted. They err in planted ways, not open-ended ones.
+- People are scripted. They err in planted ways, not open-ended ones. The live-customer condition loosens this for
+  the customer events only, inside limits that code enforces.
+- The customers are not validated against people. The priors are hand-set, the bank of wordings was written by a
+  model, and the SSR calibration (arXiv 2510.08338) is built as an offline tool and has not been run.
 - In the seat, the two twins of a decision sit in two quarters whose other decisions are flipped as well. "One fact
   differs" holds exactly only in the alone suite.
 - "Was this person told" passes on any message that names the account, so a model that messages everyone raises its
@@ -142,7 +169,8 @@ with the committed summary. It spends nothing. `--rerun` runs the models again.
 - A variance pilot: one cheap and one strong model, ten trials, to measure the correlation between models and the
   variance within a decision, and to redo the size table with measured numbers.
 - A hierarchical model for the headline interval, with the cluster bootstrap kept as a cross-check.
-- Simulated customers at volume, checked against people, and more kinds of fault through the quarter.
+- Simulated customers at volume, checked against people: the SSR calibration run and a human panel, as
+  `customers/DESIGN.md` sets out. More kinds of fault, first of all a tool that returns a wrong answer without saying so.
 
 ## Sources for the method
 
