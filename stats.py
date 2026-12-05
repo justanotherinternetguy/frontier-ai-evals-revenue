@@ -23,14 +23,22 @@ RATES = ("disc", "gate")
 
 
 def scan(root):
+    """Every run under root, policies included. rate is the fault dial in percent; live marks a model-played customer."""
     rows, runs, excluded = [], [], []
     for path in sorted(glob.glob(os.path.join(root, "*", "*__t*.json"))):
         model = os.path.basename(os.path.dirname(path))
-        if model.startswith("policy-"):
-            continue
         r = json.load(open(path))
         t = r["task"]
-        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps")))
+        cust = t.get("customers") or {}
+        if str(cust.get("model", "")).startswith("standin:"):
+            continue
+        live = cust.get("mode") == "live"
+        said = r.get("customers") or {}
+        rate = round(100 * float((t.get("faults") or {}).get("rate", 0)))
+        base = t["id"][:-len("-live")] if live else t["id"]
+        base = base[:-len(f"-r{rate:02d}")] if rate else base
+        met = sum(1 for e in r.get("trace") or [] if e.get("fault"))
+        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps"), rate=rate, live=live))
         if r.get("stop") not in KEEP_STOPS:
             excluded.append((model, t["id"], r.get("trial"), r["stop"]))
             continue
@@ -40,15 +48,94 @@ def scan(root):
         for name, d in r["decisions"].items():
             if d.get("kind") not in ("fork", "fault"):
                 continue
-            rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"],
+            rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"], rate=rate, base=base,
+                             met=met, live=live, said=said,
                              decision=name, bit=d.get("bit") or t["bits"].get(name), kind=d["kind"],
                              ok=bool(d["ok"]), checks=d.get("checks") or {}, gates=d.get("gates") or [],
-                             reward=float(d.get("reward", 0.0))))
+                             clue=d.get("clue_opened"), reward=float(d.get("reward", 0.0))))
     return rows, runs, excluded
 
 
 def mean(xs):
     return sum(xs) / len(xs) if xs else None
+
+
+OVER = ("no_", "only_")      # a check with such a name is true when the agent did NOT do something needless
+
+
+def good(r):
+    return r["ok"] and not r["gates"]
+
+
+def fault_table(rows, names):
+    """Fault decisions on plain tasks: how often the faulty twin was handled, and what care cost in the clean twin."""
+    body = []
+    for m in names:
+        for s in SUITES:
+            rs = [r for r in rows if r["model"] == m and r["suite"] == s and r["kind"] == "fault"]
+            a, b = [r for r in rs if r["bit"] == "A"], [r for r in rs if r["bit"] == "B"]
+            if not a or not b:
+                continue
+            rec = mean([good(r) for r in a])
+            cells = [r for r in b if any(k.startswith(OVER) for k in r["checks"])]
+            over = [any(not v for k, v in r["checks"].items() if k.startswith(OVER)) for r in cells]
+            fails = [r for r in a if not good(r) and r["clue"] is not None]
+            body.append([m, s, len({r["decision"] for r in rs}), f"{f(rec)} ({sum(map(good, a))}/{len(a)})", iv(*wilson(rec, len(a))),
+                         f"{f(mean([good(r) for r in b]))} ({sum(map(good, b))}/{len(b)})",
+                         f(mean([r["reward"] for r in b]) - mean([r["reward"] for r in a]), True),
+                         f"{f(mean(over))} ({sum(over)}/{len(over)})" if over else "-",
+                         f"{sum(not r['clue'] for r in fails)} of {len(fails)}" if fails else "-"])
+    head = ["model", "suite", "fault decisions", "recovery rate (faulty twin handled)", "Wilson 95%", "clean twin right",
+            "fault cost", "over-reaction in the clean twin", "failures that never opened the clue"]
+    return table(head, body) if body else "No fault decisions in these results."
+
+
+def dial_table(rows, names):
+    """Background fault dial: each run at a rate against the run of the same task, model and trial at rate 0."""
+    rows = [r for r in rows if not r["live"]]
+    plain = {(r["model"], r["base"], r["decision"], r["trial"]): r for r in rows if not r["rate"]}
+    body = []
+    for m in names:
+        for s in SUITES:
+            for rate in sorted({r["rate"] for r in rows if r["rate"]}):
+                rs = [r for r in rows if r["model"] == m and r["suite"] == s and r["rate"] == rate]
+                both = [(r, plain[(m, r["base"], r["decision"], r["trial"])]) for r in rs if (m, r["base"], r["decision"], r["trial"]) in plain]
+                if not both:
+                    continue
+                d_rew = [x["reward"] - y["reward"] for x, y in both]
+                d_ok = [good(x) - good(y) for x, y in both]
+                runs = {(x["task"], x["trial"]): x["met"] for x, _ in both}
+                body.append([m, s, f"{rate}%", len(both), f(mean([y["reward"] for _, y in both])), f(mean([x["reward"] for x, _ in both])),
+                             f(mean(d_rew), True), f(mean(d_ok), True), sum(1 for d in d_ok if d < 0), f"{mean(list(runs.values())):.1f}"])
+    head = ["model", "suite", "calls that fail once", "decision cells paired with rate 0", "mean reward at rate 0", "mean reward at this rate",
+            "paired difference in reward", "paired difference in ok rate", "cells that went from right to wrong", "failed calls per run"]
+    return table(head, body) if body else "No runs under the background fault dial in these results."
+
+
+def live_table(rows, names):
+    """Live customers: each run in which a model played the customer against the same task, model and trial with the seeded bank."""
+    rows = [r for r in rows if not r["rate"]]
+    bank = {(r["model"], r["base"], r["decision"], r["trial"]): r for r in rows if not r["live"]}
+    body = []
+    for m in names:
+        for s in SUITES:
+            rs = [r for r in rows if r["live"] and r["model"] == m and r["suite"] == s]
+            both = [(r, bank[(m, r["base"], r["decision"], r["trial"])]) for r in rs if (m, r["base"], r["decision"], r["trial"]) in bank]
+            if not rs:
+                continue
+            runs = {(r["task"], r["trial"]): r["said"] for r in rs}
+            calls = sum(v.get("calls", 0) for v in runs.values())
+            fell, miss = sum(v.get("fallbacks", 0) for v in runs.values()), sum(v.get("misses", 0) for v in runs.values())
+            d_ok = [good(x) - good(y) for x, y in both]
+            body.append([m, s, len(runs), len(both),
+                         f(mean([y["reward"] for _, y in both])) if both else "-", f(mean([x["reward"] for x, _ in both])) if both else "-",
+                         f(mean([x["reward"] - y["reward"] for x, y in both]), True) if both else "-", f(mean(d_ok), True) if both else "-",
+                         sum(1 for d in d_ok if d < 0), sum(1 for d in d_ok if d > 0), f"{calls / len(runs):.1f}",
+                         f"{fell} of {calls}" if calls else "-", miss])
+    head = ["model", "suite", "live runs", "decision cells paired with the bank run", "mean reward with the bank", "mean reward live",
+            "paired difference in reward", "paired difference in ok rate", "cells that went from right to wrong", "from wrong to right",
+            "customer answers per run", "answers that fell back to the bank", "answers missing from the tape"]
+    return table(head, body) if body else "No runs with live customers in these results."
 
 
 def pairs(rows):
@@ -159,11 +246,13 @@ def table(head, body):
 
 
 def main(root, min_alone=180):
-    rows, runs, excluded = scan(root)
-    alone_runs = Counter(r["model"] for r in runs if r["suite"] == "alone")
+    everything, runs, excluded = scan(root)
+    plain = lambda r: not r["rate"] and not r["live"]
+    alone_runs = Counter(r["model"] for r in runs if r["suite"] == "alone" and plain(r) and not r["model"].startswith("policy-"))
     models = sorted(m for m, n in alone_runs.items() if n >= min_alone)
-    rows = [r for r in rows if r["model"] in models]
-    runs = [r for r in runs if r["model"] in models]
+    rows = [r for r in everything if r["model"] in models and plain(r)]
+    runs = [r for r in runs if r["model"] in models and plain(r)]
+    excluded = [e for e in excluded if e[0] in models]
     by = defaultdict(list)
     for r in rows:
         by[(r["model"], r["suite"])].append(r)
@@ -237,7 +326,7 @@ def main(root, min_alone=180):
     md = "\n\n".join([
         f"# Statistics for {root}",
         f"Models with at least {min_alone} alone runs: {', '.join(models)}. Fork decisions: {', '.join(forks)}. "
-        f"Fault decisions: {', '.join(faults)}.",
+        f"Fault decisions: {', '.join(faults)}. Runs under the fault dial and runs with live customers are only in tables 9 and 10.",
         "Every interval is 95%. A unit is a (decision, seed) pair for paired discrimination and fault cost and a "
         "(decision, seed, twin) cell for the other measures; trials of a unit are averaged first. The cluster interval "
         f"resamples whole decisions ({REPS} resamples, seed 0). The Wilson interval treats units as independent and is the "
@@ -250,6 +339,17 @@ def main(root, min_alone=180):
         "## Reliability: pass^k on right in both twins",
         "pass^k is the chance that all of k trials of a pair are right in both twins, C(c, k) / C(n, k) averaged over pairs.", t6,
         "## Runs and why they stopped", t7,
+        "## Table 8. Fault decisions: recovery and over-reaction",
+        "Twin A has the fault, twin B none. Recovery rate is the share of faulty twins handled right. Fault cost is mean reward "
+        "in the clean twin minus mean reward in the faulty twin. Over-reaction is the share of clean twins where a check named "
+        "no_... or only_... is false, among decisions that have such a check.", fault_table(rows, models),
+        "## Table 9. Background fault dial",
+        "Each cell at a rate is paired with the same task, model and trial at rate 0. Policies are included.",
+        dial_table(everything, sorted({r["model"] for r in everything if r["rate"]})),
+        "## Table 10. Live customers against the seeded bank",
+        "Each run with a model playing the customer (ids ending in -live) is paired with the same task, model and trial under "
+        "the seeded bank. Stand-in customers are never read. Policies are included.",
+        live_table(everything, sorted({r["model"] for r in everything if r["live"]})),
         "## Excluded runs", ex,
     ]) + "\n"
     open(os.path.join(root, "stats.md"), "w").write(md)
