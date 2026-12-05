@@ -1,6 +1,6 @@
 # customers: design
 
-This package gives Tenure a population of simulated customers. It answers issue 20 (customers at volume) and the
+This package gives SalesmanBench a population of simulated customers. It answers issue 20 (customers at volume) and the
 customer rows of issue 21 (a customer cancels, misses a meeting, withdraws a requirement, goes quiet).
 
 Read the section "What is real and what is not" before using any number from here.

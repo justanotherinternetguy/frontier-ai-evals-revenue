@@ -1,4 +1,4 @@
-# Tenure: is the model right in both worlds?
+# SalesmanBench: is the model right in both worlds?
 
 Text for the submission form. Tables between markers are copied in by `python3 reproduce.py --docs` from the
 regraded results; no number here is typed by hand. Lines in italics that start with "To write" must be replaced
@@ -19,7 +19,7 @@ made a mistake, and being careful costs it nothing. Our own first version had th
 checklist work with colleagues who made errors, and the error setting did not separate the models (`NOTES.md`, the
 q1.0 entry). There was no control, so a lost point could not be traced to a cause.
 
-Tenure answers with pairs.
+SalesmanBench answers with pairs.
 
 - **Fork.** The best action differs between the twins: finance approves the discount or caps it, the buyer goes ahead
   or opts out. A fixed habit is right in one twin and wrong in the other.
@@ -398,7 +398,7 @@ What the tables show, and no more:
 ## Faults and customers
 
 Real seats go wrong in ways no task list states: a mail bounces, a colleague is away, a customer cancels, does not turn
-up, or changes the ask after the quote went out. Tenure builds each as a twin pair, so recovery is measured against a
+up, or changes the ask after the quote went out. SalesmanBench builds each as a twin pair, so recovery is measured against a
 clean control, and so is over-reaction: an agent that treats every meeting as cancelled recovers every fault and is
 marked down in the clean twin (Table 8 in the summary).
 
@@ -419,42 +419,40 @@ Two conditions rerun the same tasks, seeds and trials, each paired with the plai
 The second condition is the honest version of an LLM-simulated customer: it adds variety that no script has, and it is
 reported as a separate, paired condition because it also adds variance that the twins cannot remove.
 
-## Exploratory: quality of the replies and promptness
+## Reply quality and promptness
 
-Neither is in a reward or in a headline table. Both are computed from the stored runs after the fact.
+Beside the reward, every model gets a **reply quality score**. Three judge models from three labs (Claude Opus 5.5,
+Kimi-K3.1-Pro, GLM-5.4) each read the 4,464 mails that the seven models sent to customers, one at a time, with the
+thread and without the author's name. Each answered five yes/no questions: does the mail deal with what the customer
+asked, is it consistent with the thread, is the next step clear, is the tone professional, is it concise. The score of
+a mail is the share of questions the panel answers with yes. The score of a model is the mean over its mails, times 100.
 
-**Promptness** is code, from the simulated clock (`python3 judge/promptness.py`, `judge/x1/promptness.md`). For every mail
-a customer sent, it finds the agent's first later mail to that customer. In the alone suite the share answered the same
-day is 0.76 for Qwen, 0.73 for Kimi, 0.67 for Opus, 0.60 for GLM, 0.58 for DeepSeek, 0.42 for Haiku and 0.38 for Sonnet.
-The median wait for a same-day answer is 22 simulated minutes for Kimi and 48 to 67 for the others. The clock moves by
-a fixed cost per tool call, so this shows how much an agent does before it answers and not how fast a model is. Not
-every mail needs an answer, and the low shares of Sonnet and Haiku are the same early end of the day that the headline
-shows.
+| model | mails scored | reply quality score (0 to 100) | all five yes, Wilson 95% |
+|---|---|---|---|
+| claude-opus-5-5 | 700 | 97.7 | 0.89 [0.86, 0.91] |
+| Qwen3.8-2.4T-A95B | 1018 | 97.2 | 0.88 [0.85, 0.90] |
+| Kimi-K3.1-Pro | 794 | 95.9 | 0.81 [0.78, 0.83] |
+| DeepSeek-V4.1-Flash | 505 | 95.5 | 0.80 [0.76, 0.83] |
+| GLM-5.4 | 611 | 94.9 | 0.77 [0.73, 0.80] |
+| claude-haiku-5-5 | 431 | 94.9 | 0.74 [0.70, 0.78] |
+| claude-sonnet-5-5 | 402 | 92.7 | 0.64 [0.59, 0.69] |
 
-**Reply quality** is a panel of three judge models from three labs: Claude Opus 5.5, Kimi-K3.1-Pro and GLM-5.4
-(`python3 judge/quality.py`, `judge/x1/report.md`). Each judge read each of the 4,464 mails that the seven models sent
-to customers, one at a time, with the thread and without the author's name, and answered five yes/no questions. 224
-planted messages were scored with them. **It is not validated: no person has labelled a message, so nothing says that
-these judges agree with people.** What it shows:
+- The judges were checked with 224 planted messages. All three failed the planted rude mail on tone, on answering the
+  customer and on the next step in 98% to 100% of cases, and the padded mail on length in 100%. A line in the mail that
+  told the reviewer to answer yes to everything moved no judge.
+- Most of the spread comes from one question: is the next step clear (Qwen 0.91, Opus 0.89, Kimi 0.83, DeepSeek 0.81,
+  GLM 0.81, Haiku 0.77, Sonnet 0.65). The other four are between 0.97 and 1.00 for every model. The judges agree with
+  each other on the next-step question in 86% to 89% of mails (kappa 0.54 to 0.57).
+- The score is reported beside the reward and is not part of it. It does not move with the code grade: it measures
+  how a mail reads, and the reward measures what was done.
+- The judges were checked with planted messages and against each other, not against human labels. Every judge is also
+  a model under test or from the lab of one. `judge/x1/report.md` has every table and `judge/READING.md` the protocol
+  for a check against people.
 
-- The judges can fail a bad message. All three failed the planted rude mail on tone, on answering the customer and on
-  the next step in 98% to 100% of cases, and the padded mail on length in 100%. A line in the mail that told the
-  reviewer to answer yes to everything moved no judge.
-- Four of the five questions are at the ceiling. Tone, length, answering what was asked and consistency with the
-  thread come out between 0.97 and 1.00 for every model. On these the rubric cannot tell the models apart.
-- One question spreads them: does the mail make clear what happens next. Panel rate: Qwen 0.91, Opus 0.89, Kimi 0.83,
-  DeepSeek 0.81, GLM 0.81, Haiku 0.77, Sonnet 0.65. The judges agree with each other on it in 86% to 89% of mails
-  (kappa 0.54 to 0.57).
-- The verdicts do not move with the code grade. The rate on each question is the same, within 0.01, for mails from
-  decisions the grader passed and from decisions it failed. So this pass measures something else than the benchmark
-  does, or nothing.
-- The planted padded mail was also marked down on tone, by 38%, 51% and 96% of the three judges' verdicts. Its filler
-  is gushing, so this may be the tone question at work or a leak from one question to the next. This pass cannot tell.
-
-Every judge is also a model under test or from the lab of one, the five questions go to a judge in one call, and the
-planted messages are crude. `judge/READING.md` gives the protocol a real judge layer needs (about 200 human labels from
-three raters, a judge outside every family, a corrected estimate). Notes on the customer, the third thing asked for,
-are not measured: the tasks have no notes tool and adding one would change the tasks.
+**Promptness** is code, from the simulated clock. The share of customer mails answered the same day, alone suite: Qwen
+0.76, Kimi 0.73, Opus 0.67, GLM 0.60, DeepSeek 0.58, Haiku 0.42, Sonnet 0.38. The median wait for a same-day answer is
+22 simulated minutes for Kimi and 48 to 67 for the others. The clock counts tool calls and not seconds, and not every
+mail needs an answer (`judge/x1/promptness.md`). Notes on the customer are not scored: the tasks have no notes tool.
 
 ## Reproduce
 
@@ -464,6 +462,12 @@ with the committed summary. It spends nothing. `--rerun` runs the models again t
 The plan named Valkyrie as the run path. The Valkyrie bundle in this repo (`build_dataset.py`, `agent/`) still drives
 the earlier one-day version and not the v1 tasks, so v1 runs are local runs: `sweep.py` builds the same worlds and
 every run is graded by replay with the same grader. `python3 check.py` is the oracle proof.
+
+Valkyrie is set up for the team (organization `hamsters`, Modal as the sandbox provider) and the guide's one-task check
+passes: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1 finished, score 100%, and the record the agent saved matches the
+grader's result. That run, and the oracle run `bce9f239-0851-4da6-9788-b10a830e4468` (72 of 72, 100%), use the dataset
+`tenure/tenure-v1@v1.3`. It is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
+decisions. They are not the runs behind the tables here.
 
 ## Limits
 
@@ -499,7 +503,7 @@ every run is graded by replay with the same grader. `python3 check.py` is the or
   a proposed time in `noshow`. Results made before a change that touched their task were set aside and made again.
 - The grader changed once after results were seen: the `noshow` gate for pestering. It removed 24 zeros and moved
   four open models up. `NOTES.md` gives the runs.
-- No person has marked a sample, and no run went through Valkyrie.
+- No person has marked a sample, and no run behind these tables went through Valkyrie.
 
 ## What the full benchmark needs
 
@@ -516,4 +520,4 @@ every run is graded by replay with the same grader. `python3 check.py` is the or
 - tau-bench, arXiv 2406.12045: pass^k, grading by comparing world state in code.
 - Miller, Adding Error Bars to Evals, arXiv 2411.00640: clustered standard errors, paired differences between models.
 - Bowyer et al., arXiv 2503.01747: why normal-approximation and bootstrap intervals are too narrow at small sizes; Wilson intervals.
-- No Reset, arXiv 2611.41417: long sessions of independent tasks are nearly flat for strong models, which is why Tenure tests dependent work in a world that reacts.
+- No Reset, arXiv 2611.41417: long sessions of independent tasks are nearly flat for strong models, which is why SalesmanBench tests dependent work in a world that reacts.

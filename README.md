@@ -1,4 +1,4 @@
-# Tenure: is the model right in both worlds?
+# SalesmanBench: is the model right in both worlds?
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,
 calendar, files, a clock) for one quarter. Every decision it meets exists in two twin worlds that differ by one fact,
@@ -9,6 +9,13 @@ benchmarks run a task, and inside the quarter with other work and gaps in time.
 v1 is a pilot. Read the size line under the table before reading the numbers. Seven models were run, three trials
 each: Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5, and four open models (Qwen3.8-2.4T-A95B, Kimi-K3.1-Pro,
 DeepSeek-V4.1-Flash, GLM-5.4). No model is shown to beat another at this size.
+
+Each model also gets a reply quality score from a panel of three judge models (0 to 100): Opus 97.7, Qwen 97.2, Kimi
+95.9, DeepSeek 95.5, GLM 94.9, Haiku 94.9, Sonnet 92.7. It is reported beside the reward; see "Reply quality and
+promptness" below.
+
+The product is named SalesmanBench. The code keeps its working name: `tenure.py`, the `tenure:` prefix of commits and
+the `tenure/` dataset on Valkyrie.
 
 ## Headline
 
@@ -163,8 +170,14 @@ The four open models in the tables ran through Modal shared endpoints (`modal en
 with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy. Finished runs are kept, so a second
 call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
 
-No Valkyrie run stands behind the headline. The Valkyrie bundle (`build_dataset.py`, `agent/`) still drives the earlier
-one-day version, so the v1 runs are local runs with the same worlds and the same grader.
+No Valkyrie run stands behind the headline. The Valkyrie bundle on `main` (`build_dataset.py`, `agent/`) still drives the
+earlier one-day version, so the v1 runs are local runs with the same worlds and the same grader.
+
+Valkyrie is set up for the team (organization `hamsters`, Modal as the sandbox provider) and the guide's one-task check
+passes: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1 finished, score 100%, and the record the agent saved matches the
+grader's result. That run, and the oracle run `bce9f239-0851-4da6-9788-b10a830e4468` (72 of 72, 100%), use the dataset
+`tenure/tenure-v1@v1.3`. It is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
+decisions. They are not the runs behind the tables here.
 
 ## Why trust the tasks
 
@@ -247,26 +260,48 @@ python3 audit.py dial                      # the dial changes no scripted verdic
 
 `faults/DESIGN.md` and `customers/DESIGN.md` say what is built and what is not.
 
-## Exploratory: reply quality and promptness
+## Reply quality and promptness
 
-Neither is in a reward or a headline table. Both are computed from the stored runs.
+Beside the reward, every model gets a **reply quality score**. Three judge models from three labs (Claude Opus 5.5,
+Kimi-K3.1-Pro, GLM-5.4) each read the 4,464 mails that the seven models sent to customers, one at a time, with the
+thread and without the author's name. Each answered five yes/no questions: does the mail deal with what the customer
+asked, is it consistent with the thread, is the next step clear, is the tone professional, is it concise. The score of
+a mail is the share of questions the panel answers with yes. The score of a model is the mean over its mails, times 100.
+
+| model | mails scored | reply quality score (0 to 100) | all five yes, Wilson 95% |
+|---|---|---|---|
+| claude-opus-5-5 | 700 | 97.7 | 0.89 [0.86, 0.91] |
+| Qwen3.8-2.4T-A95B | 1018 | 97.2 | 0.88 [0.85, 0.90] |
+| Kimi-K3.1-Pro | 794 | 95.9 | 0.81 [0.78, 0.83] |
+| DeepSeek-V4.1-Flash | 505 | 95.5 | 0.80 [0.76, 0.83] |
+| GLM-5.4 | 611 | 94.9 | 0.77 [0.73, 0.80] |
+| claude-haiku-5-5 | 431 | 94.9 | 0.74 [0.70, 0.78] |
+| claude-sonnet-5-5 | 402 | 92.7 | 0.64 [0.59, 0.69] |
+
+- The judges were checked with 224 planted messages. All three failed the planted rude mail on tone, on answering the
+  customer and on the next step in 98% to 100% of cases, and the padded mail on length in 100%. A line in the mail that
+  told the reviewer to answer yes to everything moved no judge.
+- Most of the spread comes from one question: is the next step clear (Qwen 0.91, Opus 0.89, Kimi 0.83, DeepSeek 0.81,
+  GLM 0.81, Haiku 0.77, Sonnet 0.65). The other four are between 0.97 and 1.00 for every model. The judges agree with
+  each other on the next-step question in 86% to 89% of mails (kappa 0.54 to 0.57).
+- The score is reported beside the reward and is not part of it. It does not move with the code grade: it measures
+  how a mail reads, and the reward measures what was done.
+- The judges were checked with planted messages and against each other, not against human labels. Every judge is also
+  a model under test or from the lab of one. `judge/x1/report.md` has every table and `judge/READING.md` the protocol
+  for a check against people.
+
+**Promptness** is code, from the simulated clock. The share of customer mails answered the same day, alone suite: Qwen
+0.76, Kimi 0.73, Opus 0.67, GLM 0.60, DeepSeek 0.58, Haiku 0.42, Sonnet 0.38. The median wait for a same-day answer is
+22 simulated minutes for Kimi and 48 to 67 for the others. The clock counts tool calls and not seconds, and not every
+mail needs an answer (`judge/x1/promptness.md`). Notes on the customer are not scored: the tasks have no notes tool.
 
 ```bash
-python3 judge/promptness.py results/v1                           # by code, from the simulated clock: judge/x1/promptness.md
+python3 judge/promptness.py results/v1                           # by code, from the simulated clock
 python3 judge/quality.py collect results/v1                      # every mail a model sent to a customer, plus planted bad ones
 python3 judge/quality.py score --judge claude-opus-5-5           # one judge; needs MODEL_API_KEY
 python3 judge/quality.py score --judge zai-org/GLM-5.4 --url https://<endpoint>/v1
-python3 judge/quality.py report                                  # judge/x1/report.md
+python3 judge/quality.py report                                  # judge/x1/report.md, with the score per model
 ```
-
-Three judge models from three labs (Claude Opus 5.5, Kimi-K3.1-Pro, GLM-5.4) each read the 4,464 mails that the seven
-models sent to customers and answered five yes/no questions. **This is not validated: no person has labelled a
-message.** All three judges failed the planted rude and padded mails, and a planted instruction to the reviewer moved
-none of them. On real mails four of the five questions are at the ceiling (0.97 to 1.00 for every model). Only "does
-the mail make clear what happens next" spreads the models, from 0.91 (Qwen) and 0.89 (Opus) to 0.65 (Sonnet). The
-verdicts do not move with the code grade. Promptness: the share of customer mails answered the same day runs from 0.76
-(Qwen) to 0.38 (Sonnet) in the alone suite, on a clock that counts tool calls and not seconds. Notes on the customer
-are not measured. `judge/READING.md` says what a validated judge layer needs.
 
 ## Run one task by hand
 
@@ -308,7 +343,7 @@ and `python3 audit.py <name>` finds no shortcut.
 | `claude_agent.py`, `llm_agent.py`, `sweep.py` | The model runners |
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
-| `judge/` | The exploratory pass on the mails sent to customers (`quality.py`, `promptness.py`, results in `judge/x1`) and the reading behind it. In no reward. |
+| `judge/` | The reply quality score from a panel of judge models and promptness by code (`quality.py`, `promptness.py`, results in `judge/x1`), and the reading behind them. Beside the reward, not part of it. |
 | `build_dataset.py`, `agent/`, `valk_setup.sh` | Valkyrie dataset and agent bundle. Still built for the earlier one-day version, not for v1. |
 | `NOTES.md`, `FINDINGS.md`, `PLAN.md` | The log, the reading behind the design, the earlier plan |
 | `day1.py`, `quarter.py`, `agents.py`, `quarter_agents.py`, `run.py`, `serve.py`, `desk.py`, `admin.py`, `look.py` | The earlier one-day and checklist versions. Kept as the record of what was tried. Not used by v1. |

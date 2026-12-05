@@ -133,7 +133,7 @@ Measure: written here before the first headline run so that nothing is chosen af
 - lesson: a gate needs a real run against it before a sweep, like a task does. And two tables that count the same thing two ways are worth having.
 - not done: no person has marked a label sample, so there is no agreement number. No Valkyrie run. The fault dial (Table 9) was not run.
 
-## 2026-12-05 Exploratory pass x1: can judge models and the clock say anything about reply quality and promptness
+## 2026-12-05 Reply quality x1: can judge models and the clock say anything about reply quality and promptness
 
 - question: asked for at 16:05 ET: score the quality of the replies, their speed and the notes on the customer, with no labelled examples. What can be said without labels, and how much of it is noise?
 - built: `judge/quality.py` (collect, score, report) and `judge/promptness.py`. Nothing enters a reward or a headline table. The rubric, the prompt and the planted messages are version x1 and were fixed before the first full judge run.
@@ -143,3 +143,6 @@ Measure: written here before the first headline run so that nothing is chosen af
 - what it is worth: the judges are not validated against people, so the next-step ranking is what three models said. Four questions at the ceiling means the rubric is too easy for these mails, or the mails are all fine; without labels the two cannot be told apart.
 - not built: notes on the customer. The tasks have no notes tool, and a tool added now would change the tasks after the freeze.
 - lesson: planted bad messages cost almost nothing and are the one check on a judge that needs no person. They should be subtler next time.
+- 17:08 ET, decided by the team lead: the judge pass is reported as a reply quality score per model (Table J0 in judge/x1/report.md: the mean share of the five questions the panel answers yes, times 100) and stands beside the reward. Scores: Opus 97.7, Qwen 97.2, Kimi 95.9, DeepSeek 95.5, GLM 94.9, Haiku 94.9, Sonnet 92.7. The evidence behind it is unchanged: planted messages and agreement between judges, no human labels.
+- 17:08 ET: the product is named SalesmanBench in the documents. Code, commits and the Valkyrie dataset keep the working name tenure.
+- 17:05 ET: the Valkyrie guide's one-task check passes (run 05c8d6db-874a-4d38-a885-4345b3aab79e, 1 of 1, 100%, agent record equal to the grader's replay). It uses the dataset built from the branch tenure-v1.3 (pull request #22), not main's tasks.

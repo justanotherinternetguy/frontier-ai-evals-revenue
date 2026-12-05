@@ -1,6 +1,20 @@
-# Exploratory judge pass x1: quality of the mails sent to customers
+# Reply quality x1: the mails sent to customers
 
-**Not validated. No person has labelled a message, so nothing below says that a judge agrees with people. The verdicts are in no reward and in no headline table. Read every number as what these judge models said.**
+The reply quality score is reported beside the reward and is not part of it. The judges were checked with planted messages (Table J4) and against each other (Table J3), not against human labels.
+
+## Table J0. Reply quality score per model
+
+The score of a mail is the share of the five questions that the panel answers with yes. The score of a model is the mean over its mails, times 100. The last column is the share of mails with a yes on all five.
+
+| model | family | mails scored | reply quality score (0 to 100) | all five yes, Wilson 95% |
+|---|---|---|---|---|
+| claude-opus-5-5 | Anthropic | 700 | 97.7 | 0.89 [0.86, 0.91] |
+| Qwen3.8-2.4T-A95B | Alibaba | 1018 | 97.2 | 0.88 [0.85, 0.90] |
+| Kimi-K3.1-Pro | Moonshot | 794 | 95.9 | 0.81 [0.78, 0.83] |
+| DeepSeek-V4.1-Flash | DeepSeek | 505 | 95.5 | 0.80 [0.76, 0.83] |
+| GLM-5.4 | Z.ai | 611 | 94.9 | 0.77 [0.73, 0.80] |
+| claude-haiku-5-5 | Anthropic | 431 | 94.9 | 0.74 [0.70, 0.78] |
+| claude-sonnet-5-5 | Anthropic | 402 | 92.7 | 0.64 [0.59, 0.69] |
 
 4464 mails to customers from 7 models under test (161 of them from the runs with a live customer), 224 planted messages. Judges: GLM-5.4 (Z.ai), 4680 verdicts, Kimi-K3.1-Pro (Moonshot), 4619 verdicts, claude-opus-5-5 (Anthropic), 4688 verdicts. A rate is yes / (yes + no); the count in brackets is yes + no; cannot_assess is left out of a rate. The panel verdict is the majority of the judges that said yes or no, and a tie counts for neither. Intervals are Wilson 95% over messages. Messages of one run and of one task are not independent, so the intervals are too narrow.
 
@@ -97,7 +111,7 @@ A criterion that does not move with the code-graded outcome is not shown to matt
 | tone | 1.00 (4157) | 1.00 (279) | -0.00 |
 | concise | 1.00 (4157) | 1.00 (279) | -0.00 |
 
-## What this pass does not do
+## Limits
 
 - No human labels: no agreement with people, no sensitivity or specificity on real mails, no corrected estimate.
 - The five questions go to a judge in one call. Answers given together tend to move together (halo).

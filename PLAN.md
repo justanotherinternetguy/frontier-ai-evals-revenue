@@ -1,4 +1,4 @@
-# Tenure: a simulated office for testing and training agents
+# SalesmanBench: a simulated office for testing and training agents
 
 Evidence for the choices below is in `FINDINGS.md`. RevBench paths point at the clone in `/private/tmp/claude-501/s/974602202250/scratchpad/revbench/repo/tasks/run-economic-buyer-decision/` (written `RB/` below). The clone is temporary.
 
@@ -114,12 +114,12 @@ Two things vary at the start of each step: whose world state it is, and what the
 | Arm | World state | Memory | What it gives |
 | --- | --- | --- | --- |
 | Stage baseline | Reference (as a correct agent left it) | None | Short-task skill at each step |
-| Tenure, none | The agent's own | None | Cost of inheriting its own book like a new hire |
-| Tenure, notes | Own | Its own notes folder | The realistic deployed setting |
-| Tenure, compacted | Own | Harness summary | Compaction loss |
-| Tenure, full | Own | Raw history | Long-context effects |
+| SalesmanBench, none | The agent's own | None | Cost of inheriting its own book like a new hire |
+| SalesmanBench, notes | Own | Its own notes folder | The realistic deployed setting |
+| SalesmanBench, compacted | Own | Harness summary | Compaction loss |
+| SalesmanBench, full | Own | Raw history | Long-context effects |
 
-Stage baseline to "tenure, none" is the damage the agent did to the world. "Tenure, none" to the memory arms is what memory adds or costs. The two do not add up exactly, and the write-up should say so.
+Stage baseline to "tenure, none" is the damage the agent did to the world. "SalesmanBench, none" to the memory arms is what memory adds or costs. The two do not add up exactly, and the write-up should say so.
 
 The reference world includes good CRM notes. So a fact said once in a call is recoverable by a fresh agent only if the earlier self wrote it down. That makes the question concrete: does the agent leave enough for its future self.
 

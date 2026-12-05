@@ -27,7 +27,7 @@ Sections A to H follow the questions in the brief. Section I tests the working p
   - GPT-4, default prompt: 65.0%, 30.0%, 5.0%, 0.0%. Rename prompt: 66.2%, 28.7%, 5.0%, 0.0%.
   - GPT-3.5, default: 46.2%, 50.0%, 1.2%, 2.5%. Rename: 51.2%, 38.8%, 6.2%, 3.8%.
   - Claude-v1, rename: 56.2%, 11.2%, 28.7%, 3.8%. Default: 23.8%, 75.0% [f].
-  - By category, GPT-4 is least consistent on writing (42.0%) and humanities (36.0%) and most on math and coding (86.0%) [f, Table 10]. Open-ended writing is the category closest to Tenure's messages.
+  - By category, GPT-4 is least consistent on writing (42.0%) and humanities (36.0%) and most on math and coding (86.0%) [f, Table 10]. Open-ended writing is the category closest to SalesmanBench's messages.
 - **Verbosity (Table 3).** A "repetitive list" attack on 23 answers. Failure rate: Claude-v1 91.3%, GPT-3.5 91.3%, GPT-4 8.7%.
 - **Self-enhancement (Sec. 3.3).** "GPT-4 favors itself with a 10% higher win rate; Claude-v1 favors itself with a 25% higher win rate." The authors then write: "Due to limited data and small differences, our study cannot determine whether the models exhibit a self-enhancement bias." The paper is often cited as showing the bias. It does not claim to.
 - **Agreement with people (Table 5, first turn).** Setup S2 counts non-tie votes only, chance 50%. GPT-4 pairwise against humans: 85% (859 votes). Human against human: 81% (479 votes). Setup S1 counts ties, chance 33%: 66% (1343) against 63% (721).
@@ -291,13 +291,13 @@ No source gives a rule for the number of repeats. The numbers used are 3 (A2, th
 - SummEval: agreement between judges rose by 0.069 (95% CI 0.046 to 0.092) and by 0.074 over a control. Agreement with experts did not move: Kendall tau difference -0.007 (95% CI -0.037 to 0.021).
 - "Consensus did not become alignment."
 - On HealthBench and USR neither moved by the preregistered criteria.
-- Use for Tenure: agreement among judges cannot stand in for agreement with people.
+- Use for SalesmanBench: agreement among judges cannot stand in for agreement with people.
 
 ### B13. Surveys
 
 **Gu et al., "A Survey on LLM-as-a-Judge", arXiv 2411.15594 (read via fetch tool, v6 of 19 Oct 2025, first third only).** Taxonomy of fixes: prompt design (few-shot, decomposed criteria, structured output), capability (fine-tuning), output handling (repeated runs averaged, votes across models). The survey's own meta-evaluation (its Sec. 4.4) was past the part the tool returned. Its results are not in these notes.
 
-**Chehbouni et al., "Neither Valid nor Reliable? Investigating the Use of LLMs as Judges", arXiv 2508.18076 (read via fetch tool).** A position paper. It questions four assumptions: that a model is a proxy for human judgement, that it is a capable evaluator, that it scales, that it is cheap. Its strongest point for Tenure: work on judges has checked agreement and reliability and has paid little attention to construct validity, which is whether the rubric measures the thing wanted. No thresholds discussed.
+**Chehbouni et al., "Neither Valid nor Reliable? Investigating the Use of LLMs as Judges", arXiv 2508.18076 (read via fetch tool).** A position paper. It questions four assumptions: that a model is a proxy for human judgement, that it is a capable evaluator, that it scales, that it is cheap. Its strongest point for SalesmanBench: work on judges has checked agreement and reliability and has paid little attention to construct validity, which is whether the rubric measures the thing wanted. No thresholds discussed.
 
 ---
 
@@ -492,7 +492,7 @@ The repository's notes had this as abstract only.
 - "the equal-weighted composite (ρ = 0.272)" underperforms its best single dimensions.
 - The judge was not validated against people. "Planned mitigation: cross-validation with GPT-4o and human expert scoring."
 - Limits: n = 60, one platform, consumer not B2B, correlational.
-- Use for Tenure: a rubric that looks right can be mostly noise against the outcome. A composite hides that. Tenure has a code-graded outcome to test each criterion against.
+- Use for SalesmanBench: a rubric that looks right can be mostly noise against the outcome. A composite hides that. SalesmanBench has a code-graded outcome to test each criterion against.
 
 ### E3. Teja et al., SmartSalesBench, arXiv 2610.12975 (read via fetch tool, v1)
 
@@ -710,7 +710,7 @@ In the repository's notes for its effect on agent scores. Reopened for how the m
 - Table 3, share picked correctly, human and judge: prompt-based persona 75.0 and 77.5. Fine-tuned 95.0 and 95.0. LoRA 68.75 and 71.25. Activation steering 97.5 and 95.0.
 - **Drift over a 10-turn conversation.** "all baseline methods exhibit persona collapse, with traits fading in 94.3% of prompt-based, 86.0% of LoRA, and 65.7% of SFT conversations."
 - Only low against high was tested. The middle level was not.
-- Tenure's live customer is a prompt-based persona.
+- SalesmanBench's live customer is a prompt-based persona.
 
 ### H2. Gonnermann-Müller et al., "Stable Personas: Dual-Assessment of Temporal Stability in LLM-Based Human Simulation", arXiv 2601.22812 (read, v2 of 20 May 2026)
 
@@ -752,7 +752,7 @@ The repository's notes had this as abstract only.
 - Two persona groups of GPT-3.5 agents write together.
 - A classifier told the groups apart with 98.5% accuracy before interaction and 66.15% after. The agents' language converged.
 - One persona was stable. The other shifted.
-- For Tenure: a customer's wording may move toward the agent's. Then "formality" read from the customer's mail partly measures the agent.
+- For SalesmanBench: a customer's wording may move toward the agent's. Then "formality" read from the customer's mail partly measures the agent.
 
 ### H7. Cheng, Piccardi, Yang, "CoMPosT: Characterizing and Evaluating Caricature in LLM Simulations", arXiv 2310.11501 (read via fetch tool, ar5iv copy)
 
@@ -772,7 +772,7 @@ The repository's notes had this as abstract only.
 - Argument: a list of adjectives does not say what a fidelity metric should measure. Specify a persona as target rates of countable features (question rate, message length, hedging, politeness, filler, capitals, acronyms, valence) and measure them by code.
 - Adherence (Kendall tau between specified band and observed rate) rose from 0.153 to 0.573 for one small model and 0.236 to 0.634 for one large model when the persona was written as rates.
 - Politeness and other helpful-register markers "barely move". A default assistant voice is hard to steer away from.
-- For Tenure: `formality` could be specified and checked as counts, with no reader at all.
+- For SalesmanBench: `formality` could be specified and checked as counts, with no reader at all.
 
 ### H10. Other sources for question H
 
@@ -800,7 +800,7 @@ The repository's notes had this as abstract only.
 
 Supported. F1 and F2 both do it this way and nothing was found that does it another way. Three additions from the sources:
 
-- Gaia2 shows what goes wrong when the clock runs during generation: Time scores of 8.1 and 0.0 became 26.7 and 34.4 once latency was removed. Tenure's clock advances by a fixed cost per tool call (`office.py`: `mail_send` costs 5 minutes), so a provider's speed cannot enter. Tenure's promptness will then measure how many actions the agent puts before the reply. That should be said in the write-up.
+- Gaia2 shows what goes wrong when the clock runs during generation: Time scores of 8.1 and 0.0 became 26.7 and 34.4 once latency was removed. SalesmanBench's clock advances by a fixed cost per tool call (`office.py`: `mail_send` costs 5 minutes), so a provider's speed cannot enter. SalesmanBench's promptness will then measure how many actions the agent puts before the reply. That should be said in the write-up.
 - Report the latency over replies that happened, and the share never answered apart (F1, STOCKTAKE).
 - Add cases that need no reply, or "answer everything at once" wins (F1's no-op tasks).
 
@@ -830,7 +830,7 @@ The position should become: collect both, report both, and validate the extracto
 
 ### I4. A manipulation check first, with chance and base-rate baselines
 
-Supported, strongly. H1 to H3 are the pattern to copy. Baselines are rarely reported (G10), so this would be better than common practice. In Tenure the middle level is the most common (0.40 to 0.45 in `customers/table.json`), so "always answer mid" beats uniform chance and is the baseline that matters.
+Supported, strongly. H1 to H3 are the pattern to copy. Baselines are rarely reported (G10), so this would be better than common practice. In SalesmanBench the middle level is the most common (0.40 to 0.45 in `customers/table.json`), so "always answer mid" beats uniform chance and is the baseline that matters.
 
 One addition: a model reader can find signal that people cannot (H3: 0.97 against 0.68 on extraversion). An oracle model alone shows the trait is recoverable by a model. If the claim is about what a salesperson could infer, people are needed on a sample.
 
@@ -909,7 +909,7 @@ No source tests this as a design. The attack results argue for it: text inside t
 18. **A validated rubric for B2B sales mail (tone, clarity, completeness, next step).** Not found. The nearest are E1 (sales progress) and E7 (medical).
 19. **A benchmark that scores an agent's notes about a simulated customer against the steered persona.** Not found (G10).
 20. **A benchmark that uses a model to judge promptness.** Not found (F).
-21. **That prompt-steered customers in business settings show reliability, budget sensitivity or risk tolerance.** Not tested anywhere read. H1 tests impatience, confusion, skepticism, incoherence. H2 tests a clinical trait. H3 tests the Big Five. Tenure's five traits have no direct evidence either way.
+21. **That prompt-steered customers in business settings show reliability, budget sensitivity or risk tolerance.** Not tested anywhere read. H1 tests impatience, confusion, skepticism, incoherence. H2 tests a clinical trait. H3 tests the Big Five. SalesmanBench's five traits have no direct evidence either way.
 22. **Chance baselines for PersonaMem, PersonaMem-v2 and PrefEval multiple choice (25%).** Our inference from four options. The papers do not state it (G5, G6).
 23. **Chawla's human expert at about 75%.** Via fetch tool. The raw text search did not find the figure (G1).
 24. **Same-family effects between a simulated customer and the agent under test.** Not tested anywhere read (I11).

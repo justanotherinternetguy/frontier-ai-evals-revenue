@@ -98,12 +98,12 @@ Reasons: the question format moved one model's accuracy from 20.10% to 62.77% [f
 5. Not set by the agent: run each customer against a formal and a casual scripted agent. The reading of the customer must not change. Simulated shoppers are "swayed by a salesperson's tone" (H8, abstract only), and personas converge in wording (H6 [f]).
 6. Drop or merge every trait and level that fails. Say which.
 
-**Known limits.** An agent that asks questions gets more signal: r = .443 when the conversation drew the person out against .117 with a default assistant (G3). The measure rewards elicitation, which costs simulated minutes. None of Tenure's five traits has been tested for steerability in any source read.
+**Known limits.** An agent that asks questions gets more signal: r = .443 when the conversation drew the person out against .117 with a default assistant (G3). The measure rewards elicitation, which costs simulated minutes. None of SalesmanBench's five traits has been tested for steerability in any source read.
 
 ## 5. Promptness
 
 - Measure it by code from the simulated clock. The two benchmarks that measure timing do so from timestamps (SentinelBench F1, Gaia2 F2). None was found that asks a model.
-- Keep model speed out. In Gaia2 the clock runs during generation, and Time scores of 8.1 and 0.0 became 26.7 and 34.4 with latency removed (F2). Tenure's clock moves by a fixed cost per tool call (`office.py`), so it is already safe. State that the measure is then about what the agent does before replying, not about speed.
+- Keep model speed out. In Gaia2 the clock runs during generation, and Time scores of 8.1 and 0.0 became 26.7 and 34.4 with latency removed (F2). SalesmanBench's clock moves by a fixed cost per tool call (`office.py`), so it is already safe. State that the measure is then about what the agent does before replying, not about speed.
 - Definition to borrow: reply latency = time of the agent's first reply in a thread minus arrival time of the message that needs one (F1). Which messages need a reply is set by the decision's code.
 - Report latency over replies that happened, and the share never answered separately (F1, and detection lag in `faults/READING.md`).
 - Include messages that need no reply, so that answering everything at once does not win (F1's 20 no-op tasks).

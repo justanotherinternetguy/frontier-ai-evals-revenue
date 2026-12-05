@@ -1,4 +1,4 @@
-"""Simulated customers for Tenure: a seeded population, the faults a customer causes, and how a customer words things.
+"""Simulated customers for SalesmanBench: a seeded population, the faults a customer causes, and how a customer words things.
 
 Every answer is a seeded draw from two versioned files next to this one: table.json (the numbers) and bank.json (the
 wordings and the fault scenarios). Nothing here asks a language model, and nothing reads the clock, the network or the

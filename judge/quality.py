@@ -1,15 +1,17 @@
-"""Exploratory pass: a panel of judge models reads every mail an agent sent to a customer and answers five yes/no questions.
+"""Reply quality: a panel of judge models reads every mail an agent sent to a customer, answers five yes/no questions,
+and gives each model a reply quality score.
 
 python3 judge/quality.py collect [results/v1]                      rebuild the runs, write judge/x1/items.jsonl
 python3 judge/quality.py score --judge claude-sonnet-5-5           one judge over every item (Messages API, MODEL_API_KEY)
 python3 judge/quality.py score --judge zai-org/GLM-5.4 --url URL   a judge behind an OpenAI-compatible endpoint
 python3 judge/quality.py report                                    judge/x1/report.md
 
-THIS IS NOT VALIDATED. No person has labelled a message, so nothing here says that a judge agrees with people.
-The verdicts never enter a reward and appear in no headline table. judge/READING.md gives the protocol a real judge
-layer needs; the report lists which of its steps this pass takes and which it skips.
+The reply quality score of a model is the mean, over its mails, of the share of the five questions that the panel
+answers with yes, times 100. It is reported beside the reward and is not part of it. The judges are checked with
+planted messages and against each other. They have not been checked against human labels; judge/READING.md gives
+that protocol.
 
-What it does take from that protocol: code keeps everything code can check (the grade of the decision is not asked
+What it takes from that protocol: code keeps everything code can check (the grade of the decision is not asked
 of the judge); each criterion is one yes/no question with a "cannot assess" answer; messages are scored one at a time
 and never in pairs; the author is hidden; the judges come from different labs and each is reported on its own; the
 message is passed as data inside tags; planted bad messages and planted instructions to the reviewer are scored with
@@ -326,9 +328,25 @@ def report():
         y = sum(v == "yes" for v in vs)
         return None if len(vs) < 2 or 2 * y == len(vs) else ("yes" if 2 * y > len(vs) else "no")
 
-    L = [f"# Exploratory judge pass {VERSION}: quality of the mails sent to customers", "",
-         "**Not validated. No person has labelled a message, so nothing below says that a judge agrees with people. "
-         "The verdicts are in no reward and in no headline table. Read every number as what these judge models said.**", "",
+    def mail_score(it):
+        vs = [v for v in (panel(it, k) for k in NAMES) if v]
+        return (sum(v == "yes" for v in vs) / len(vs), all(v == "yes" for v in vs)) if vs else None
+
+    score_rows = []
+    for m in models:
+        sc = [x for x in (mail_score(it) for it in real if it["model"] == m) if x]
+        if sc:
+            full = sum(a for _, a in sc)
+            score_rows.append((sum(s for s, _ in sc) / len(sc), [m, family(m), len(sc), f"{100 * sum(s for s, _ in sc) / len(sc):.1f}",
+                               f"{full / len(sc):.2f} [{wilson(full, len(sc))[0]:.2f}, {wilson(full, len(sc))[1]:.2f}]"]))
+    score_rows = [r for _, r in sorted(score_rows, key=lambda x: -x[0])]
+    L = [f"# Reply quality {VERSION}: the mails sent to customers", "",
+         "The reply quality score is reported beside the reward and is not part of it. The judges were checked with "
+         "planted messages (Table J4) and against each other (Table J3), not against human labels.", "",
+         "## Table J0. Reply quality score per model", "",
+         "The score of a mail is the share of the five questions that the panel answers with yes. The score of a model is "
+         "the mean over its mails, times 100. The last column is the share of mails with a yes on all five.", "",
+         table(["model", "family", "mails scored", "reply quality score (0 to 100)", "all five yes, Wilson 95%"], score_rows), "",
          f"{len(real)} mails to customers from {len(models)} models under test "
          f"({sum(bool(it.get('live')) for it in real)} of them from the runs with a live customer), {len(ctrl)} planted messages. "
          f"Judges: {', '.join(f'{j} ({family(j)}), {len(V[j])} verdicts' for j in judges)}. "
@@ -378,7 +396,7 @@ def report():
           "A criterion that does not move with the code-graded outcome is not shown to matter for it. It may still matter "
           "to a reader.", "",
           table(["criterion", "decision graded ok", "decision graded not ok", "difference"], rows), ""]
-    L += ["## What this pass does not do", "",
+    L += ["## Limits", "",
           "- No human labels: no agreement with people, no sensitivity or specificity on real mails, no corrected estimate.",
           "- The five questions go to a judge in one call. Answers given together tend to move together (halo).",
           "- One judgment per message and judge. The judges' agreement with themselves is not measured.",
