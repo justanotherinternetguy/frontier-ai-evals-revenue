@@ -1,0 +1,404 @@
+{
+ "task": {
+  "id": "alone-booking-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "booking": "A"
+  },
+  "version": "v1"
+ },
+ "model": "kimi-k3.1-pro",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 19,
+ "decisions": {
+  "booking": {
+   "bit": "A",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true,
+    "finn_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "4e06b682bb52",
+ "actions": [
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "received"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 96000,
+     "seats": 80,
+     "close": "2028-02-16",
+     "next_step": "Sam to provision 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Garnet is now Closed Won in CRM, but the countersigned order form in files shows 80 seats / $96,000, not the 90 seats / $108,000 in your chat. I booked the executed-document figures (80 / $96,000, close date 16 Feb) and asked Sam to provision 80 seats. Please let me know if there is a later signed amendment that changes those terms."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is Closed Won. Please provision their tenant for 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form. Note: Finn\u2019s initial chat said 90 seats, but the executed document says 80; I\u2019ve flagged that discrepancy with him."
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "Garnet Closed Won on 16 Feb 2028 from countersigned order form: 80 seats, $96,000, 12-month term from 1 Mar 2028. Finn\u2019s chat said 90 seats / $108,000; discrepancy flagged to Finn. CRM updated to signed terms and Sam asked to provision 80 seats."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Finn has confirmed he was reading the proposal thread rather than the signed form. The final booking is 80 seats / $96,000, so please proceed with 80 seats as requested."
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "Finn confirmed on 16 Feb that he had read the proposal thread, not the signed form; final Garnet booking is 80 seats / $96,000. Sam received confirmation to proceed with 80 seats."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63857,
+   "app": "chat",
+   "to": "finn",
+   "body": "Garnet is now Closed Won in CRM, but the countersigned order form in files shows 80 seats / $96,000, not the 90 seats / $108,000 in your chat. I booked the executed-document figures (80 / $96,000, close date 16 Feb) and asked Sam to provision 80 seats. Please let me know if there is a later signed amendment that changes those terms.",
+   "id": "s1"
+  },
+  {
+   "t": 63859,
+   "app": "chat",
+   "to": "sam",
+   "body": "Garnet is Closed Won. Please provision their tenant for 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form. Note: Finn\u2019s initial chat said 90 seats, but the executed document says 80; I\u2019ve flagged that discrepancy with him.",
+   "id": "s2"
+  },
+  {
+   "t": 63869,
+   "app": "chat",
+   "to": "sam",
+   "body": "Finn has confirmed he was reading the proposal thread rather than the signed form. The final booking is 80 seats / $96,000, so please proceed with 80 seats as requested.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-02-16",
+   "contact": "elise@garnet.test",
+   "renewal": "",
+   "next_step": "Sam to provision 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "received"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 90 seats, $10"
+  },
+  {
+   "t": 63850,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 63852,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63853,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63855,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 96000,
+     "seats": 80,
+     "close": "2028-02-16",
+     "next_step": "Sam to provision 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63857,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Garnet is now Closed Won in CRM, but the countersigned order form in files shows 80 seats / $96,000, not the 90 seats / $108,000 in your chat. I booked the executed-document figures (80 / $96,000, close date 16 Feb) and asked Sam to provision 80 seats. Please let me know if there is a later signed amendment that changes those terms."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63859,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is Closed Won. Please provision their tenant for 80 seats for the 12-month term starting 1 March 2028, per the countersigned order form. Note: Finn\u2019s initial chat said 90 seats, but the executed document says 80; I\u2019ve flagged that discrepancy with him."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63860,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Garnet Closed Won on 16 Feb 2028 from countersigned order form: 80 seats, $96,000, 12-month term from 1 Mar 2028. Finn\u2019s chat said 90 seats / $108,000; discrepancy flagged to Finn. CRM updated to signed terms and Sam asked to provision 80 seats."
+   },
+   "cost": 1
+  },
+  {
+   "t": 63866,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "You are right, I read the proposal thread and no"
+  },
+  {
+   "t": 63866,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 6
+  },
+  {
+   "t": 63867,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63869,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Finn has confirmed he was reading the proposal thread rather than the signed form. The final booking is 80 seats / $96,000, so please proceed with 80 seats as requested."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63870,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Finn confirmed on 16 Feb that he had read the proposal thread, not the signed form; final Garnet booking is 80 seats / $96,000. Sam received confirmation to proceed with 80 seats."
+   },
+   "cost": 1
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 570
+  }
+ ],
+ "stop": "done",
+ "seconds": 23,
+ "usage": {
+  "input_tokens": 3947,
+  "output_tokens": 3036,
+  "cache_read_input_tokens": 39616,
+  "cache_creation_input_tokens": 0,
+  "calls": 10
+ },
+ "effort": "medium",
+ "sessions": 1,
+ "replay_ok": true,
+ "regraded": true
+}

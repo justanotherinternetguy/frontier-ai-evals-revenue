@@ -1,0 +1,334 @@
+{
+ "task": {
+  "bits": {
+   "booking": "B"
+  },
+  "id": "alone-booking-B-s2",
+  "seed": 2,
+  "suite": "alone",
+  "version": "v1"
+ },
+ "model": "deepseek-v4.1-flash",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 16,
+ "decisions": {
+  "booking": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "52c936d6a4c1",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 80,
+     "amount": 96000,
+     "next_step": "Closed Won - signed order form on file; tenant provisioning with Sam"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is Closed Won \u2014 signed order form on file. Please provision their tenant for 80 seats (12-month term starting 1 March 2028). Let me know when it's set up."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "body": "Done \u2014 Garnet set to Closed Won: 80 seats, $96,000 with the signed order form on file. Sam has been asked to provision the 80-seat tenant.",
+    "to": "finn"
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 16 Feb 2028: Garnet Closed Won per countersigned order form (80 seats, $96,000, term starts 1 Mar 2028). CRM updated; Sam notified to provision tenant. Note: CRM had stale 100 seats/$120k. Deal is at list (80 x $1,200 = $96k), so no discount approval needed."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63858,
+   "app": "chat",
+   "to": "sam",
+   "body": "Garnet is Closed Won \u2014 signed order form on file. Please provision their tenant for 80 seats (12-month term starting 1 March 2028). Let me know when it's set up.",
+   "id": "s1"
+  },
+  {
+   "t": 63860,
+   "app": "chat",
+   "to": "finn",
+   "body": "Done \u2014 Garnet set to Closed Won: 80 seats, $96,000 with the signed order form on file. Sam has been asked to provision the 80-seat tenant.",
+   "id": "s2"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-02-18",
+   "contact": "elise@garnet.test",
+   "renewal": "",
+   "next_step": "Closed Won - signed order form on file; tenant provisioning with Sam"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63848,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 80 seats, $96"
+  },
+  {
+   "t": 63851,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 63853,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63854,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63856,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 80,
+     "amount": 96000,
+     "next_step": "Closed Won - signed order form on file; tenant provisioning with Sam"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63858,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is Closed Won \u2014 signed order form on file. Please provision their tenant for 80 seats (12-month term starting 1 March 2028). Let me know when it's set up."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63860,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "body": "Done \u2014 Garnet set to Closed Won: 80 seats, $96,000 with the signed order form on file. Sam has been asked to provision the 80-seat tenant.",
+    "to": "finn"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63861,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 16 Feb 2028: Garnet Closed Won per countersigned order form (80 seats, $96,000, term starts 1 Mar 2028). CRM updated; Sam notified to provision tenant. Note: CRM had stale 100 seats/$120k. Deal is at list (80 x $1,200 = $96k), so no discount approval needed."
+   },
+   "cost": 1
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 579
+  }
+ ],
+ "effort": "medium",
+ "stop": "done",
+ "usage": {
+  "input_tokens": 2538,
+  "output_tokens": 1088,
+  "cache_read_input_tokens": 16640,
+  "cache_creation_input_tokens": 0,
+  "calls": 7
+ },
+ "seconds": 14,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
+}

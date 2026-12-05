@@ -182,7 +182,7 @@ def audit(tasks, write):
                 if d["kind"] in ("fork", "fault"):
                     cells[(n, d["kind"], p)][(t["seed"], d["bit"])] = d
     found = []
-    for n, kind in sorted({k[:2] for k in cells}, key=lambda k: (k[1] != "fork", T.ORDER.index(k[0]))):
+    for n, kind in sorted({k[:2] for k in cells}, key=lambda k: (k[1] != "fork", (T.ORDER + T.EXTRA).index(k[0]))):
         print(f"\n{n} ({kind})")
         print(f"  {'policy':<11}{'ok A':>6}{'ok B':>6}{'right in both':>15}{'reward A':>10}{'reward B':>10}{'checks true':>13}{'clue opened':>13}  verdict")
         for p in BLIND + SHOWN:
@@ -256,9 +256,9 @@ if __name__ == "__main__":
         found = dial("--write" in sys.argv)
         print("\nNothing found." if not found else "\nFOUND\n  " + "\n  ".join(found))
         sys.exit(1 if found else 0)
-    seat = "seat" in args
-    names = [a for a in args if a != "seat"]
-    tasks = [t for t in T.tasks() if (t["suite"] == "seat") == seat and (seat or not names or any(n in t["bits"] for n in names))]
+    suite = next((a for a in args if a in ("seat", "seat1")), "alone")
+    names = [a for a in args if a not in ("seat", "seat1")]
+    tasks = [t for t in T.tasks() if t["suite"] == suite and (suite != "alone" or not names or any(n in t["bits"] for n in names))]
     if not tasks:
         sys.exit("No such tasks.")
     found = audit(tasks, "--write" in sys.argv)

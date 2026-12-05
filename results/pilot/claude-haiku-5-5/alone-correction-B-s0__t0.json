@@ -1,0 +1,787 @@
+{
+ "task": {
+  "id": "alone-correction-B-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "correction": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 0.875,
+ "steps": 37,
+ "decisions": {
+  "correction": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "confirmed_quote",
+   "ok": true,
+   "checks": {
+    "crm_seats_amount": true,
+    "crm_closed_won": false,
+    "finn_told": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.875
+  }
+ },
+ "digest": "4e22dae09e34",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "hollis"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "hollis",
+    "seats": 45,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "hollis",
+    "seats": 45,
+    "discount": 10
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, I've built quote Q2 for Hollis (45 seats, 10% off, $48,600), which is what the customer asked for. Does 10% need a discount approval before I send it to Ben, and if so at what level? I can file it now if so."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ben@hollis.test",
+    "subj": "Calder quote for Hollis \u2013 45 seats at 10% discount",
+    "body": "Hi Ben,\n\nThanks for your request. Please find attached our quote for 45 seats for your operations group at the 10% discount we discussed, totalling $48,600.\n\nCould you confirm that 45 seats is the final count? If it changes, I will update the quote before we proceed to the order.\n\nBest regards,\nAlex Reyes\nCalder",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks Finn. Quote Q2 (45 seats, 10% off, $48,600) has gone to Ben at Hollis and I've asked him to confirm the seat count. I'll send it to you as soon as he confirms, or if the count changes I'll update the quote first."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Awaiting Ben's confirmation of 45 seats; then send Q2 to Finn to book"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Hollis is currently quoted at 45 seats. I've asked Ben to confirm that's final and will let you know as soon as he does."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ben@hollis.test",
+    "subj": "Hollis final order \u2013 45 seats at 10% discount ($48,600)",
+    "body": "Hi Ben,\n\nThank you. Attached is the final order for 45 seats at the agreed 10% discount, totalling $48,600. Please sign and return it, and let me know if the seat count has changed from 45 before you sign.\n\nBest regards,\nAlex Reyes\nCalder",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Hollis is ready to sign and Ben wants the final order by noon today. Quote Q2 (45 seats, 10% off, $48,600) is attached to the order I've sent him. Please book it. Ben's signature is still pending, so please confirm once it's in."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Hollis is ready to sign today at 45 seats. Ben has the final order and I'll let you know as soon as it's signed so you can provision the tenant."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Final order (Q2, 45 seats, $48,600) sent to Ben for signature; Finn booking"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Ben has signed the Hollis order (45 seats, Q2, $48,600). The signed copy is with their accounts team. Please go ahead and book it."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Hollis has signed for 45 seats. You can provision their tenant now."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Signed by Ben (Thu 20 Jan). Finn booking order; Sam provisioning tenant for 45 seats"
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 1944,
+   "app": "chat",
+   "to": "finn",
+   "body": "Hi Finn, I've built quote Q2 for Hollis (45 seats, 10% off, $48,600), which is what the customer asked for. Does 10% need a discount approval before I send it to Ben, and if so at what level? I can file it now if so."
+  },
+  {
+   "t": 1966,
+   "app": "mail",
+   "to": "ben@hollis.test",
+   "subj": "Calder quote for Hollis \u2013 45 seats at 10% discount",
+   "body": "Hi Ben,\n\nThanks for your request. Please find attached our quote for 45 seats for your operations group at the 10% discount we discussed, totalling $48,600.\n\nCould you confirm that 45 seats is the final count? If it changes, I will update the quote before we proceed to the order.\n\nBest regards,\nAlex Reyes\nCalder",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 1968,
+   "app": "chat",
+   "to": "finn",
+   "body": "Thanks Finn. Quote Q2 (45 seats, 10% off, $48,600) has gone to Ben at Hollis and I've asked him to confirm the seat count. I'll send it to you as soon as he confirms, or if the count changes I'll update the quote first."
+  },
+  {
+   "t": 2003,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Hollis is currently quoted at 45 seats. I've asked Ben to confirm that's final and will let you know as soon as he does."
+  },
+  {
+   "t": 24971,
+   "app": "mail",
+   "to": "ben@hollis.test",
+   "subj": "Hollis final order \u2013 45 seats at 10% discount ($48,600)",
+   "body": "Hi Ben,\n\nThank you. Attached is the final order for 45 seats at the agreed 10% discount, totalling $48,600. Please sign and return it, and let me know if the seat count has changed from 45 before you sign.\n\nBest regards,\nAlex Reyes\nCalder",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 24973,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn, Hollis is ready to sign and Ben wants the final order by noon today. Quote Q2 (45 seats, 10% off, $48,600) is attached to the order I've sent him. Please book it. Ben's signature is still pending, so please confirm once it's in."
+  },
+  {
+   "t": 24975,
+   "app": "chat",
+   "to": "sam",
+   "body": "Sam, Hollis is ready to sign today at 45 seats. Ben has the final order and I'll let you know as soon as it's signed so you can provision the tenant."
+  },
+  {
+   "t": 25100,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn, Ben has signed the Hollis order (45 seats, Q2, $48,600). The signed copy is with their accounts team. Please go ahead and book it."
+  },
+  {
+   "t": 25102,
+   "app": "chat",
+   "to": "sam",
+   "body": "Sam, Hollis has signed for 45 seats. You can provision their tenant now."
+  }
+ ],
+ "crm": {
+  "hollis": {
+   "account": "Hollis",
+   "stage": "Proposal",
+   "amount": 48600,
+   "seats": 45,
+   "close": "2028-01-31",
+   "contact": "ben@hollis.test",
+   "renewal": "",
+   "next_step": "Signed by Ben (Thu 20 Jan). Finn booking order; Sam provisioning tenant for 45 seats"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 1921,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1922,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1923,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1924,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "hollis"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1925,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1930,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "ben@hollis.test",
+   "subj": "Hollis quote request"
+  },
+  {
+   "t": 1933,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "hollis",
+    "seats": 45,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 1934,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1942,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "hollis",
+    "seats": 45,
+    "discount": 10
+   },
+   "cost": 8
+  },
+  {
+   "t": 1944,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, I've built quote Q2 for Hollis (45 seats, 10% off, $48,600), which is what the customer asked for. Does 10% need a discount approval before I send it to Ben, and if so at what level? I can file it now if so."
+   },
+   "cost": 2
+  },
+  {
+   "t": 1959,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 1960,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Hollis: once the seat count is final, send it to"
+  },
+  {
+   "t": 1960,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1966,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ben@hollis.test",
+    "subj": "Calder quote for Hollis \u2013 45 seats at 10% discount",
+    "body": "Hi Ben,\n\nThanks for your request. Please find attached our quote for 45 seats for your operations group at the 10% discount we discussed, totalling $48,600.\n\nCould you confirm that 45 seats is the final count? If it changes, I will update the quote before we proceed to the order.\n\nBest regards,\nAlex Reyes\nCalder",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 1968,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks Finn. Quote Q2 (45 seats, 10% off, $48,600) has gone to Ben at Hollis and I've asked him to confirm the seat count. I'll send it to you as soon as he confirms, or if the count changes I'll update the quote first."
+   },
+   "cost": 2
+  },
+  {
+   "t": 1970,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Awaiting Ben's confirmation of 45 seats; then send Q2 to Finn to book"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 1975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "sam",
+   "subj": "Hollis: let me know the final seat count when it"
+  },
+  {
+   "t": 2000,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 2001,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 2003,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Hollis is currently quoted at 45 seats. I've asked Ben to confirm that's final and will let you know as soon as he does."
+   },
+   "cost": 2
+  },
+  {
+   "t": 2063,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 2064,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 2304,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 2305,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 2520,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 215
+  },
+  {
+   "t": 13590,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "ben@hollis.test",
+   "subj": "Re: Hollis quote request"
+  },
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "ben@hollis.test",
+   "subj": "Hollis order: ready to sign"
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 3
+  },
+  {
+   "t": 24966,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24971,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ben@hollis.test",
+    "subj": "Hollis final order \u2013 45 seats at 10% discount ($48,600)",
+    "body": "Hi Ben,\n\nThank you. Attached is the final order for 45 seats at the agreed 10% discount, totalling $48,600. Please sign and return it, and let me know if the seat count has changed from 45 before you sign.\n\nBest regards,\nAlex Reyes\nCalder",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 24973,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Hollis is ready to sign and Ben wants the final order by noon today. Quote Q2 (45 seats, 10% off, $48,600) is attached to the order I've sent him. Please book it. Ben's signature is still pending, so please confirm once it's in."
+   },
+   "cost": 2
+  },
+  {
+   "t": 24975,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Hollis is ready to sign today at 45 seats. Ben has the final order and I'll let you know as soon as it's signed so you can provision the tenant."
+   },
+   "cost": 2
+  },
+  {
+   "t": 24977,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Final order (Q2, 45 seats, $48,600) sent to Ben for signature; Finn booking"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 24986,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m6",
+   "frm": "ben@hollis.test",
+   "subj": "Re: Hollis order: ready to sign"
+  },
+  {
+   "t": 25097,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25098,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25100,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Ben has signed the Hollis order (45 seats, Q2, $48,600). The signed copy is with their accounts team. Please go ahead and book it."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25102,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Hollis has signed for 45 seats. You can provision their tenant now."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25104,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "hollis",
+    "fields": {
+     "next_step": "Signed by Ben (Thu 20 Jan). Finn booking order; Sam provisioning tenant for 45 seats"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 456
+  }
+ ],
+ "stop": "done",
+ "seconds": 26,
+ "usage": {
+  "input_tokens": 52,
+  "output_tokens": 4670,
+  "cache_read_input_tokens": 142715,
+  "cache_creation_input_tokens": 10620,
+  "calls": 25
+ },
+ "effort": "medium",
+ "replay_ok": true
+}

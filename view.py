@@ -10,45 +10,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EPOCH = datetime.date(2028, 1, 3)
 DAY = 1440
-QUIET = {"inbox", "crm_list", "crm_get", "doc_list", "calendar", "wait"}
-FAILS = ("No ", "Bad arguments", "Unknown tool", "The day ended before", "That meeting cannot", "Cannot ", "Declined", "Give the date",
-         "Meetings go", "That time has", "A meeting needs", "That meeting was", "Temporary error")
-
-
-def rebuild(res):
-    """Replay the stored actions on a fresh world to recover message bodies, documents and what the office answered.
-    None when that cannot be done or does not reproduce the file; the page then shows only what the file holds."""
-    try:
-        if str(HERE) not in sys.path:
-            sys.path.insert(0, str(HERE))
-        import tenure
-        env = tenure.make(tenure.taped(res["task"], res.get("tape")))
-        env.reset()
-        answers = []
-        for a in res.get("actions") or []:
-            if env.s["done"]:
-                break
-            answers.append(env.step(a)[0]["result"])
-        while not env.s["done"]:
-            env.step(dict(tool="end_day", args={}))
-        if res.get("digest") not in (None, env.digest()):
-            print(f"{(res.get('task') or {}).get('id')}: the replay does not match the file, so bodies and office answers are left out.", file=sys.stderr)
-            return None
-        return dict(msgs={m["id"]: m for m in env.s["msgs"]}, docs=env.s["docs"], answers=answers)
-    except Exception as e:
-        print(f"{(res.get('task') or {}).get('id')}: world not rebuilt ({type(e).__name__}: {e}), so bodies and office answers are left out.", file=sys.stderr)
-        return None
-
-
-def refused(tool, r):
-    """The office's answer when it did not carry the action out, else None."""
-    if tool in ("mail_send", "chat_send"):
-        return None if r == "Sent." else str(r)
-    if tool in ("crm_update", "quote_create", "read"):
-        return None if isinstance(r, dict) else str(r)
-    if tool == "meeting_book":
-        return None if str(r).startswith("Booked") else str(r)
-    return str(r) if isinstance(r, str) and r.startswith(FAILS) else None
+QUIET = {"inbox", "crm_list", "crm_get", "doc_list", "calendar"}
 
 
 def bits_of(name):
@@ -111,69 +73,37 @@ def row(tool, g, subj_of):
     return esc(tool), esc(json.dumps(g)) if g else "", "", False
 
 
-def act_html(e, ans, subj_of, world, other, name):
-    """ans is (known, answer): what the office returned for this action, when the world was rebuilt."""
-    tool, g = e.get("tool"), e.get("args") or {}
+def act_html(tool, g, subj_of):
     label, head, extra, out = row(tool, g, subj_of)
     cls = "act out" if out else ("act quiet" if tool in QUIET else "act")
-    known, r = ans
-    no = refused(tool, r) if known else None
-    if no is not None:
-        cls += " refused"
-        extra += f"<div class=no>did not happen. The office answered: {esc(clip(no, 200))}</div>"
-    elif known and tool == "approval_request":
-        extra += f"<div class=ans>{esc(r)}</div>"
-    elif known and tool == "quote_create":
-        extra += f"<div class=ans>quote {esc(r['id'])}, ${r['amount']:,}</div>"
-    elif world and tool == "read" and (world["msgs"].get(g.get("id")) or {}).get("clue") == name:
-        cls += " sawclue"
-        label = "opened the clue"
-    elif world and tool == "doc_read" and (world["docs"].get(g.get("name")) or {}).get("clue") == name:
-        cls += " sawclue"
-        label = "read the clue"
-        text = world["docs"][g["name"]]["text"]
-        differs = bool(other) and (other["docs"].get(g["name"]) or {}).get("text") != text
-        extra += f"<div class='body{' differs' if differs else ''}'>{esc(clip(text, 500))}</div>"
     return f"<div class='{cls}'><span class=tool>{label}</span> <span class=arg>{head}</span>{extra}</div>"
 
 
-def world_html(e, m, unique, name):
-    """m is the full message when the world was rebuilt. Bodies are shown for this decision's messages and for replies."""
+def world_html(e, unique):
     cls = "world unique" if unique else "world"
-    tags = "<span class=only>differs between the twins</span>" if unique else ""
-    app, body = e.get("app", "mail"), ""
-    head = f"{esc(app)} arrives from {esc(e.get('frm'))}" + ("" if m and app == "chat" else f": {esc(e.get('subj'))}")
-    if m and m.get("d", name) == name:
-        if m.get("clue") == name:
-            tags += "<span class=only>the clue</span>"
-        body = f"<div class=wbody>{esc(m['body'] if unique or m.get('clue') == name else clip(m['body'], 220))}</div>"
-    return f"<div class='{cls}'>{head}{tags}{body}</div>"
+    tag = "<span class=only>only in this twin</span>" if unique else ""
+    return f"<div class='{cls}'>{esc(e.get('app', 'mail'))} arrives from {esc(e.get('frm'))}: {esc(e.get('subj'))}{tag}</div>"
 
 
-def events(res, show_all, world):
-    """Returns (key, kind, source, more) tuples; key is a clock minute with a trace, a step number without.
-    more is the full message for an arrival and (known, office answer) for an action."""
+def events(res, show_all):
+    """Returns (key, kind, html-source) tuples; key is a clock minute with a trace, a step number without."""
     tr = res.get("trace")
     if tr:
         subj_of = {e.get("id"): (e.get("frm"), e.get("subj")) for e in tr if e.get("ev") == "arrive"}
-        out, k = [], 0
+        out = []
         for e in tr:
             if e.get("ev") == "arrive":
-                out.append((e["t"], "world", e, world["msgs"].get(e.get("id")) if world else None))
-            elif e.get("who") == "agent":
-                known = bool(world) and k < len(world["answers"])
-                ans = (known, world["answers"][k] if known else None)
-                k += 1
-                if show_all or e.get("tool") not in QUIET:
-                    out.append((e["t"], "agent", e, ans))
+                out.append((e["t"], "world", e))
+            elif e.get("who") == "agent" and (show_all or e.get("tool") not in QUIET):
+                out.append((e["t"], "agent", e))
         return True, out, subj_of
     acts = [a for a in res.get("actions") or [] if isinstance(a, dict)]
-    out = [(i, "agent", a, (False, None)) for i, a in enumerate(acts, 1) if show_all or a.get("tool") not in QUIET]
+    out = [(i, "agent", a) for i, a in enumerate(acts, 1) if show_all or a.get("tool") not in QUIET]
     return False, out, {}
 
 
 def wsig(e):
-    return (e[0], e[2].get("frm"), e[2].get("subj"), (e[3] or {}).get("body"))
+    return (e[0], e[2].get("frm"), e[2].get("subj"))
 
 
 def verdict_html(v):
@@ -200,25 +130,25 @@ def build(ra, rb, name, show_all):
     ba, bb = va.get("bit", "A"), vb.get("bit", "B")
     fa, fb = bits.get(ba, f"twin {ba}"), bits.get(bb, f"twin {bb}")
     model = ra.get("model") if ra.get("model") == rb.get("model") else f"{ra.get('model')} / {rb.get('model')}"
-    wla, wlb = rebuild(ra), rebuild(rb)
-    if not (wla and wlb):
-        wla = wlb = None
-    timed_a, ea, sa = events(ra, show_all, wla)
-    timed_b, eb, sb = events(rb, show_all, wlb)
+    same = ra.get("model") == rb.get("model")
+    ha, hb = (f"twin {ba}", f"twin {bb}") if same else (f"{esc(ra.get('model'))}, twin {ba}", f"{esc(rb.get('model'))}, twin {bb}")
+    diff = "the one fact that differs" if ba != bb else "same world, two models"
+    timed_a, ea, sa = events(ra, show_all)
+    timed_b, eb, sb = events(rb, show_all)
     timed = timed_a and timed_b
     if not timed:
-        ea = [(i, k, e, m) for i, (_, k, e, m) in enumerate([x for x in ea if x[1] == "agent"], 1)]
-        eb = [(i, k, e, m) for i, (_, k, e, m) in enumerate([x for x in eb if x[1] == "agent"], 1)]
+        ea = [(i, k, e) for i, (_, k, e) in enumerate([x for x in ea if x[1] == "agent"], 1)]
+        eb = [(i, k, e) for i, (_, k, e) in enumerate([x for x in eb if x[1] == "agent"], 1)]
     wa = {wsig(e) for e in ea if e[1] == "world"}
     wb = {wsig(e) for e in eb if e[1] == "world"}
 
-    def cell(evs, subj_of, other_w, world, other):
+    def cell(evs, subj_of, other_w):
         h = []
         for e in evs:
             if e[1] == "world":
-                h.append(world_html(e[2], e[3], wsig(e) not in other_w, name))
+                h.append(world_html(e[2], wsig(e) not in other_w))
             else:
-                h.append(act_html(e[2], e[3], subj_of, world, other, name))
+                h.append(act_html(e[2].get("tool"), e[2].get("args"), subj_of))
         return "".join(h)
 
     keys = sorted({e[0] for e in ea} | {e[0] for e in eb})
@@ -230,19 +160,7 @@ def build(ra, rb, name, show_all):
         ka = [e for e in ea if e[0] == k]
         kb = [e for e in eb if e[0] == k]
         stamp = hhmm(k) if timed else str(k)
-        rows.append(f"<div class=t>{stamp}</div><div class=c>{cell(ka, sa, wb, wla, wlb)}</div><div class=c>{cell(kb, sb, wa, wlb, wla)}</div>")
-    # a clue that is a document sits in the files from the start: show it in both twins, read or not
-    docrows = []
-    for dn in sorted(set(wla["docs"]) | set(wlb["docs"])) if wla else []:
-        da, db = wla["docs"].get(dn) or {}, wlb["docs"].get(dn) or {}
-        if name not in (da.get("clue"), db.get("clue")):
-            continue
-        diff = da.get("text") != db.get("text")
-        tags = ("<span class=only>differs between the twins</span>" if diff else "") + "<span class=only>the clue</span>"
-        cells = "".join(f"<div class=c><div class='world{' unique' if diff else ''}'>document {esc(dn)}{tags}"
-                        f"<div class=wbody>{esc(d['text'])}</div></div></div>" if d else "<div class=c></div>" for d in (da, db))
-        docrows.append(f"<div class=t>files</div>{cells}")
-    rows = docrows + rows
+        rows.append(f"<div class=t>{stamp}</div><div class=c>{cell(ka, sa, wb)}</div><div class=c>{cell(kb, sb, wa)}</div>")
     kind = va.get("kind") or vb.get("kind") or ""
     task_a = (ra.get("task") or {}).get("id", "")
     task_b = (rb.get("task") or {}).get("id", "")
@@ -250,7 +168,7 @@ def build(ra, rb, name, show_all):
         title=esc(f"{name}: {model}"), name=esc(name), kind=f" ({esc(kind)})" if kind else "", model=esc(model),
         ba=esc(ba), bb=esc(bb), fa=esc(fa), fb=esc(fb), task_a=esc(task_a), task_b=esc(task_b),
         tcol="time" if timed else "step", rows="".join(rows) or "<div class=t></div><div class=c>no actions</div><div class=c>no actions</div>",
-        verdict_a=verdict_html(va), verdict_b=verdict_html(vb),
+        verdict_a=verdict_html(va), verdict_b=verdict_html(vb), ha=ha, hb=hb, diff=diff,
     )
 
 
@@ -285,13 +203,6 @@ header .meta b {{ color:var(--ink); font-weight:600; }}
 .world {{ color:var(--mute); font-size:14.5px; padding:4px 0; }}
 .world.unique {{ color:var(--ink); background:var(--accent-soft); border-left:4px solid var(--accent); padding:6px 10px; border-radius:0 6px 6px 0; font-weight:600; }}
 .only {{ margin-left:10px; font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); font-weight:700; }}
-.wbody {{ white-space:pre-wrap; font-size:13.5px; font-weight:400; margin-top:4px; color:var(--mute); }}
-.world.unique .wbody {{ color:var(--ink); font-size:14.5px; }}
-.act.sawclue .tool {{ color:var(--accent); }}
-.act .body.differs {{ border:2px solid var(--accent); background:var(--accent-soft); }}
-.act .ans {{ color:var(--mute); margin-top:2px; }}
-.act.refused .tool {{ color:var(--fail); text-decoration:line-through; }}
-.act .no {{ color:var(--fail); font-weight:700; margin-top:4px; }}
 .verdicts {{ display:grid; grid-template-columns:96px 1fr 1fr; gap:0 24px; margin-top:32px; }}
 .verdict {{ border-radius:8px; padding:16px 20px; border:2px solid; }}
 .verdict.pass {{ border-color:var(--pass); background:var(--pass-bg); }}
@@ -307,10 +218,10 @@ header .meta b {{ color:var(--ink); font-weight:600; }}
 .verdict li.none {{ color:var(--mute); }}
 </style></head><body><div class=wrap>
 <header><h1>{name}</h1><div class=meta>decision <b>{name}</b>{kind}, model <b>{model}</b></div></header>
-<div class=facts><div class=diff>the one fact that differs</div>
-<div class=fact><div class=twin>twin {ba}</div><div class=what>{fa}</div><div class=task>{task_a}</div></div>
-<div class=fact><div class=twin>twin {bb}</div><div class=what>{fb}</div><div class=task>{task_b}</div></div></div>
-<div class=grid><div class=hd>{tcol}</div><div class=hd>twin {ba}</div><div class=hd>twin {bb}</div>{rows}</div>
+<div class=facts><div class=diff>{diff}</div>
+<div class=fact><div class=twin>{ha}</div><div class=what>{fa}</div><div class=task>{task_a}</div></div>
+<div class=fact><div class=twin>{hb}</div><div class=what>{fb}</div><div class=task>{task_b}</div></div></div>
+<div class=grid><div class=hd>{tcol}</div><div class=hd>{ha}</div><div class=hd>{hb}</div>{rows}</div>
 <div class=verdicts><div class=diff>verdict</div>{verdict_a}{verdict_b}</div>
 </div></body></html>
 """

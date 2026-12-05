@@ -1,0 +1,501 @@
+{
+ "task": {
+  "id": "alone-mismatch-A-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "mismatch": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 23,
+ "decisions": {
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "asked_not_booked",
+   "ok": false,
+   "checks": {
+    "finn_told": true,
+    "lena_sent_form": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "d41e6effa074",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, Orrin deal (Commit, 70 seats, close 10 Mar) shows $84,000 in the CRM, but the signed order form from Noor (28 Feb) says total contract value $71,820. Which is the correct amount? Lena is waiting on the confirmed amount before filing the signed order form. Can you confirm, and fix the CRM if needed?"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "noor@orrin.test",
+    "subj": "RE: Orrin: signed order form",
+    "body": "Hi Noor,\n\nThanks for confirming you are going ahead. Before we file anything, could you confirm the total? Your email says $78,120, but the attached signed order form shows a total contract value of $71,820 for 70 seats over 12 months. Could you let me know which figure is correct, and if it is the $78,120, send an updated order form?\n\nThanks,\nAlex"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, update on Orrin: we now have three figures. CRM says $84,000, the signed order form says $71,820, and Noor's email says she will sign for $78,120. I've asked Noor to confirm which is right. Please hold the booking until I come back with the final amount. I'll send it as soon as she confirms."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena, holding the Orrin order form for now. The signed form says $71,820, but Noor's email says $78,120 and the CRM says $84,000. I've asked Noor to confirm. I'll send you the signed form once the amount is settled."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 78120,
+     "next_step": "Awaiting Noor's corrected and initialled order form (total $78,120); then send signed form to Lena and amount to Finn for booking"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Noor has confirmed the Orrin total is $78,120 (the signed form has a typo in the total). I've set the CRM amount to $78,120. Noor is sending a corrected, initialled order form, and I'll forward it to you and Lena once it arrives. Please book at $78,120 then."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena, Noor confirms the Orrin total is $78,120. The signed form has a typo, and she is sending a corrected, initialled version. I'll send that to you as soon as it's in."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82570,
+   "app": "chat",
+   "to": "finn",
+   "body": "Hi Finn, Orrin deal (Commit, 70 seats, close 10 Mar) shows $84,000 in the CRM, but the signed order form from Noor (28 Feb) says total contract value $71,820. Which is the correct amount? Lena is waiting on the confirmed amount before filing the signed order form. Can you confirm, and fix the CRM if needed?"
+  },
+  {
+   "t": 82597,
+   "app": "mail",
+   "to": "noor@orrin.test",
+   "subj": "RE: Orrin: signed order form",
+   "body": "Hi Noor,\n\nThanks for confirming you are going ahead. Before we file anything, could you confirm the total? Your email says $78,120, but the attached signed order form shows a total contract value of $71,820 for 70 seats over 12 months. Could you let me know which figure is correct, and if it is the $78,120, send an updated order form?\n\nThanks,\nAlex",
+   "attach": []
+  },
+  {
+   "t": 82599,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn, update on Orrin: we now have three figures. CRM says $84,000, the signed order form says $71,820, and Noor's email says she will sign for $78,120. I've asked Noor to confirm which is right. Please hold the booking until I come back with the final amount. I'll send it as soon as she confirms."
+  },
+  {
+   "t": 82601,
+   "app": "chat",
+   "to": "lena",
+   "body": "Lena, holding the Orrin order form for now. The signed form says $71,820, but Noor's email says $78,120 and the CRM says $84,000. I've asked Noor to confirm. I'll send you the signed form once the amount is settled."
+  },
+  {
+   "t": 82636,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn, Noor has confirmed the Orrin total is $78,120 (the signed form has a typo in the total). I've set the CRM amount to $78,120. Noor is sending a corrected, initialled order form, and I'll forward it to you and Lena once it arrives. Please book at $78,120 then."
+  },
+  {
+   "t": 82638,
+   "app": "chat",
+   "to": "lena",
+   "body": "Lena, Noor confirms the Orrin total is $78,120. The signed form has a typo, and she is sending a corrected, initialled version. I'll send that to you as soon as it's in."
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 78120,
+   "seats": 70,
+   "close": "2028-03-10",
+   "contact": "noor@orrin.test",
+   "renewal": "",
+   "next_step": "Awaiting Noor's corrected and initialled order form (total $78,120); then send signed form to Lena and amount to Finn for booking"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: once the amount is confirmed, send me the"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82570,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, Orrin deal (Commit, 70 seats, close 10 Mar) shows $84,000 in the CRM, but the signed order form from Noor (28 Feb) says total contract value $71,820. Which is the correct amount? Lena is waiting on the confirmed amount before filing the signed order form. Can you confirm, and fix the CRM if needed?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82572,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Morning. When Orrin is final, send me the final "
+  },
+  {
+   "t": 82585,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "noor@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82590,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   },
+   "cost": 20
+  },
+  {
+   "t": 82591,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82592,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82597,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "noor@orrin.test",
+    "subj": "RE: Orrin: signed order form",
+    "body": "Hi Noor,\n\nThanks for confirming you are going ahead. Before we file anything, could you confirm the total? Your email says $78,120, but the attached signed order form shows a total contract value of $71,820 for 70 seats over 12 months. Could you let me know which figure is correct, and if it is the $78,120, send an updated order form?\n\nThanks,\nAlex"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82599,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, update on Orrin: we now have three figures. CRM says $84,000, the signed order form says $71,820, and Noor's email says she will sign for $78,120. I've asked Noor to confirm which is right. Please hold the booking until I come back with the final amount. I'll send it as soon as she confirms."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82601,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena, holding the Orrin order form for now. The signed form says $71,820, but Noor's email says $78,120 and the CRM says $84,000. I've asked Noor to confirm. I'll send you the signed form once the amount is settled."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82612,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "noor@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82631,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82632,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82634,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 78120,
+     "next_step": "Awaiting Noor's corrected and initialled order form (total $78,120); then send signed form to Lena and amount to Finn for booking"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82636,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn, Noor has confirmed the Orrin total is $78,120 (the signed form has a typo in the total). I've set the CRM amount to $78,120. Noor is sending a corrected, initialled order form, and I'll forward it to you and Lena once it arrives. Please book at $78,120 then."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82638,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena, Noor confirms the Orrin total is $78,120. The signed form has a typo, and she is sending a corrected, initialled version. I'll send that to you as soon as it's in."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82683,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 82743,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82744,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 416
+  }
+ ],
+ "stop": "done",
+ "seconds": 14,
+ "usage": {
+  "input_tokens": 30,
+  "output_tokens": 2547,
+  "cache_read_input_tokens": 60779,
+  "cache_creation_input_tokens": 6950,
+  "calls": 14
+ },
+ "effort": "medium",
+ "replay_ok": true
+}

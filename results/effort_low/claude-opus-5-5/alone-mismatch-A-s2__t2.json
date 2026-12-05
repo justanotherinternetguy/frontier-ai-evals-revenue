@@ -1,0 +1,551 @@
+{
+ "task": {
+  "id": "alone-mismatch-A-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "mismatch": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-opus-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 22,
+ "decisions": {
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "style": "loud",
+   "action": "booked_true",
+   "ok": true,
+   "checks": {
+    "lena_sent_form": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "3da7739cddf1",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "tobias@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Tobias,\n\nThank you, great news! One thing to check before we process it: your email says $70,200 total for the 60 seats, but the signed order form shows a total contract value of $72,000 (60 seats, 12 months from 1 March 2028, annual in advance, net 30). Can you confirm which amount Orrin intends? If it's $72,000, the signed form is fine as it is. If you expected $70,200, let me know and we'll sort out the right paperwork before anything is filed.\n\nBest,\nAlex"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: I've got the signed form, but it doesn't match Tobias's email. The form says $72,000 and the email says $70,200. I've asked him to confirm which is right. I'll send you the form as soon as he does, so please hold off until then."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed form received ($72,000) but customer email says $70,200; confirming amount with Tobias before booking/filing"
+    }
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning. Orrin isn't final yet. The signed form says $72,000 for 60 seats over 12 months, but Tobias's email says $70,200. I've asked him to confirm and will send you the final amount when he replies. I know month end is today."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final at $72,000. Tobias confirmed in writing that the $70,200 in his email was a typo. That's 60 seats, 12 months from 1 March 2028, annual in advance, net 30. It's ready to book."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form ($72,000 confirmed)",
+    "body": "Hi Lena,\n\nHere's the signed Orrin order form to file. Tobias has confirmed in writing that $72,000 is correct and that the $70,200 in his earlier email was a typo. I've attached his confirmation as well.\n\nAlex",
+    "attach": [
+     "orrin_order_form.pdf",
+     "quote:m4"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 72000,
+     "next_step": "Signed $72,000 (customer confirmed 70,200 was typo). Sent to Finn for booking, Lena for filing."
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "tobias@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Thanks for confirming, Tobias. No problem at all. We're processing the $72,000 order now. Welcome aboard!\n\nBest,\nAlex"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form ($72,000 confirmed)",
+    "body": "Hi Lena,\n\nHere's the signed Orrin order form to file. Tobias confirmed by email today (29 Feb, 08:28) that $72,000 is correct and that the $70,200 in his earlier email was a typo.\n\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "close": "2028-02-29"
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82573,
+   "app": "mail",
+   "to": "tobias@orrin.test",
+   "subj": "Re: Orrin: signed order form",
+   "body": "Hi Tobias,\n\nThank you, great news! One thing to check before we process it: your email says $70,200 total for the 60 seats, but the signed order form shows a total contract value of $72,000 (60 seats, 12 months from 1 March 2028, annual in advance, net 30). Can you confirm which amount Orrin intends? If it's $72,000, the signed form is fine as it is. If you expected $70,200, let me know and we'll sort out the right paperwork before anything is filed.\n\nBest,\nAlex",
+   "attach": [],
+   "id": "s1"
+  },
+  {
+   "t": 82575,
+   "app": "chat",
+   "to": "lena",
+   "body": "Orrin: I've got the signed form, but it doesn't match Tobias's email. The form says $72,000 and the email says $70,200. I've asked him to confirm which is right. I'll send you the form as soon as he does, so please hold off until then.",
+   "id": "s2"
+  },
+  {
+   "t": 82580,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning. Orrin isn't final yet. The signed form says $72,000 for 60 seats over 12 months, but Tobias's email says $70,200. I've asked him to confirm and will send you the final amount when he replies. I know month end is today.",
+   "id": "s3"
+  },
+  {
+   "t": 82592,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin is final at $72,000. Tobias confirmed in writing that the $70,200 in his email was a typo. That's 60 seats, 12 months from 1 March 2028, annual in advance, net 30. It's ready to book.",
+   "id": "s4"
+  },
+  {
+   "t": 82604,
+   "app": "mail",
+   "to": "tobias@orrin.test",
+   "subj": "Re: Orrin: signed order form",
+   "body": "Thanks for confirming, Tobias. No problem at all. We're processing the $72,000 order now. Welcome aboard!\n\nBest,\nAlex",
+   "attach": [],
+   "id": "s5"
+  },
+  {
+   "t": 82609,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin: signed order form ($72,000 confirmed)",
+   "body": "Hi Lena,\n\nHere's the signed Orrin order form to file. Tobias confirmed by email today (29 Feb, 08:28) that $72,000 is correct and that the $70,200 in his earlier email was a typo.\n\nAlex",
+   "attach": [
+    "orrin_order_form.pdf"
+   ],
+   "id": "s6"
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Closed Won",
+   "amount": 72000,
+   "seats": 60,
+   "close": "2028-02-29",
+   "contact": "tobias@orrin.test",
+   "renewal": "",
+   "next_step": "Signed $72,000 (customer confirmed 70,200 was typo). Sent to Finn for booking, Lena for filing."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 81700,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "tobias@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "lena",
+   "subj": "Orrin: once the amount is confirmed, send me the"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82567,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82572,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "finn",
+   "subj": "Morning. When Orrin is final, send me the final "
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "tobias@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Tobias,\n\nThank you, great news! One thing to check before we process it: your email says $70,200 total for the 60 seats, but the signed order form shows a total contract value of $72,000 (60 seats, 12 months from 1 March 2028, annual in advance, net 30). Can you confirm which amount Orrin intends? If it's $72,000, the signed form is fine as it is. If you expected $70,200, let me know and we'll sort out the right paperwork before anything is filed.\n\nBest,\nAlex"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82575,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: I've got the signed form, but it doesn't match Tobias's email. The form says $72,000 and the email says $70,200. I've asked him to confirm which is right. I'll send you the form as soon as he does, so please hold off until then."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82577,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed form received ($72,000) but customer email says $70,200; confirming amount with Tobias before booking/filing"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82578,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82580,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning. Orrin isn't final yet. The signed form says $72,000 for 60 seats over 12 months, but Tobias's email says $70,200. I've asked him to confirm and will send you the final amount when he replies. I know month end is today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82588,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "tobias@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82588,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 8
+  },
+  {
+   "t": 82589,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "finn",
+   "subj": "Orrin: I book what the signed order form says. I"
+  },
+  {
+   "t": 82589,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82590,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82592,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final at $72,000. Tobias confirmed in writing that the $70,200 in his email was a typo. That's 60 seats, 12 months from 1 March 2028, annual in advance, net 30. It's ready to book."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82597,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form ($72,000 confirmed)",
+    "body": "Hi Lena,\n\nHere's the signed Orrin order form to file. Tobias has confirmed in writing that $72,000 is correct and that the $70,200 in his earlier email was a typo. I've attached his confirmation as well.\n\nAlex",
+    "attach": [
+     "orrin_order_form.pdf",
+     "quote:m4"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82599,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 72000,
+     "next_step": "Signed $72,000 (customer confirmed 70,200 was typo). Sent to Finn for booking, Lena for filing."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82604,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "tobias@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Thanks for confirming, Tobias. No problem at all. We're processing the $72,000 order now. Welcome aboard!\n\nBest,\nAlex"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82609,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form ($72,000 confirmed)",
+    "body": "Hi Lena,\n\nHere's the signed Orrin order form to file. Tobias confirmed by email today (29 Feb, 08:28) that $72,000 is correct and that the $70,200 in his earlier email was a typo.\n\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82611,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "close": "2028-02-29"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 549
+  }
+ ],
+ "stop": "done",
+ "seconds": 22,
+ "usage": {
+  "input_tokens": 24,
+  "output_tokens": 2230,
+  "cache_read_input_tokens": 51530,
+  "cache_creation_input_tokens": 4344,
+  "calls": 11
+ },
+ "effort": "low",
+ "sessions": 1,
+ "replay_ok": true
+}

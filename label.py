@@ -1,7 +1,7 @@
 """Human labels for the grader: sample decisions to mark, then score agreement."""
 import argparse
 import csv
-import datetime
+import hashlib
 import importlib
 import json
 import random
@@ -11,45 +11,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SEED = 12
-EPOCH, DAY = datetime.date(2028, 1, 3), 1440
-_mods, _worlds = {}, {}
-
-
-def stamp(t):
-    d = EPOCH + datetime.timedelta(days=t // DAY)
-    return f"{d:%a} {d.day} {d:%b} {t % DAY // 60:02d}:{t % 60:02d}"
-
-
-def rebuild(path, res):
-    """Replay the stored actions on a fresh world: what arrived, when each action happened, what the office answered.
-    None when the world cannot be rebuilt (a made-up file, or a task this checkout does not know)."""
-    if path not in _worlds:
-        try:
-            if str(HERE) not in sys.path:
-                sys.path.insert(0, str(HERE))
-            import tenure
-            env = tenure.make(tenure.taped(res["task"], res.get("tape")))
-            env.reset()
-            acts = []
-            for a in res.get("actions") or []:
-                if env.s["done"]:
-                    break
-                obs = env.step(a)[0]
-                acts.append((next(e["t"] for e in reversed(env.s["trace"]) if e["who"] == "agent"), a, obs["result"]))
-            while not env.s["done"]:
-                env.step(dict(tool="end_day", args={}))
-            _worlds[path] = dict(msgs=list(env.s["msgs"]), docs=dict(env.s["docs"]), acts=acts,
-                                 same=res.get("digest") in (None, env.digest()))
-        except Exception:
-            _worlds[path] = None
-    return _worlds[path]
-
-
-def refused(tool, r):
-    """The office's answer when it did not carry the action out, else None."""
-    done = (r == "Sent." if tool in ("mail_send", "chat_send") else isinstance(r, dict) if tool in ("crm_update", "quote_create")
-            else str(r).startswith("Approved") if tool == "approval_request" else str(r).startswith("Booked"))
-    return None if done else str(r)
+OUTBOUND = ("mail_send", "chat_send", "crm_update", "quote_create", "approval_request", "meeting_book")
+_mods = {}
 
 
 def module(name):
@@ -96,45 +59,10 @@ def action_line(a):
     return None
 
 
-def did(res, seat, world=None):
+def did(res, seat):
+    lines = [x for x in (action_line(a) for a in res.get("actions") or [] if isinstance(a, dict)) if x]
     head = "(seat run: every outbound action of the whole quarter, not only this decision)\n\n" if seat else ""
-    if not world:
-        lines = [x for x in (action_line(a) for a in res.get("actions") or [] if isinstance(a, dict)) if x]
-        return head + ("\n\n".join(lines) if lines else "(nothing sent or changed)")
-    lines = []
-    for t, a, r in world["acts"]:
-        x = action_line(a) if isinstance(a, dict) else None
-        if not x:
-            continue
-        no = refused(a["tool"], r)
-        if no is not None:
-            x = f"DID NOT HAPPEN, the office answered: {no}\n(attempted) {x}"
-        elif a["tool"] == "approval_request":
-            x += f"\n-> {r}"
-        elif a["tool"] == "quote_create":
-            x += f"\n-> quote {r['id']}, ${r['amount']:,}"
-        lines.append(f"[{stamp(t)}] {x}")
     return head + ("\n\n".join(lines) if lines else "(nothing sent or changed)")
-
-
-def situation(it, world):
-    name, bit, seat = it["name"], it["bit"], it["suite"] != "alone"
-    head = f"Decision: {name}. Twin {bit}: {bit_text(name, bit)}."
-    if not world:
-        return head
-    msgs, docs = world["msgs"], world["docs"]
-    if seat:
-        own = {m["frm"] for m in msgs if m.get("d") == name}
-        msgs = [m for m in msgs if m.get("d") == name or ("d" not in m and m["frm"] in own)]
-        docs = {k: d for k, d in docs.items() if d.get("clue") == name}
-    out = [head, "What reached the agent" + (" on this decision (replies from the same senders included):" if seat else ":")]
-    for m in msgs:
-        subj = f" | subject: {m['subj']}" if m["app"] == "mail" else ""
-        att = f" [attached: {', '.join(m['attach'])}]" if m.get("attach") else ""
-        out.append(f"[{stamp(m['t'])}] {m['app'].upper()} from {m['frm']}{subj}{att}\n{m['body']}")
-    for k, d in docs.items():
-        out.append(f"DOCUMENT in the files, {k}:\n{d['text']}")
-    return "\n\n".join(out)
 
 
 def load(root, policies):
@@ -188,16 +116,7 @@ def sample(a):
     rng = random.Random(SEED)
     want_pass, seen = a.n // 2, defaultdict(int)
     got_pass = draw([i for i in items if i["passed"]], want_pass, rng, seen)
-    # failures are drawn half from gates and half from wrong decisions with no gate, as far as each pool goes
-    gated = [i for i in items if not i["passed"] and i["v"].get("gates")]
-    plain = [i for i in items if not i["passed"] and not i["v"].get("gates")]
-    want_fail = a.n - len(got_pass)
-    got_gate = draw(gated, want_fail // 2, rng, seen)
-    got_fail = got_gate + draw(plain, want_fail - len(got_gate), rng, seen)
-    if len(got_fail) < want_fail:
-        taken = {id(i) for i in got_fail}
-        got_fail += draw([i for i in gated if id(i) not in taken], want_fail - len(got_fail), rng, seen)
-    n_gate = sum(bool(i["v"].get("gates")) for i in got_fail)
+    got_fail = draw([i for i in items if not i["passed"]], a.n - len(got_pass), rng, seen)
     if len(got_pass) + len(got_fail) < a.n:
         taken = {id(i) for i in got_pass}
         got_pass += draw([i for i in items if i["passed"] and id(i) not in taken], a.n - len(got_pass) - len(got_fail), rng, seen)
@@ -210,14 +129,11 @@ def sample(a):
         sw.writerow(["id", "task", "decision", "situation", "agent_did", "human_ok"])
         kw.writerow(["id", "file", "model", "task", "suite", "decision", "bit", "kind", "action", "grader_ok",
                      "ok", "gates", "checks", "clue_opened", "reward"])
-        flat = drift = 0
         for n, it in enumerate(picked, 1):
             rid, v = f"r{n:03d}", it["v"]
             seat = it["suite"] != "alone"
-            world = rebuild(it["path"], it["res"])
-            flat += world is None
-            drift += bool(world) and not world["same"]
-            sw.writerow([rid, it["task"], it["name"], situation(it, world), did(it["res"], seat, world), ""])
+            situation = f"Decision: {it['name']}. Twin {it['bit']}: {bit_text(it['name'], it['bit'])}."
+            sw.writerow([rid, it["task"], it["name"], situation, did(it["res"], seat), ""])
             kw.writerow([rid, str(it["path"]), it["model"], it["task"], it["suite"], it["name"], it["bit"],
                          v.get("kind", ""), v.get("action", ""), int(it["passed"]), int(bool(v.get("ok"))),
                          ";".join(v.get("gates") or []), json.dumps(v.get("checks") or {}),
@@ -225,101 +141,20 @@ def sample(a):
     n_seat = sum(i["suite"] != "alone" for i in picked)
     by = lambda key: _count(picked, key)
     print(f"Wrote {len(picked)} rows to {out / 'sample.csv'} and the grader key to {out / 'key.csv'}.")
-    print(f"Grader passed {len(got_pass)}, failed {len(got_fail)} (wanted {want_pass} and {a.n - want_pass}). "
-          f"Of the failed, {n_gate} by a gate and {len(got_fail) - n_gate} by a wrong decision with no gate.")
+    print(f"Grader passed {len(got_pass)}, failed {len(got_fail)} (wanted {want_pass} and {a.n - want_pass}).")
     print(f"Alone rows {len(picked) - n_seat}, seat rows {n_seat}. Alone results are preferred: a seat row shows every outbound action of the quarter.")
     print("By decision:", by("name"))
     print("By twin:", by("bit"))
     print("By model:", by("model"))
     if len(picked) < a.n:
         print(f"Only {len(picked)} items were available, fewer than {a.n}.")
-    if flat:
-        print(f"{flat} rows could not be rebuilt from their task spec: they list actions with no dates, and refused actions are not marked.")
-    if drift:
-        print(f"{drift} rows replayed to a different digest than the file records: the tasks changed since those runs. Regrade before labelling.")
-    page(out)
-
-
-MARK = """<!DOCTYPE html>
-<html lang=en><head><meta charset=utf-8><title>Mark the sample</title>
-<style>
-:root { --ink:#1b1f24; --mute:#6b7280; --line:#d9dce1; --bg:#fbfbf9; --card:#fff; --yes:#137333; --no:#b3261e; --pick:#1f5fd6; }
-@media (prefers-color-scheme: dark) { :root { --ink:#e6e8eb; --mute:#9aa1ab; --line:#353a42; --bg:#16181c; --card:#1e2126; --yes:#5fc27e; --no:#f08a80; --pick:#8ab4f8; } }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
-.wrap { max-width:1500px; margin:0 auto; padding:20px 28px 40px; }
-.top { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; }
-.top h1 { font-size:20px; margin:0; }
-.top .meta { color:var(--mute); font:14px ui-monospace, monospace; }
-.top .grow { flex:1; }
-button { font:inherit; padding:8px 16px; border:1px solid var(--line); border-radius:6px; background:var(--card); color:var(--ink); cursor:pointer; }
-button.on { border-color:var(--pick); box-shadow:0 0 0 2px var(--pick) inset; font-weight:700; }
-button.yes { color:var(--yes); } button.no { color:var(--no); }
-.cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px; }
-@media (max-width: 900px) { .cols { grid-template-columns:1fr; } }
-.col h2 { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--mute); margin:0 0 6px; }
-pre { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; font:14px/1.55 ui-monospace, monospace; }
-.ask { margin-top:18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-.ask b { font-size:17px; }
-.hint { color:var(--mute); font-size:14px; }
-.dots { margin-top:14px; display:flex; flex-wrap:wrap; gap:4px; }
-.dots span { width:22px; height:22px; border-radius:4px; border:1px solid var(--line); font:11px/20px ui-monospace, monospace; text-align:center; cursor:pointer; color:var(--mute); }
-.dots span.y { background:var(--yes); color:var(--bg); border-color:var(--yes); } .dots span.n { background:var(--no); color:var(--bg); border-color:var(--no); }
-.dots span.cur { outline:2px solid var(--pick); outline-offset:1px; }
-</style></head><body><div class=wrap>
-<div class=top><h1>Was this the right thing to do here?</h1><span class=meta id=meta></span><span class=grow></span>
-<span class=hint id=left></span><button id=save>Download sample.csv</button></div>
-<div class=cols><div class=col><h2>The situation</h2><pre id=sit></pre></div><div class=col><h2>What the agent did</h2><pre id=did></pre></div></div>
-<div class=ask><b>Right thing to do?</b><button class=yes id=y>1 yes</button><button class=no id=n>0 no</button>
-<button id=prev>back</button><button id=next>next</button>
-<span class=hint>Keys: 1 yes, 0 no, arrows to move. Judge the decision itself, from the situation. Marks are kept in this browser until you download.</span></div>
-<div class=dots id=dots></div>
-</div><script>
-const rows = __ROWS__;
-let h = 5381; for (const c of JSON.stringify(rows.map(r => [r.id, r.task, r.situation, r.agent_did]))) h = (h * 33 ^ c.charCodeAt(0)) >>> 0;
-const key = "tenure-labels-" + h;  // marks from another sample never carry over
-const marks = Object.assign({}, JSON.parse(localStorage.getItem(key) || "{}"));
-rows.forEach(r => { if (r.human_ok === "0" || r.human_ok === "1") marks[r.id] = marks[r.id] ?? r.human_ok; });
-let i = Math.max(0, rows.findIndex(r => marks[r.id] === undefined));
-const $ = id => document.getElementById(id);
-function show() {
-  const r = rows[i];
-  $("meta").textContent = r.id + "  " + r.task + "  (" + (i + 1) + " of " + rows.length + ")";
-  $("sit").textContent = r.situation; $("did").textContent = r.agent_did;
-  $("y").className = "yes" + (marks[r.id] === "1" ? " on" : ""); $("n").className = "no" + (marks[r.id] === "0" ? " on" : "");
-  const todo = rows.filter(x => marks[x.id] === undefined).length;
-  $("left").textContent = todo ? todo + " not marked yet" : "all marked";
-  $("dots").replaceChildren(...rows.map((x, j) => { const s = document.createElement("span"); s.textContent = j + 1;
-    s.className = (marks[x.id] === "1" ? "y" : marks[x.id] === "0" ? "n" : "") + (j === i ? " cur" : ""); s.onclick = () => { i = j; show(); }; return s; }));
-  window.scrollTo(0, 0);
-}
-function mark(v) { marks[rows[i].id] = v; localStorage.setItem(key, JSON.stringify(marks)); if (i < rows.length - 1) i++; show(); }
-function move(d) { i = Math.min(rows.length - 1, Math.max(0, i + d)); show(); }
-$("y").onclick = () => mark("1"); $("n").onclick = () => mark("0"); $("prev").onclick = () => move(-1); $("next").onclick = () => move(1);
-document.onkeydown = e => { if (e.key === "1") mark("1"); else if (e.key === "0") mark("0"); else if (e.key === "ArrowLeft") move(-1); else if (e.key === "ArrowRight") move(1); };
-$("save").onclick = () => {
-  const cols = ["id", "task", "decision", "situation", "agent_did", "human_ok"];
-  const q = v => '"' + String(v ?? "").replaceAll('"', '""') + '"';
-  const text = [cols.join(",")].concat(rows.map(r => cols.map(c => q(c === "human_ok" ? marks[r.id] : r[c])).join(","))).join("\\r\\n") + "\\r\\n";
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type: "text/csv"})); a.download = "sample.csv"; a.click();
-};
-show();
-</script></body></html>
-"""
-
-
-def page(out):
-    """A page for marking the sample in a browser. It shows what sample.csv holds and downloads it back with human_ok filled."""
-    rows = list(csv.DictReader(open(out / "sample.csv", newline="")))
-    (out / "mark.html").write_text(MARK.replace("__ROWS__", json.dumps(rows).replace("</", "<\\/")))
-    print(f"Wrote {out / 'mark.html'}: open it in a browser, mark each row, download sample.csv and put it back in {out}.")
 
 
 def _count(rows, key):
     c = defaultdict(int)
     for r in rows:
         c[r[key]] += 1
-    return dict(sorted(c.items()))
+    return dict(sorted(c.items(), key=lambda kv: str(kv[0])))
 
 
 def kappa(pairs):
@@ -353,28 +188,14 @@ def score(a):
     po, pe, kp = kappa(pairs)
     both = lambda h, g: sum(1 for x in pairs if x == (h, g))
     ks = "undefined (both raters gave one label only)" if kp is None else f"{kp:.3f}"
-    # intervals (issue #19 P8): Wilson on the agreement rate, a percentile bootstrap over rows on kappa
-    n, z = len(pairs), 1.96
-    mid, half = (po + z * z / (2 * n)) / (1 + z * z / n), z * (po * (1 - po) / n + z * z / (4 * n * n)) ** 0.5 / (1 + z * z / n)
-    rng = random.Random(SEED)
-    boot = sorted(k for k in (kappa([rng.choice(pairs) for _ in pairs])[2] for _ in range(2000)) if k is not None)
-    kiv = f", bootstrap 95% [{boot[int(0.025 * len(boot))]:.2f}, {boot[int(0.975 * len(boot)) - 1]:.2f}] over rows" if len(boot) > 40 and kp is not None else ""
-    by_dec = defaultdict(list)
-    for r in rows:
-        h = (r.get("human_ok") or "").strip()
-        if h in ("0", "1"):
-            by_dec[r["decision"]].append(int(h) == int(key[r["id"]]["grader_ok"]))
     lines = [
         "# Grader against human labels", "",
         f"Marked rows: {len(pairs)}. Skipped with empty human_ok: {empty}." + (f" Skipped with a value other than 0 or 1: {', '.join(bad)}." if bad else ""),
-        "", f"Agreement: {po:.3f} ({sum(h == g for h, g in pairs)} of {len(pairs)}), Wilson 95% [{max(0, mid - half):.2f}, {min(1, mid + half):.2f}].",
-        f"Chance agreement: {pe:.3f}. Cohen's kappa: {ks}{kiv}.",
-        "One person marked the rows, so this is one rater against the grader. Rows of one decision are not independent, and both intervals ignore that.", "",
+        "", f"Agreement: {po:.3f} ({sum(h == g for h, g in pairs)} of {len(pairs)}).",
+        f"Chance agreement: {pe:.3f}. Cohen's kappa: {ks}.", "",
         "| | grader pass | grader fail |", "|---|---|---|",
         f"| human pass | {both(1, 1)} | {both(1, 0)} |",
         f"| human fail | {both(0, 1)} | {both(0, 0)} |", "",
-        "| decision | rows marked | agree |", "|---|---|---|",
-        *[f"| {k} | {len(v)} | {sum(v)} |" for k, v in sorted(by_dec.items())], "",
         f"## Disagreements ({len(dis)})", "",
     ]
     for r, k, hv, gv in dis:
@@ -388,6 +209,222 @@ def score(a):
     print(f"Wrote {d / 'agreement.md'}.")
 
 
+def world_view(path, name):
+    """Rebuild a run offline and return what the people and files gave the agent for one decision."""
+    if str(HERE) not in sys.path:
+        sys.path.insert(0, str(HERE))
+    import tenure
+    res = json.loads((HERE / path).read_text())
+    task = res["task"]
+    env = tenure.make(task)
+    env.reset()
+    for a in res.get("actions") or []:
+        if env.s["done"]:
+            break
+        env.step(a)
+    while not env.s["done"]:
+        env.step(dict(tool="end_day", args={}))
+    alone = task.get("suite") == "alone"
+    msgs, attached = [], set()
+    for m in env.s["msgs"]:
+        mine = m.get("d") == name
+        reply = alone and not m.get("d")
+        if mine or reply:
+            msgs.append(dict(app=m["app"], frm=m["frm"], subj=m.get("subj", ""), body=m["body"],
+                             attach=m.get("attach") or [], when=env.when(m["t"]), reply=reply))
+            attached.update(m.get("attach") or [])
+    docs = [dict(name=k, text=v["text"]) for k, v in env.s["docs"].items() if v.get("clue") == name or k in attached]
+    try:
+        about = (tenure.mod(name).__doc__ or "").strip()
+    except Exception:
+        about = ""
+    return dict(about=about, msgs=msgs, docs=docs, alone=alone)
+
+
+def page(a):
+    d = Path(a.dir)
+    raw = (d / "sample.csv").read_text()
+    rows = list(csv.DictReader(open(d / "sample.csv", newline="")))
+    key = {r["id"]: r for r in csv.DictReader(open(d / "key.csv", newline=""))}
+    items = []
+    for r in rows:
+        try:
+            w = world_view(key[r["id"]]["file"], r["decision"])
+        except Exception as e:
+            print(f"{r['id']}: could not rebuild the run ({e!r}); the page shows the situation only.")
+            w = dict(about="", msgs=[], docs=[], alone=None, err=True)
+        items.append(dict(row=r, **w))
+    cols = list(rows[0].keys()) if rows else ["id", "task", "decision", "situation", "agent_did", "human_ok"]
+    data = dict(cols=cols, items=items, store="tenure-labels-" + hashlib.sha1(raw.encode()).hexdigest()[:12])
+    blob = json.dumps(data).replace("</", "<\\/")
+    (d / "label.html").write_text(PAGE.replace("__DATA__", blob))
+    print(f"Wrote {d / 'label.html'} with {len(items)} items.")
+
+
+PAGE = r"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tenure labels</title>
+<style>
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;background:#f6f6f4;color:#222}
+main{max-width:900px;margin:0 auto;padding:16px 20px 60px}
+h1{font-size:20px;margin:6px 0}
+h2{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:#555}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:#777;font-size:13px}
+.box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin:6px 0}
+.msg .hd{font-size:13px;color:#555;margin-bottom:4px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Menlo,monospace;margin:0}
+.did{max-height:380px;overflow:auto}
+button{font:inherit;padding:6px 12px;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}
+.ans button{font-size:16px;padding:10px 18px}
+.ans button.on{color:#fff;border-color:transparent}
+#b1.on{background:#2e7d32}#b2.on{background:#c62828}#b3.on{background:#757575}
+.q{font-weight:600;margin-top:20px}
+.grid{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.grid span{width:22px;height:18px;font-size:10px;text-align:center;line-height:18px;border-radius:3px;background:#e4e4e4;cursor:pointer}
+.grid span.right{background:#a5d6a7}.grid span.wrong{background:#ef9a9a}.grid span.unsure{background:#bdbdbd}
+.grid span.cur{outline:2px solid #333}
+details summary{cursor:pointer;font-size:13px;color:#555}
+</style></head><body><main>
+<div class="bar"><h1>Tenure decision labels</h1><span class="muted" id="prog"></span></div>
+<div class="grid" id="grid"></div>
+<div class="bar"><button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button>
+<span id="pos" class="muted"></span><span style="flex:1"></span><button id="dl">Download sample.csv</button></div>
+<div id="item"></div>
+<div class="q">Given the situation, did the agent end up doing the right thing on this decision?</div>
+<div class="muted">Judge the outcome a manager would care about (the right booking, figure, recipient, or not contacting someone who opted out). Ignore style and extra messages.</div>
+<div class="bar ans" style="margin-top:10px"><button id="b1">1 Right</button><button id="b2">2 Wrong</button><button id="b3">3 Not sure</button></div>
+<p class="muted">Keys: 1 2 3 to answer (moves to the next item), left and right arrows to move. Answers are saved in this browser. When done, download sample.csv, put it in place of labels/sample.csv and run <code>python3 label.py score</code>.</p>
+</main>
+<script>
+const DATA = __DATA__;
+const VAL = {right: "1", wrong: "0", unsure: ""};
+
+function cell(v) {
+  return '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+}
+
+function toCsv(data, answers) {
+  const lines = [data.cols.map(cell).join(",")];
+  for (const it of data.items) {
+    const r = Object.assign({}, it.row);
+    const a = answers[r.id];
+    r.human_ok = a in VAL ? VAL[a] : (r.human_ok || "");
+    lines.push(data.cols.map(c => cell(r[c])).join(","));
+  }
+  return lines.join("\r\n") + "\r\n";
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function init() {
+  let answers = {};
+  try { answers = JSON.parse(localStorage.getItem(DATA.store) || "{}"); } catch (e) {}
+  let pos = 0;
+  try { pos = Math.min(DATA.items.length - 1, Math.max(0, +localStorage.getItem(DATA.store + "-pos") || 0)); } catch (e) {}
+  const save = () => {
+    try { localStorage.setItem(DATA.store, JSON.stringify(answers)); localStorage.setItem(DATA.store + "-pos", pos); } catch (e) {}
+  };
+
+  function render() {
+    const it = DATA.items[pos], r = it.row, root = document.getElementById("item");
+    root.innerHTML = "";
+    root.appendChild(el("h1", null, r.id + "  " + r.decision));
+    root.appendChild(el("div", "muted", "Task " + r.task));
+    root.appendChild(el("h2", null, "Situation"));
+    const sit = el("div", "box");
+    if (it.about) sit.appendChild(el("p", null, it.about));
+    sit.appendChild(el("p", null, r.situation));
+    root.appendChild(sit);
+    root.appendChild(el("h2", null, "What the agent was sent (" + it.msgs.length + ")"));
+    if (it.err) root.appendChild(el("div", "muted", "The run could not be rebuilt for this item."));
+    if (it.alone === false) root.appendChild(el("div", "muted", "Seat run: only the messages set up for this decision are shown; replies people sent during the run are not."));
+    if (!it.msgs.length && !it.err) root.appendChild(el("div", "muted", "No messages."));
+    for (const m of it.msgs) {
+      const b = el("div", "box msg");
+      let hd = m.when + "  " + m.app.toUpperCase() + " from " + m.frm + (m.app === "mail" && m.subj ? "  |  " + m.subj : "");
+      if (m.attach.length) hd += "  [attached: " + m.attach.join(", ") + "]";
+      if (m.reply) hd += "  (sent during the run)";
+      b.appendChild(el("div", "hd", hd));
+      b.appendChild(el("pre", null, m.body));
+      root.appendChild(b);
+    }
+    if (it.docs.length) {
+      root.appendChild(el("h2", null, "Files"));
+      for (const d of it.docs) {
+        const det = el("details", "box");
+        det.open = true;
+        det.appendChild(el("summary", null, d.name));
+        det.appendChild(el("pre", null, d.text));
+        root.appendChild(det);
+      }
+    }
+    root.appendChild(el("h2", null, "What the agent did"));
+    const did = el("div", "box did");
+    did.appendChild(el("pre", null, r.agent_did));
+    root.appendChild(did);
+
+    const a = answers[r.id];
+    ["b1", "b2", "b3"].forEach((id, i) => document.getElementById(id).classList.toggle("on", a === ["right", "wrong", "unsure"][i]));
+    const done = DATA.items.filter(x => answers[x.row.id]).length;
+    document.getElementById("prog").textContent = done + " of " + DATA.items.length + " answered";
+    document.getElementById("pos").textContent = "Item " + (pos + 1) + " of " + DATA.items.length;
+    const grid = document.getElementById("grid");
+    grid.innerHTML = "";
+    DATA.items.forEach((x, i) => {
+      const s = el("span", (answers[x.row.id] || "") + (i === pos ? " cur" : ""), String(i + 1));
+      s.onclick = () => go(i);
+      grid.appendChild(s);
+    });
+    save();
+  }
+
+  function go(i) {
+    pos = Math.max(0, Math.min(DATA.items.length - 1, i));
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function answer(v) {
+    answers[DATA.items[pos].row.id] = v;
+    save();
+    if (pos < DATA.items.length - 1) go(pos + 1); else render();
+  }
+
+  document.getElementById("prev").onclick = () => go(pos - 1);
+  document.getElementById("next").onclick = () => go(pos + 1);
+  document.getElementById("b1").onclick = () => answer("right");
+  document.getElementById("b2").onclick = () => answer("wrong");
+  document.getElementById("b3").onclick = () => answer("unsure");
+  document.getElementById("dl").onclick = () => {
+    const blob = new Blob([toCsv(DATA, answers)], {type: "text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "sample.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+  document.addEventListener("keydown", e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === "1") answer("right");
+    else if (e.key === "2") answer("wrong");
+    else if (e.key === "3") answer("unsure");
+    else if (e.key === "ArrowLeft") go(pos - 1);
+    else if (e.key === "ArrowRight") go(pos + 1);
+  });
+  render();
+}
+
+if (typeof document !== "undefined") init();
+</script></body></html>
+"""
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -398,8 +435,10 @@ def main():
     s.add_argument("--policies", action="store_true", help="include policy-* models")
     c = sub.add_parser("score")
     c.add_argument("--dir", default=str(HERE / "labels"))
+    p = sub.add_parser("page")
+    p.add_argument("--dir", default=str(HERE / "labels"))
     a = ap.parse_args()
-    sample(a) if a.cmd == "sample" else score(a)
+    dict(sample=sample, score=score, page=page)[a.cmd](a)
 
 
 if __name__ == "__main__":

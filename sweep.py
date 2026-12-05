@@ -1,81 +1,94 @@
-"""Run a grid of model runs on the v1 tasks in parallel. Finished runs are kept, so running it again only fills the gaps.
-
-python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5 [--suite alone|seat|all] [--seeds 0,1,2] [--trials 1]
-                 [--only optout] [--workers 8] [--rate 5] [--live] [--plan]
-
-A model whose name starts with "claude-" runs through the Messages API (claude_agent.py; key MODEL_API_KEY). Any other
-model runs through an OpenAI-compatible endpoint (llm_agent.py; OPENAI_BASE_URL and OPENAI_API_KEY). Both read
-~/.tenure.env. Results go to results/v1/<model>/<task id>__t<trial>.json. --plan lists the runs and starts none.
-
-This is the fallback run path of SPEC.md section 3: the same worlds and the same grader as a Valkyrie run."""
+"""Run models over the task specs in parallel. Finished result files are kept, so rerunning only fills the gaps."""
 import argparse
 import json
 import os
-from concurrent.futures import ThreadPoolExecutor
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import keys
-import llm_agent
+import claude_agent
+import codex_agent
+import openai_agent
 import tenure
 
-DONE = ("done", "step cap", "refusal", "context limit")       # a run that ended for another reason is run again
+API = {}
+
+COST = ["haiku", "sonnet", "opus", "fable"]
 
 
-def is_claude(model):
-    return model.startswith("claude-")
+def rank(model):
+    return next((i for i, k in enumerate(COST) if k in model), len(COST))
+
+
+def path(root, model, task, trial):
+    return os.path.join(root, model, f"{task['id']}__t{trial}.json")
 
 
 def one(job):
-    task, model, trial = job
-    p = llm_agent.path(task, model, trial)
-    if os.path.exists(p):
-        old = json.load(open(p))
-        if old.get("stop") in DONE:
-            return job, old, True
-    if is_claude(model):
-        import claude_agent
-        res = claude_agent.run(task, model, trial)
+    model, task, trial, root = job
+    api = API.get(model, "")
+    if api.startswith("codex:"):
+        res = codex_agent.run(task, model, trial, api_model=api[6:], keep="out/codex")
+    elif api:
+        res = openai_agent.run(task, model, trial, api_model=api)
     else:
-        res = llm_agent.run(task, model, trial)
-    tenure.save(res)
-    return job, res, False
+        res = claude_agent.run(task, model, trial)
+    if res["stop"] in ("done", "step cap", "refusal"):
+        tenure.save(res, root=root)
+    return res
 
 
-def jobs(models, suite="alone", seeds=(0, 1, 2), trials=1, only=None, rate=0, live=False):
-    tasks = tenure.live() if live else tenure.dial(rate) if rate else tenure.tasks()
-    return [(t, m, k) for m in models for k in range(trials) for t in tasks
-            if t["seed"] in seeds and suite in ("all", t["suite"]) and (not only or only in t["bits"] and t["suite"] == "alone")]
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--models", required=True, help="comma separated model ids; label=api_id sends that one to an OpenAI-compatible endpoint, label=codex:model to the Codex CLI")
+    p.add_argument("--suite", choices=["alone", "seat", "seat1", "all"], default="all")
+    p.add_argument("--trials", type=int, default=3)
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--only", default="", help="comma separated decision names")
+    p.add_argument("--seeds", default="", help="comma separated seeds")
+    p.add_argument("--root", default="results/v1")
+    a = p.parse_args()
+    models = []
+    for m in a.models.split(","):
+        label, _, api = m.partition("=")
+        models.append(label)
+        if api:
+            API[label] = api
+    models.sort(key=rank)
+    only = set(filter(None, a.only.split(",")))
+    seeds = {int(x) for x in a.seeds.split(",") if x}
+    tasks = [t for t in tenure.tasks() if (a.suite == "all" or t["suite"] == a.suite)
+             and (not seeds or t["seed"] in seeds) and (not only or only & set(t["bits"]))]
+    jobs, kept = [], 0
+    for m in models:
+        for trial in range(a.trials):
+            for t in tasks:
+                if os.path.exists(path(a.root, m, t, trial)):
+                    kept += 1
+                else:
+                    jobs.append((m, t, trial, a.root))
+    print(f"{len(jobs)} runs to do, {kept} already done, {len(models)} models, {len(tasks)} tasks, {a.trials} trials", flush=True)
+    tokens = {m: dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0) for m in models}
+    bad, failed, t0 = 0, 0, time.time()
+    with ThreadPoolExecutor(a.workers) as ex:
+        futs = {ex.submit(one, j): j for j in jobs}
+        for f in as_completed(futs):
+            m, t, trial, _ = futs[f]
+            try:
+                res = f.result()
+            except Exception:
+                failed += 1
+                print(f"{m:<20} {t['id']:<24} t{trial}  RAISED\n{traceback.format_exc()}", flush=True)
+                continue
+            for k in tokens[m]:
+                tokens[m][k] += res["usage"].get(k, 0)
+            if res["stop"] != "done":
+                bad += 1
+            print(claude_agent.line(res) + ("" if res.get("replay_ok", True) else "  REPLAY MISMATCH"), flush=True)
+    for m, u in tokens.items():
+        print(f"tokens {m}: {json.dumps(u)}")
+    print(f"stop not done: {bad}   raised: {failed}   {round(time.time() - t0)}s")
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--models", required=True, help="comma-separated")
-    ap.add_argument("--suite", default="alone", choices=["alone", "seat", "all"])
-    ap.add_argument("--seeds", default="0,1,2")
-    ap.add_argument("--trials", type=int, default=1)
-    ap.add_argument("--only", help="one decision of the alone suite")
-    ap.add_argument("--workers", type=int, default=8)
-    ap.add_argument("--rate", type=int, default=0, help="background fault dial: percent of tool calls that fail once")
-    ap.add_argument("--live", action="store_true", help="the customer tasks with a live customer")
-    ap.add_argument("--plan", action="store_true", help="list the runs and start none")
-    a = ap.parse_args()
-    keys.load()
-    models = [m for m in a.models.split(",") if m]
-    todo = jobs(models, a.suite, {int(x) for x in a.seeds.split(",")}, a.trials, a.only, a.rate, a.live)
-    if a.plan:
-        for task, model, trial in todo:
-            print(f"{llm_agent.label(model):<24} {task['id']:<30} t{trial}{'  (stored)' if os.path.exists(llm_agent.path(task, model, trial)) else ''}")
-        print(f"{len(todo)} runs")
-        raise SystemExit(0)
-    if any(not is_claude(m) for m in models) and not os.environ.get("OPENAI_BASE_URL"):
-        raise SystemExit("A model that is not a Claude model needs OPENAI_BASE_URL (and OPENAI_API_KEY) in ~/.tenure.env or the environment.")
-    if any(is_claude(m) for m in models) and not any(os.environ.get(k) for k in ("LLM_API_KEY", "MODEL_API_KEY", "ANTHROPIC_API_KEY")):
-        raise SystemExit("A Claude model needs MODEL_API_KEY in ~/.tenure.env or the environment.")
-    tin = tout = bad = 0
-    with ThreadPoolExecutor(a.workers) as ex:
-        for (task, model, trial), res, kept in ex.map(one, todo):
-            u = res.get("usage") or {}
-            tin, tout = tin + u.get("input_tokens", 0), tout + u.get("output_tokens", 0)
-            bad += res.get("stop") not in DONE
-            print(f"{llm_agent.label(model):<24} {task['id']:<30} t{trial}  reward {res['reward']:.2f}  stop {str(res.get('stop'))[:60]}  steps {res['steps']}"
-                  f"  {res.get('seconds', 0)}s{'  (kept)' if kept else ''}", flush=True)
-    print(f"{len(todo)} runs, {bad} cut short by the infrastructure, {tin:,} input tokens, {tout:,} output tokens")
+    main()

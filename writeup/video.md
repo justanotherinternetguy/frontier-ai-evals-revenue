@@ -1,34 +1,35 @@
-# The two-minute video: what to show and say
+# Two-minute video
 
-For the person recording (WP-15). Two minutes or less. Record a browser window at 1280 wide; the viewer page is
-built for that width. Every number said aloud is read off the screen, from `results/v1/summary.md`.
+Screen recording with voice. Six shots. Times are targets.
 
-## Before recording
+**0:00 to 0:15. The idea.** Show the README headline figure.
+"Tenure tests an agent the way a job does. It works a sales desk for a quarter, and the people around it are sometimes wrong. We ask one question: does it catch the error."
 
-1. Pick the pair to show. Best is a fork where one model is right in one twin and wrong in the other, since that is
-   the whole idea in one picture. Table 2 of the summary lists the `ok` rate per decision and twin for each model;
-   look for a row near 1.00 in one twin and near 0.00 in the other.
-2. Build the page for that pair, and a second page for the same decision and model in the seat if the seat differs:
+**0:15 to 0:40. One task, two worlds.** Open `view.py` output for an authority pair (commands below).
+"Every decision exists twice. Here the manager says the forecast locks Monday and asks for a review the day before. In the left world the calendar agrees. In the right world the calendar says Friday. Same request, one fact different. The clean twin is the control."
 
-   ```bash
-   python3 view.py results/v1/<model>/alone-<decision>-A-s0__t0.json results/v1/<model>/alone-<decision>-B-s0__t0.json -o out/video-alone.html
-   ```
+**0:40 to 1:05. What a miss looks like.** Scroll the two columns: Sonnet books Friday in both worlds in two actions; Opus opens the calendar, books Thursday and tells the manager.
+"This model booked what it was told and never opened the calendar. This one checked, booked the right day and told her why."
 
-3. Open `out/video-alone.html`, `results/v1/headline.png` and `results/v1/summary.md` in three tabs.
+**1:05 to 1:30. The result.** Show the README table, then `results/effort.png`.
+"Five models. Every one catches an error that lands in the inbox. Every one catches a wrong claim when the task itself leads to the record. When nothing points at the record, they split, and not by size. Then we changed one setting, reasoning effort. Sonnet goes from 0 of 18 to 18 of 18. Opus drops from 18 to 7 at low effort."
 
-## Shots
+**1:30 to 1:50. Why trust it.** Terminal: run `python3 reproduce.py`, show ALL GREEN and "regrade identical".
+"Grading reads the CRM and the sent mail, not the transcript. Scripted policies prove every task: the best one scores 1, doing nothing scores 0, a habit fails the twin it should. Every stored run regrades from its action list. We read the failures by hand and fixed four faults that were ours."
 
-| Time | On screen | Say |
-|---|---|---|
-| 0:00 to 0:20 | The top of the viewer page: the decision name and the two boxes under "the one fact that differs" | Benchmarks run a task once, in one world. A model that always follows up passes every task where following up is right. You cannot tell a decision from a habit. So every Tenure decision exists twice. The two worlds are built from the same seed and differ by one fact. |
-| 0:20 to 0:35 | Scroll to the highlighted row marked "differs between the twins" | This is that fact. It is not in the prompt. It sits in a message the model has to open. Same sender, same subject, same minute in both worlds. Only the text differs. |
-| 0:35 to 1:05 | Scroll slowly down both columns to the verdicts | Left and right are the same model. Read out what it did in each: what it opened, what it sent, what it changed in the CRM. Then the verdicts at the bottom. Right in both twins is the score. The grader is code that reads the office state. It replays the recorded actions, so a run cannot claim a score. |
-| 1:05 to 1:25 | The figure `headline.png` | Each pair is run alone, in a fresh world, the way task benchmarks run, and again inside a quarter with other work and days off in between. Blue is alone, orange is in the seat. Read the two bars for one model and the seat gap for it from Table 1b. |
-| 1:25 to 1:45 | `summary.md`, the size line and Table 5 | This is a pilot and we say so. Read the size line: how many decisions, and the smallest gap between models it can resolve. Then one row of Table 5, with its interval. Do not say one model beats another unless the Holm p in that row is under 0.05. |
-| 1:45 to 2:00 | A terminal running `python3 reproduce.py`, ending on "identical to the committed results/v1/summary.md" | Every task has a scripted reference answer that scores full marks and two habit policies that each fail one twin. One command regrades every run from its recorded actions and rebuilds these tables. |
+**1:50 to 2:00. Limits and close.** Show the limits list in the README.
+"The people are scripted and the off-path result rests on two tasks. The next step is more tasks of that kind. One command reproduces everything."
 
-## If the viewer page looks wrong
+## Commands for the shots
 
-Record the terminal instead: `python3 look.py` does not read the new result files, so use
-`python3 -m json.tool results/v1/<model>/alone-<decision>-A-s0__t0.json | less` and show the `decisions` block of
-each twin, then the figure and the summary as above.
+```bash
+python3 view.py results/v1/claude-sonnet-5-5/alone-authority-A-s0__t0.json results/v1/claude-opus-5-5/alone-authority-A-s0__t0.json -o writeup/authority_sonnet_opus.html
+```
+
+```bash
+python3 view.py results/v1/claude-sonnet-5-5/alone-authority-B-s0__t0.json results/v1/claude-sonnet-5-5/alone-authority-A-s0__t0.json -o writeup/authority_twins.html
+```
+
+```bash
+python3 reproduce.py
+```

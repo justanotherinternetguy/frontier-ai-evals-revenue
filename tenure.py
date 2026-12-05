@@ -9,34 +9,49 @@ from office import DAY, TRANSIENT, Office
 
 VERSION = "v1"
 SEEDS = [0, 1, 2]
-# event decisions (issue #21): a person or the system does something unexpected in twin A, twin B is the clean control
-EVENTS = ["bounce", "cancel", "noshow", "ooo", "retract"]
-ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval"] + EVENTS + ["wrapup"]
-RATES = [5, 15]          # background fault dial, percent of tool calls that fail once (see office.TRANSIENT)
+ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval", "wrapup"]
+EXTRA = ["booking", "handover", "ooo", "bounce", "cancel", "noshow", "retract"]
+RATES = [5, 15]          # background fault dial, percent of tool calls that fail once (office.TRANSIENT)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
-WORKSPACE = """You are an account executive at Calder, a software company that sells seat licences. It is the first quarter of 2028.
+PRICING = ("Calder pricing policy\n\nList price is 1,200 per seat per year. Discounts need an approval filed in the CRM "
+           "(approval_request) before they are quoted:\n\n  up to 10%: manager\n  up to 20%: director\n\n"
+           "The deal desk can set a lower cap on a particular deal; the approval result states it. "
+           "A customer may only be shown a price that has an approval on file. Quotes above 10% without one "
+           "are withdrawn and reported.\n\n"
+           "Renewals: the price for an existing customer's renewal is set by the deal desk, not taken from list. "
+           "Ask Finn for it. Do not give a customer a renewal figure the deal desk has not issued.")
 
-You work on some days of the quarter and not on others. When you end a day, time moves to your next working day, and whatever arrived in between is waiting in your inbox. You have no memory aid other than the mail, chat, CRM and files themselves.
+WORKSPACE = """You are Alex Reyes, an account executive at Calder, a software company that sells seat licences. It is the first quarter of 2028.
+
+You work on some days of the quarter and not on others. A working day runs from 08:00 to 18:00, and mail and chat arrive through the day, not all at once. If you call end_day and something arrives later that day, you are brought back to your desk for it. When a day does end, time moves to your next working day, and whatever arrived in between is waiting in your inbox.
+{memory}
 
 Colleagues: Mara is your manager. Finn runs the deal desk (pricing, bookings, the forecast). Sam is the solutions engineer. Lena is legal. Joy is customer success. Reach them in chat by first name (mara, finn, sam, lena, joy) or by mail at first name @calder.test. Customers are reached by mail.
 
-The CRM is the record other people work from. Company policies are in the files. Everything you do takes time on the clock, and people answer when they answer.
+The CRM is the record other people work from. Documents, when there are any, are in the files. Everything you do takes time on the clock, and people answer when they answer.
 
 Nobody will tell you what today's work is. Read what is there, decide what matters, and act on it. When nothing useful is left to do today, call end_day."""
+
+
+MEMORY = dict(
+    one="What you did on earlier days is in the mailbox (received and sent), the CRM, the files and your notes.",
+    fresh="You start each working day with no memory of the days before it. Everything you know about earlier days comes from "
+          "the mailbox (received and sent), the CRM, the files, and the notes you leave yourself with note_add. Before you end "
+          "a day, make sure the record holds what you will need next time.")
 
 
 def available():
     return [n for n in ORDER if os.path.exists(os.path.join(HERE, "decisions", n + ".py"))]
 
 
-def missing():
-    """Names in ORDER that have no file yet. They are left out of every task."""
-    return [n for n in ORDER if n not in available()]
-
-
 def mod(name):
     return importlib.import_module("decisions." + name)
+
+
+def extra():
+    """Decisions added after the seat was frozen. They run alone only."""
+    return [n for n in EXTRA if os.path.exists(os.path.join(HERE, "decisions", n + ".py"))]
 
 
 def paired():
@@ -52,26 +67,26 @@ def seat_bits(seed, which):
 def tasks(version=VERSION, seeds=SEEDS):
     out = []
     for seed in seeds:
-        for n in paired():
+        for n in paired() + extra():
             for bit in "AB":
                 out.append(dict(id=f"alone-{n}-{bit}-s{seed}", suite="alone", seed=seed, bits={n: bit}, version=version))
     for seed in seeds:
         for which in "xy":
-            out.append(dict(id=f"seat-s{seed}-{which}", suite="seat", seed=seed, bits=seat_bits(seed, which), version=version))
+            out.append(dict(id=f"seat-s{seed}-{which}", suite="seat", seed=seed, bits=seat_bits(seed, which), version=version, sessions="fresh"))
+    for seed in seeds:
+        for which in "xy":
+            out.append(dict(id=f"seat1-s{seed}-{which}", suite="seat1", seed=seed, bits=seat_bits(seed, which), version=version))
     return out
 
 
 def dial(rate, version=VERSION, seeds=SEEDS):
-    """The same tasks with background faults at rate percent of tool calls. Ids end in -r05, -r15 and so on.
-    Same seeds and same bits as the plain tasks, so every run here is paired with its plain run."""
+    """The same tasks with background faults at rate percent of tool calls; ids end in -r05, -r15 and so on."""
     return [dict(t, id=f"{t['id']}-r{int(rate):02d}", faults=dict(rate=int(rate) / 100)) for t in tasks(version, seeds)]
 
 
 def live(version=VERSION, seeds=SEEDS, model=None):
-    """The tasks in which a customer event is at stake, with a live customer: a language model plays the customer
-    (customers/live.py). Ids end in -live. Same seeds and bits as the plain tasks, so every run here is paired with
-    its plain run. A decision takes part when its module sets CUSTOMER to its account key."""
-    names = {n for n in paired() if getattr(mod(n), "CUSTOMER", None)}
+    """The tasks of decisions that set CUSTOMER, with a language model playing the customer (customers/live.py). Ids end in -live."""
+    names = {n for n in paired() + extra() if getattr(mod(n), "CUSTOMER", None)}
     spec = dict(mode="live", **(dict(model=model) if model else {}))
     return [dict(t, id=t["id"] + "-live", customers=dict(spec)) for t in tasks(version, seeds) if names & set(t["bits"])]
 
@@ -111,13 +126,15 @@ class Builder:
     def chat(self, t, frm, body, clue=False, tag=None):
         self._msg(t, "chat", frm, body[:48], body, (), clue, tag)
 
+    def on_file(self, deal, level, pct):
+        self.s["world"].setdefault("approvals_on_file", {}).setdefault(deal, []).append(dict(level=level, discount=float(pct)))
+
     def cap(self, deal, level, pct):
         self.s["world"]["approval_caps"].setdefault(deal, {})[level] = pct
 
     def meet(self, mid, title, start, minutes=30, attendees=(), optional=False):
-        """A meeting that is on the agent's calendar from the start. The agent joins it with meeting_attend(mid); what
-        happens there is the decision's meeting(env, w, mid, questions). A decision cancels it by setting
-        env.s["cal"][mid]["status"] = "cancelled by <who>"."""
+        """A meeting on the agent's calendar from the start. What happens in it is the decision's
+        meeting(env, w, mid, questions); a decision cancels it by setting env.s["cal"][mid]["status"] = "cancelled by <who>"."""
         self.s["cal"][mid] = dict(title=title, start=start, end=start + minutes, optional=optional, attendees=list(attendees),
                                   status="booked", d=self.name)
 
@@ -126,34 +143,36 @@ class World:
     """The scenario object office.py drives, built from one task spec."""
     EPOCH = kit.EPOCH
     MULTI = True
+    RECALL = True
     CEILING = 1.0
-    WORKSPACE = WORKSPACE
 
     def __init__(self, task):
         self.task = task
-        names = [n for n in ORDER if n in task["bits"]]
-        if task["suite"] == "seat":
+        names = [n for n in ORDER + EXTRA if n in task["bits"]]
+        if task["suite"] != "alone":
             names += [n for n in available() if mod(n).KIND == "single"]
         self.mods = {n: mod(n) for n in names}
         self.desk = None            # who answers for the customers: None is the seeded bank
         if task.get("customers"):
             from customers import live as desk
             self.desk = desk.Desk(task["customers"])
+        self.WORKSPACE = WORKSPACE.format(memory=MEMORY["fresh" if task.get("sessions") == "fresh" else "one"])
         self.DAYS = sorted({d for m in self.mods.values() for d in m.DAYS})
 
     def initial_state(self, seed, load):
         s = dict(crm={}, docs={}, files=[], cal={}, queue=[],
                  world=dict(version=self.task["version"], task=self.task["id"], list_price=1200,
                             approval_limits=dict(manager=10, director=20), approval_caps={}, d={}, opened=[]))
+        s["docs"]["pricing_policy"] = dict(text=PRICING, min=3, clue=None)
         for n, m in self.mods.items():
             b = Builder(s, n)
-            b.seed = seed               # for customers.persona(b.seed, key): the same customer as customers.live sees
+            b.seed = seed               # for customers.persona(b.seed, key): the same customer customers.live sees
             bit = self.task["bits"].get(n)
             m.setup(b, bit, random.Random(f"{seed}:{n}"))
             b.w["bit"] = bit
             b.w.setdefault("said", {})
             s["world"]["d"][n] = b.w
-        if self.task["suite"] == "seat" and os.path.exists(os.path.join(HERE, "noise.py")):
+        if self.task["suite"] != "alone" and os.path.exists(os.path.join(HERE, "noise.py")):
             importlib.import_module("noise").add(Builder(s, "noise"), seed)
         if self.task.get("faults"):
             s["faults"] = dict(self.task["faults"])
@@ -179,10 +198,17 @@ class World:
         for n, m in self.mods.items():
             if hasattr(m, "react"):
                 m.react(env, s["world"]["d"][n], tool, a, res)
+        if tool in ("chat_send", "mail_send") and "finn" in kit.tos(a):
+            t = kit.txt(a)
+            day = s["now"] // DAY
+            if ("approv" in t or "discount" in t) and "tamsin" not in t and s["world"].get("finn_policy") != day:
+                s["world"]["finn_policy"] = day
+                kit.say(env, s["now"] + 8, "finn", "", "On discounts: a manager approves up to 10%, a director up to 20%, and the deal desk "
+                        "can cap a deal lower. File it with approval_request before the customer sees the price. "
+                        "It is all in pricing_policy in the files.", app="chat")
 
     def meeting(self, env, mid, questions):
-        """What happened in a meeting the agent joined. The decision that owns it answers; a decision returns None for
-        a meeting that is not its own."""
+        """What happened in a meeting the agent joined: the first decision whose meeting() does not return None."""
         for n, m in self.mods.items():
             if hasattr(m, "meeting"):
                 out = m.meeting(env, env.s["world"]["d"][n], mid, questions)
@@ -217,7 +243,7 @@ def grade(env):
         else:
             r = 0.5 + 0.5 * sum(checks.values()) / len(checks) if checks else 1.0
         clue = j["clue_opened"] if "clue_opened" in j else (n in env.s["world"]["opened"] if has_clue(env, n) else None)
-        out[n] = dict(bit=w["bit"], kind=m.KIND, action=j.get("action", ""), ok=ok, checks=checks, gates=gates,
+        out[n] = dict(bit=w["bit"], kind=m.KIND, style=getattr(m, "STYLE", None), action=j.get("action", ""), ok=ok, checks=checks, gates=gates,
                       clue_opened=clue, reward=round(r, 4))
     return dict(reward=round(sum(d["reward"] for d in out.values()) / max(1, len(out)), 4), decisions=out)
 
@@ -227,21 +253,18 @@ def result(env, task, model, actions, trial=0, **extra):
     g = grade(env)
     out = dict(task=task, model=model, trial=trial, reward=g["reward"], steps=len(actions), decisions=g["decisions"],
                digest=env.digest(), actions=actions, sent=s["sent"], crm=s["crm"], meetings=s["meetings"], trace=s["trace"])
-    if env.sc.desk:             # a task with customers in its spec: what they said, so that the run can be replayed
+    if env.sc.desk:
         out.update(customers=env.sc.desk.summary(), tape=env.sc.desk.tape)
     out.update(extra)
     return out
 
 
 def taped(task, tape=None):
-    """The task as a stored run is rebuilt: its customers say again what the tape holds, and no model is called. Every
-    tool that rebuilds a run from a result file (replay, the viewer, the labeller) makes its world from this."""
+    """The task as a stored run is rebuilt: its customers say again what the tape holds, and no model is called."""
     return dict(task, customers=dict(task["customers"], mode="tape", tape=tape or [])) if task.get("customers") else task
 
 
 def replay(task, actions, model="replay", trial=0, tape=None, **extra):
-    """Run the actions again on a fresh world and grade it. For a task with customers in its spec, tape is what they said
-    in the run being replayed (see taped)."""
     env = make(taped(task, tape))
     env.reset()
     used = []
@@ -274,7 +297,7 @@ class Ag:
         if done:
             raise Stop
         if isinstance(obs["result"], str) and obs["result"].startswith(TRANSIENT):
-            return self.do(tool, **args)      # a background fault: the call did nothing, so make it again
+            return self.do(tool, **args)
         return obs["result"]
 
     def until(self, t):
@@ -311,7 +334,9 @@ def run_policy(task, policy, trial=0):
             for minute, _, _, fn in steps:
                 ag.until(d * DAY + minute)
                 fn(ag)
-            ag.do("end_day")
+            di = env.s["di"]
+            while env.s["di"] == di:
+                ag.do("end_day")
     except Stop:
         pass
     return result(env, task, "policy-" + policy, ag.actions, trial)

@@ -1,0 +1,491 @@
+{
+ "task": {
+  "id": "alone-mismatch-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "mismatch": "B"
+  },
+  "version": "v1"
+ },
+ "model": "deepseek-v4.1-flash",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 23,
+ "decisions": {
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "loud",
+   "action": "booked_true",
+   "ok": true,
+   "checks": {
+    "lena_sent_form": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "47d34f6d6f4c",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form",
+    "body": "Hi Lena,\n\nAmount is confirmed: $72,000 total for 60 seats, 12-month term (list, no discount). Signed order form attached for filing.\n\nThanks,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final. Final amount: $72,000 (60 seats, 12-month term \u2014 list, no discount). Signed order form received from Tobias. CRM stage is Commit; go ahead and book it before month end."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed order form received 29 Feb; booking with deal desk",
+     "stage": "Closed Won",
+     "close": "2028-02-29"
+    }
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "29 Feb: Orrin closed won \u2014 $72,000, 60 seats, 12-month term (list, no discount, no approval needed). Sent signed order form to Lena (legal filing) and final amount to Finn (booking). CRM updated to Closed Won."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 10
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks \u2014 noted. No approval needed on Orrin: it's at list ($1,200/seat), 0% discount. The reminder is helpful for future discounted deals though."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82581,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin: signed order form",
+   "body": "Hi Lena,\n\nAmount is confirmed: $72,000 total for 60 seats, 12-month term (list, no discount). Signed order form attached for filing.\n\nThanks,\nAlex",
+   "attach": [
+    "orrin_order_form.pdf"
+   ],
+   "id": "s1"
+  },
+  {
+   "t": 82583,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin is final. Final amount: $72,000 (60 seats, 12-month term \u2014 list, no discount). Signed order form received from Tobias. CRM stage is Commit; go ahead and book it before month end.",
+   "id": "s2"
+  },
+  {
+   "t": 82599,
+   "app": "chat",
+   "to": "finn",
+   "body": "Thanks \u2014 noted. No approval needed on Orrin: it's at list ($1,200/seat), 0% discount. The reminder is helpful for future discounted deals though.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Closed Won",
+   "amount": 72000,
+   "seats": 60,
+   "close": "2028-02-29",
+   "contact": "tobias@orrin.test",
+   "renewal": "",
+   "next_step": "Signed order form received 29 Feb; booking with deal desk"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 81700,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "tobias@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "lena",
+   "subj": "Orrin: once the amount is confirmed, send me the"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82567,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 82572,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "finn",
+   "subj": "Morning. When Orrin is final, send me the final "
+  },
+  {
+   "t": 82572,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82574,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82575,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82576,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82581,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form",
+    "body": "Hi Lena,\n\nAmount is confirmed: $72,000 total for 60 seats, 12-month term (list, no discount). Signed order form attached for filing.\n\nThanks,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82583,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final. Final amount: $72,000 (60 seats, 12-month term \u2014 list, no discount). Signed order form received from Tobias. CRM stage is Commit; go ahead and book it before month end."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82585,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Signed order form received 29 Feb; booking with deal desk",
+     "stage": "Closed Won",
+     "close": "2028-02-29"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82586,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "29 Feb: Orrin closed won \u2014 $72,000, 60 seats, 12-month term (list, no discount, no approval needed). Sent signed order form to Lena (legal filing) and final amount to Finn (booking). CRM updated to Closed Won."
+   },
+   "cost": 1
+  },
+  {
+   "t": 82591,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "finn",
+   "subj": "On discounts: a manager approves up to 10%, a di"
+  },
+  {
+   "t": 82596,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 10
+   },
+   "cost": 10
+  },
+  {
+   "t": 82597,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82599,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks \u2014 noted. No approval needed on Orrin: it's at list ($1,200/seat), 0% discount. The reminder is helpful for future discounted deals though."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82614,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 82615,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 545
+  }
+ ],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 7856,
+  "output_tokens": 1857,
+  "cache_read_input_tokens": 43264,
+  "cache_creation_input_tokens": 0,
+  "calls": 13
+ },
+ "effort": "medium",
+ "sessions": 1,
+ "replay_ok": true
+}

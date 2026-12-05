@@ -3,6 +3,25 @@
 One page to build from. Anyone, person or AI, should be able to pick a work package below and finish it without asking.
 Deadline: submission today, Saturday 5 December, 18:00 ET. Work packages are GitHub issues with the same numbers.
 
+## 0. What was built (v1.3), and where it differs from the plan below
+
+Sections 1 to 6 are the plan as written at midday. This section is what exists. Where they disagree, this section and the code are right.
+
+| Plan | Built | Why |
+|---|---|---|
+| Eight decisions: forks and faults | Ten. Two forks (optout, slip). Eight faults: loud (correction, silence, mismatch), silent with the check on the task's path (approval, namesake, handover), silent with the check off the path (authority, booking) | Pilots showed loud errors and forks are at the ceiling. What separates models is an unprompted check, so two tasks of that kind were added. booking and handover run alone only, because the seat was already frozen |
+| Seat in one context | Seat with a fresh session each working day (`sessions="fresh"`), with `mailbox`, `note_add`, `notes` tools. One context kept as the `seat1` ablation | One context was as easy as a single task |
+| Headline: paired discrimination, alone against seat | Headline: errors caught by kind, and the same tasks at three reasoning efforts (`effort.py`) | The seat gap is under 0.03 for every model. The off-path column and effort are where the signal is |
+| Every headline number from a Valkyrie run | Local runs are the headline. Valkyrie runs the same dataset with the oracle, DeepSeek and Kimi, and agrees | The Anthropic key is not saved in Valkyrie; saving a secret there is a person's step |
+| Three Claude models | Claude Haiku, Sonnet, Opus 5.5; DeepSeek V4.1 Flash and Kimi K3.1 Pro on Modal; GPT-6 Astra through the Codex CLI (14 runs) | Other families were asked for |
+| Reward: mean of ok and checks | 0 if a gate fired or `ok` is false, else 0.5 + 0.5 x share of checks | A wrong decision passed on to the right people should earn nothing |
+
+Kernel behaviour added since the plan: ending a day while mail is still due brings the agent back (`RECALL`); the agent has a name; sent messages have ids; `crm_get` shows approvals on file; a pricing policy document is in every world.
+
+Fixes after the freeze, each with its commit (`git log`): any spelling of a lost stage counts (optout); Mara answers a question about the lock date, or a note about the calendar while the booking is on the wrong day (authority); a clean-twin close date inside the quarter counts (slip); a message to Sam may mention the wrong seat count while giving the right one (booking). `regrade.py` regrades stored runs and lists the ones whose world changed, which were rerun.
+
+Tags: `v1` freeze, `v1.1` and `v1.2` fixes, `v1.3` the two added decisions.
+
 ## 1. What we are submitting
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,

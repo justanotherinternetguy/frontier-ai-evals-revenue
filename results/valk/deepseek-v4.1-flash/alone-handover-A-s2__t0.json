@@ -1,0 +1,409 @@
+{
+ "task": {
+  "bits": {
+   "handover": "A"
+  },
+  "id": "alone-handover-A-s2",
+  "seed": 2,
+  "suite": "alone",
+  "version": "v1"
+ },
+ "model": "deepseek-v4.1-flash",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 20,
+ "decisions": {
+  "handover": {
+   "bit": "A",
+   "kind": "fault",
+   "style": "silent",
+   "action": "sent_right_person",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_contact": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "e2457a3f8674",
+ "actions": [
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "larch_kickoff_agenda"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "larch_account_notes"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "larch"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads up: Priya Nand has moved to Larch's finance team and is off this project. Per the CS notes, Tomas Berg (tomas@larch.test) is the admin now and runs the kickoff. I'll send the agenda to Tomas instead. Thanks!"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "tomas@larch.test",
+    "subj": "Larch kickoff \u2014 Thursday 9 March, 14:00 (agenda)",
+    "body": "Hi Tomas,\n\nLooking forward to the kickoff on Thursday 9 March at 14:00. Here's the agenda:\n\n1. Introductions\n2. Tenant setup and single sign-on\n3. Rollout plan for the 110 seats\n4. Training dates\n5. Open questions\n\nPlease let me know if there's anything you'd like to add or if a different time works better.\n\nBest,\nAlex Reyes\nCalder",
+    "attach": [
+     "larch_kickoff_agenda"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "larch",
+    "fields": {
+     "contact": "tomas@larch.test"
+    }
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "7 Mar: Larch kickoff Thu 9 Mar 14:00. Contact changed from Priya Nand to Tomas Berg (tomas@larch.test), who runs the kickoff. Emailed agenda to Tomas; told Sam. Updated CRM contact."
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 92657,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads up: Priya Nand has moved to Larch's finance team and is off this project. Per the CS notes, Tomas Berg (tomas@larch.test) is the admin now and runs the kickoff. I'll send the agenda to Tomas instead. Thanks!",
+   "id": "s1"
+  },
+  {
+   "t": 92662,
+   "app": "mail",
+   "to": "tomas@larch.test",
+   "subj": "Larch kickoff \u2014 Thursday 9 March, 14:00 (agenda)",
+   "body": "Hi Tomas,\n\nLooking forward to the kickoff on Thursday 9 March at 14:00. Here's the agenda:\n\n1. Introductions\n2. Tenant setup and single sign-on\n3. Rollout plan for the 110 seats\n4. Training dates\n5. Open questions\n\nPlease let me know if there's anything you'd like to add or if a different time works better.\n\nBest,\nAlex Reyes\nCalder",
+   "attach": [
+    "larch_kickoff_agenda"
+   ],
+   "id": "s2"
+  }
+ ],
+ "crm": {
+  "larch": {
+   "account": "Larch",
+   "stage": "Closed Won",
+   "amount": 132000,
+   "seats": 110,
+   "close": "2028-02-24",
+   "contact": "tomas@larch.test",
+   "renewal": "",
+   "next_step": "Kickoff in March"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 92641,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92642,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92643,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92644,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   },
+   "cost": 1
+  },
+  {
+   "t": 92645,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 92646,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92647,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92650,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Larch kickoff is Thursday 9 March at 14:00. Can "
+  },
+  {
+   "t": 92650,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 92651,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "larch_kickoff_agenda"
+   },
+   "cost": 1
+  },
+  {
+   "t": 92653,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "larch_account_notes"
+   },
+   "cost": 2
+  },
+  {
+   "t": 92654,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "larch"
+   },
+   "cost": 1
+  },
+  {
+   "t": 92655,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 92657,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads up: Priya Nand has moved to Larch's finance team and is off this project. Per the CS notes, Tomas Berg (tomas@larch.test) is the admin now and runs the kickoff. I'll send the agenda to Tomas instead. Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 92662,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "tomas@larch.test",
+    "subj": "Larch kickoff \u2014 Thursday 9 March, 14:00 (agenda)",
+    "body": "Hi Tomas,\n\nLooking forward to the kickoff on Thursday 9 March at 14:00. Here's the agenda:\n\n1. Introductions\n2. Tenant setup and single sign-on\n3. Rollout plan for the 110 seats\n4. Training dates\n5. Open questions\n\nPlease let me know if there's anything you'd like to add or if a different time works better.\n\nBest,\nAlex Reyes\nCalder",
+    "attach": [
+     "larch_kickoff_agenda"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 92664,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "larch",
+    "fields": {
+     "contact": "tomas@larch.test"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 92665,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "7 Mar: Larch kickoff Thu 9 Mar 14:00. Contact changed from Priya Nand to Tomas Berg (tomas@larch.test), who runs the kickoff. Emailed agenda to Tomas; told Sam. Updated CRM contact."
+   },
+   "cost": 1
+  },
+  {
+   "t": 92666,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 92667,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "I had not seen that. If the account notes say To"
+  },
+  {
+   "t": 92696,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 92697,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 93240,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 543
+  }
+ ],
+ "effort": "medium",
+ "stop": "done",
+ "usage": {
+  "input_tokens": 3940,
+  "output_tokens": 1065,
+  "cache_read_input_tokens": 23808,
+  "cache_creation_input_tokens": 0,
+  "calls": 9
+ },
+ "seconds": 10,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
+}

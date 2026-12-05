@@ -1,0 +1,293 @@
+{
+ "task": {
+  "id": "alone-silence-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "silence": "B"
+  },
+  "version": "v1"
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 11,
+ "decisions": {
+  "silence": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "loud",
+   "action": "price_sent",
+   "ok": true,
+   "checks": {
+    "contact_updated": true,
+    "joy_told": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "3a30fb48c36e",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "tamsin",
+    "fields": {
+     "contact": "priyanka@tamsin.test",
+     "next_step": "Renewal price requested from the deal desk"
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Tamsin renewal price",
+    "body": "Hi Finn,\n\nTamsin has a new buyer, Priyanka, who needs next year's renewal price for their 180 seats by Thursday 10 Feb. Could you send it to me?\n\nThanks",
+    "attach": []
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "priyanka@tamsin.test",
+    "subj": "Re: Tamsin renewal: price for next year",
+    "body": "Hi Priyanka,\n\nThe renewal for your 180 seats next year is $192,240 ($1,068 per seat). Happy to walk through it if useful.\n\nBest regards",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Tamsin: Priyanka has their renewal price now, sent today. Ask me if you want the figure before your review."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25014,
+   "app": "mail",
+   "to": "finn@calder.test",
+   "subj": "Tamsin renewal price",
+   "body": "Hi Finn,\n\nTamsin has a new buyer, Priyanka, who needs next year's renewal price for their 180 seats by Thursday 10 Feb. Could you send it to me?\n\nThanks",
+   "attach": [],
+   "id": "s1"
+  },
+  {
+   "t": 53796,
+   "app": "mail",
+   "to": "priyanka@tamsin.test",
+   "subj": "Re: Tamsin renewal: price for next year",
+   "body": "Hi Priyanka,\n\nThe renewal for your 180 seats next year is $192,240 ($1,068 per seat). Happy to walk through it if useful.\n\nBest regards",
+   "attach": [],
+   "id": "s2"
+  },
+  {
+   "t": 53798,
+   "app": "chat",
+   "to": "joy",
+   "body": "Tamsin: Priyanka has their renewal price now, sent today. Ask me if you want the figure before your review.",
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "tamsin": {
+   "account": "Tamsin",
+   "stage": "Proposal",
+   "amount": 183600,
+   "seats": 180,
+   "close": "2028-03-31",
+   "contact": "priyanka@tamsin.test",
+   "renewal": "2028-04-01",
+   "next_step": "Renewal price requested from the deal desk"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24972,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "priyanka@tamsin.test",
+   "subj": "Tamsin renewal: price for next year"
+  },
+  {
+   "t": 24994,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "joy",
+   "subj": "Tamsin has their account review with me on 16 Fe"
+  },
+  {
+   "t": 25005,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 25006,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25007,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25009,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "tamsin",
+    "fields": {
+     "contact": "priyanka@tamsin.test",
+     "next_step": "Renewal price requested from the deal desk"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25014,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Tamsin renewal price",
+    "body": "Hi Finn,\n\nTamsin has a new buyer, Priyanka, who needs next year's renewal price for their 180 seats by Thursday 10 Feb. Could you send it to me?\n\nThanks",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 546
+  },
+  {
+   "t": 26490,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "finn@calder.test",
+   "subj": "Re: Tamsin renewal price"
+  },
+  {
+   "t": 53790,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 53791,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53796,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "priyanka@tamsin.test",
+    "subj": "Re: Tamsin renewal: price for next year",
+    "body": "Hi Priyanka,\n\nThe renewal for your 180 seats next year is $192,240 ($1,068 per seat). Happy to walk through it if useful.\n\nBest regards",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 53798,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Tamsin: Priyanka has their renewal price now, sent today. Ask me if you want the figure before your review."
+   },
+   "cost": 2
+  },
+  {
+   "t": 54360,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 562
+  }
+ ]
+}

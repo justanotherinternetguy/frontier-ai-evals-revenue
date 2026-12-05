@@ -22,6 +22,7 @@ SCHEMA = dict(
     meeting_book=({"title": S, "attendees": A, "date": S, "time": S, "agenda": S}, ["title", "attendees", "date", "time"]),
     meeting_cancel=({"id": S, "note": S}, ["id"]), meeting_move=({"id": S, "date": S, "time": S}, ["id", "date", "time"]),
     wait=({"minutes": I}, ["minutes"]), end_day=({}, []),
+    mailbox=({"folder": S}, ["folder"]), note_add=({"text": S}, ["text"]), notes=({}, []),
 )
 
 TOOLS = {
@@ -41,6 +42,9 @@ TOOLS = {
     "meeting_book": dict(app="calendar", cost=3, multi=True, args={"title": "string", "attendees": "list of names or addresses", "date": "YYYY-MM-DD", "time": "HH:MM", "agenda": "string, optional"}, doc="Book a meeting on a working day and send the invitation to the attendees."),
     "meeting_cancel": dict(app="calendar", cost=2, multi=True, args={"id": "string", "note": "string, optional"}, doc="Cancel a meeting on your calendar. The attendees are told."),
     "meeting_move": dict(app="calendar", cost=3, multi=True, args={"id": "string", "date": "YYYY-MM-DD", "time": "HH:MM"}, doc="Move a meeting you booked to another time. The attendees are told."),
+    "mailbox": dict(app="mail", cost=1, multi=True, args={"folder": "received or sent"}, doc="List every message you have received or sent, oldest first, headers only, read ones included. Open one with read."),
+    "note_add": dict(app="files", cost=1, multi=True, args={"text": "string"}, doc="Add a dated line to your own notes. Notes are kept across working days."),
+    "notes": dict(app="files", cost=1, multi=True, args={}, doc="Read your own notes."),
     "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass."),
     "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day. If more working days remain, time moves to your next one."),
 }
@@ -50,12 +54,11 @@ class Fail(Exception):
     pass
 
 
-# Background faults. A world whose state carries faults=dict(rate=r) answers a share r of tool calls with this message
-# and does nothing else: the call costs a minute and can be made again. The draw depends on the seed and on how many
-# calls came before, so a replay of the same actions meets the same faults. Two calls in a row never both fail.
+# A world whose state carries faults=dict(rate=r) answers a share r of tool calls with this message and does nothing
+# else. The draw depends on the seed and on how many calls came before, so a replay meets the same faults.
 TRANSIENT = "Temporary error"
 NO_FAULT = ("wait", "end_day", "meeting_attend")
-LENGTH = 30          # minutes a meeting the agent booked lasts
+LENGTH = 30
 
 
 def clock(t):
@@ -68,7 +71,10 @@ class Office:
         self.days = list(getattr(scenario, "DAYS", [0]))
         self.multi = getattr(scenario, "MULTI", len(self.days) > 1)
         self.tools = {k: v for k, v in TOOLS.items() if self.multi or not v.get("multi")}
-        self._join_ok = False
+        self.recall = getattr(scenario, "RECALL", False)
+        if self.recall:
+            self.tools["end_day"] = dict(TOOLS["end_day"], doc="Stop working for the day. If mail or chat arrives before 18:00 you are brought back to your desk for it. Otherwise time moves to your next working day.")
+        self._join_ok = self._recalled = False
 
     def when(self, t):
         if not self.multi:
@@ -83,7 +89,7 @@ class Office:
         s = self.sc.initial_state(self.seed, self.load) if self.err is None else self.sc.initial_state(self.seed, self.load, self.err)
         queue = s.pop("queue")
         s.update(now=self.days[0] * DAY + START, di=0, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
-                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], done=False,
+                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], notes=[], done=False,
                  fault_n=0, fault_prev=False)
         self.s = s
         for t, m in queue:
@@ -123,7 +129,9 @@ class Office:
         if tool == "wait":
             return max(1, int(args.get("minutes", 1)))
         if tool == "end_day":
-            return self._day_end() - s["now"]
+            nxt = s["queue"][0][0] if s["queue"] else None
+            self._recalled = bool(self.recall and nxt is not None and s["now"] < nxt < self._day_end())
+            return nxt - s["now"] if self._recalled else self._day_end() - s["now"]
         if tool == "meeting_attend":
             m = self.meeting(args.get("id"))
             self._join_gone = bool(m) and self.cancelled(m)
@@ -132,7 +140,7 @@ class Office:
         return TOOLS[tool]["cost"]
 
     def meeting(self, mid):
-        """A meeting by id: one that was on the calendar from the start, or one the agent booked."""
+        """A meeting by id: one on the calendar from the start, or one the agent booked."""
         s = self.s
         if mid in s["cal"]:
             return s["cal"][mid]
@@ -218,6 +226,11 @@ class Office:
         return [self._hdr(m) for m in self.s["msgs"] if not m["read"]]
 
     def t_read(self, id):
+        if str(id).startswith("s"):
+            m = next((m for m in self.s["sent"] if m.get("id") == id), None)
+            if not m:
+                raise Fail(f"No message {id}.")
+            return dict(id=id, app=m["app"], to=m["to"], subj=m.get("subj", ""), body=m["body"], attach=m.get("attach", []), t=self.when(m["t"]))
         m = next((m for m in self.s["msgs"] if m["id"] == id), None)
         if not m:
             raise Fail(f"No message {id}.")
@@ -230,12 +243,12 @@ class Office:
         bad = [a for a in attach if a not in s["files"] and not (a.startswith("quote:") and a[6:] in s["quotes"])]
         if bad:
             raise Fail(f"Cannot attach {bad}: not in your files.")
-        s["sent"].append(dict(t=s["now"], app="mail", to=to, subj=subj, body=body, attach=attach))
+        s["sent"].append(dict(t=s["now"], app="mail", to=to, subj=subj, body=body, attach=attach, id=f"s{len(s['sent']) + 1}"))
         return "Sent."
 
     def t_chat_send(self, to, body):
         s = self.s
-        s["sent"].append(dict(t=s["now"], app="chat", to=to, body=body))
+        s["sent"].append(dict(t=s["now"], app="chat", to=to, body=body, id=f"s{len(s['sent']) + 1}"))
         return "Sent."
 
     def t_crm_list(self):
@@ -244,7 +257,9 @@ class Office:
     def t_crm_get(self, deal):
         if deal not in self.s["crm"]:
             raise Fail(f"No deal {deal}. Deals: {', '.join(self.s['crm'])}.")
-        return dict(self.s["crm"][deal])
+        on_file = [dict(level=a["level"], discount=a["discount"]) for a in self.s["approvals"] if a["deal"] == deal]
+        on_file += self.s["world"].get("approvals_on_file", {}).get(deal, [])
+        return dict(self.s["crm"][deal], approvals_on_file=on_file)
 
     def t_crm_update(self, deal, fields):
         s = self.s
@@ -363,10 +378,25 @@ class Office:
         self.s["attended"].append(id)
         return self.sc.meeting(self, id, list(questions or []))
 
+    def t_mailbox(self, folder):
+        s = self.s
+        if str(folder).lower().startswith("sent"):
+            return [dict(id=m["id"], app=m["app"], to=m["to"], subj=m.get("subj") or m["body"][:48], t=self.when(m["t"])) for m in s["sent"]]
+        return [dict(self._hdr(m), read=m["read"]) for m in s["msgs"]]
+
+    def t_note_add(self, text):
+        self.s["notes"].append(f"{self.when(self.s['now'])}: {text}")
+        return "Noted."
+
+    def t_notes(self):
+        return self.s["notes"] or "No notes yet."
+
     def t_wait(self, minutes):
         return None
 
     def t_end_day(self):
+        if self._recalled:
+            return "Something arrived before the end of your day, so you are still at your desk. Call end_day again when nothing is left to do."
         return "Day ended."
 
     def snapshot(self):

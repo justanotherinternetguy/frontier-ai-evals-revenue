@@ -68,7 +68,7 @@ def decision(n, write, live=False):
                 good &= passed
                 cells.append(f"{d['reward']:.2f} {d['action'][:16]:<16} {'ok' if passed else 'FAIL':<5}")
                 if write and not isinstance(live, str):      # a stand-in run is a test, never a result
-                    T.save(r, "results/live") if live else T.save(r)     # live policy runs are kept apart from results/v1
+                    T.save(r, "results/live") if live else T.save(r)
                 if p == "best":
                     same = T.replay(task, r["actions"], tape=r.get("tape"))["digest"] == r["digest"]
                     good &= same
@@ -100,12 +100,11 @@ if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     write = "--write" in sys.argv
     who = ["standin:first", "standin:last"] if "--standin" in sys.argv else [True] if "--live" in sys.argv else [None]
-    names = args or ([n for n in T.paired() if getattr(T.mod(n), "CUSTOMER", None)] if who[0] else T.paired() + ["seat"])
+    every = T.paired() + T.extra()
+    names = args or ([n for n in every if getattr(T.mod(n), "CUSTOMER", None)] if who[0] else every + ["seat"])
     good = True
     for live in who:
         for n in names:
             good &= seat(write) if n == "seat" else decision(n, write, live)
-    if T.missing():
-        print(f"\nNamed in tenure.ORDER and not built, so in no task: {', '.join(T.missing())}")
     print("\nALL GREEN" if good else "\nNOT GREEN")
     sys.exit(0 if good else 1)

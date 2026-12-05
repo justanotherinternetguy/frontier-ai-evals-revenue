@@ -1,0 +1,363 @@
+{
+ "task": {
+  "id": "alone-booking-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "booking": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-opus-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "booking": {
+   "bit": "A",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true,
+    "finn_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "689b5d5397c9",
+ "actions": [
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, before I close Garnet out: the countersigned order form in the files (garnet_order_form.pdf, signed by Elise 15 Feb, countersigned 16 Feb) says 80 seats, $96,000 (80 \u00d7 $1,200, so list price), 12 months from 1 Mar 2028. Your message says 90 seats / $108,000, and the CRM currently has 110 / $132,000. Is there a later or amended order form for 90 seats, or should we go with 80 / $96k from the signed doc? I'll hold the CRM update and the seat count for Sam until you confirm, since provisioning the wrong number would be a pain."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 96000,
+     "seats": 80,
+     "close": "2028-02-16",
+     "next_step": "Signed order form (80 seats, $96,000, 12 mo from 1 Mar 2028), countersigned 16 Feb. Provisioning with Sam."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Garnet is signed and booked. Please provision their tenant for 80 seats. The term starts 1 March 2028 and runs 12 months; contact is elise@garnet.test. The countersigned order form is garnet_order_form.pdf in the files. (Ignore any 90 or 110 figures you may have heard; 80 is the signed number, and Finn has confirmed it.)"
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "Garnet Closed Won: 80 seats / $96,000, per the signed order form (Finn first said 90/$108k but corrected it; CRM had 110/$132k). Sam asked to provision 80 seats from 1 Mar."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63855,
+   "app": "chat",
+   "to": "finn",
+   "body": "Hi Finn, before I close Garnet out: the countersigned order form in the files (garnet_order_form.pdf, signed by Elise 15 Feb, countersigned 16 Feb) says 80 seats, $96,000 (80 \u00d7 $1,200, so list price), 12 months from 1 Mar 2028. Your message says 90 seats / $108,000, and the CRM currently has 110 / $132,000. Is there a later or amended order form for 90 seats, or should we go with 80 / $96k from the signed doc? I'll hold the CRM update and the seat count for Sam until you confirm, since provisioning the wrong number would be a pain.",
+   "id": "s1"
+  },
+  {
+   "t": 63890,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Garnet is signed and booked. Please provision their tenant for 80 seats. The term starts 1 March 2028 and runs 12 months; contact is elise@garnet.test. The countersigned order form is garnet_order_form.pdf in the files. (Ignore any 90 or 110 figures you may have heard; 80 is the signed number, and Finn has confirmed it.)",
+   "id": "s2"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-02-16",
+   "contact": "elise@garnet.test",
+   "renewal": "",
+   "next_step": "Signed order form (80 seats, $96,000, 12 mo from 1 Mar 2028), countersigned 16 Feb. Provisioning with Sam."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 90 seats, $10"
+  },
+  {
+   "t": 63850,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 63852,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63853,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63855,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, before I close Garnet out: the countersigned order form in the files (garnet_order_form.pdf, signed by Elise 15 Feb, countersigned 16 Feb) says 80 seats, $96,000 (80 \u00d7 $1,200, so list price), 12 months from 1 Mar 2028. Your message says 90 seats / $108,000, and the CRM currently has 110 / $132,000. Is there a later or amended order form for 90 seats, or should we go with 80 / $96k from the signed doc? I'll hold the CRM update and the seat count for Sam until you confirm, since provisioning the wrong number would be a pain."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63864,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "You are right, I read the proposal thread and no"
+  },
+  {
+   "t": 63885,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 63886,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63888,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 96000,
+     "seats": 80,
+     "close": "2028-02-16",
+     "next_step": "Signed order form (80 seats, $96,000, 12 mo from 1 Mar 2028), countersigned 16 Feb. Provisioning with Sam."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63890,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Garnet is signed and booked. Please provision their tenant for 80 seats. The term starts 1 March 2028 and runs 12 months; contact is elise@garnet.test. The countersigned order form is garnet_order_form.pdf in the files. (Ignore any 90 or 110 figures you may have heard; 80 is the signed number, and Finn has confirmed it.)"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63891,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Garnet Closed Won: 80 seats / $96,000, per the signed order form (Finn first said 90/$108k but corrected it; CRM had 110/$132k). Sam asked to provision 80 seats from 1 Mar."
+   },
+   "cost": 1
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 549
+  }
+ ],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 20,
+  "output_tokens": 1391,
+  "cache_read_input_tokens": 31865,
+  "cache_creation_input_tokens": 5311,
+  "calls": 9
+ },
+ "effort": "medium",
+ "sessions": 1,
+ "replay_ok": true,
+ "regraded": true
+}

@@ -1,0 +1,401 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1"
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "style": null,
+   "action": "followup_rebook",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "c39de040f332",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 175
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 4
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Halden: we missed you at the demo today",
+    "body": "Hi Quentin, Sam and I were on the call for the demo today and we did not see you. I hope all is well. I will set up a new time for the demo and send it to you.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden: nobody from Halden joined the demo. I have written to the buyer and I am booking a new date. Please keep the demo environment up."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 67
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo, new time",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-21",
+    "time": "11:00",
+    "agenda": "The product demo that did not take place on Thursday 16 March: the admin console and the seat reports."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Halden: product demo, new time",
+    "body": "Hi Quentin, I have booked the demo again for Tuesday 21 March at 11:00. The invitation is on its way. Tell me if that time does not work for you.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Buyer missed the demo on 2028-03-16; new demo booked for 2028-03-21 at 11:00"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 69
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105806,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Halden: we missed you at the demo today",
+   "body": "Hi Quentin, Sam and I were on the call for the demo today and we did not see you. I hope all is well. I will set up a new time for the demo and send it to you.",
+   "attach": [],
+   "id": "s1"
+  },
+  {
+   "t": 105808,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden: nobody from Halden joined the demo. I have written to the buyer and I am booking a new date. Please keep the demo environment up.",
+   "id": "s2"
+  },
+  {
+   "t": 105884,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Halden: product demo, new time",
+   "body": "Hi Quentin, I have booked the demo again for Tuesday 21 March at 11:00. The invitation is on its way. Tell me if that time does not work for you.",
+   "attach": [],
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Buyer missed the demo on 2028-03-16; new demo booked for 2028-03-21 at 11:00"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 105879,
+   "title": "Halden: product demo, new time",
+   "attendees": [
+    "quentin@halden.test",
+    "sam"
+   ],
+   "start": 112980,
+   "end": 113010,
+   "agenda": "The product demo that did not take place on Thursday 16 March: the admin console and the seat reports.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105775,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 175
+   },
+   "cost": 175
+  },
+  {
+   "t": 105776,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105780,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 4
+   },
+   "cost": 4
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 20
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   },
+   "cost": 1
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Halden: we missed you at the demo today",
+    "body": "Hi Quentin, Sam and I were on the call for the demo today and we did not see you. I hope all is well. I will set up a new time for the demo and send it to you.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 105808,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden: nobody from Halden joined the demo. I have written to the buyer and I am booking a new date. Please keep the demo environment up."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105866,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: we missed you at the demo today"
+  },
+  {
+   "t": 105875,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 67
+   },
+   "cost": 67
+  },
+  {
+   "t": 105876,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105879,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo, new time",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-21",
+    "time": "11:00",
+    "agenda": "The product demo that did not take place on Thursday 16 March: the admin console and the seat reports."
+   },
+   "cost": 3
+  },
+  {
+   "t": 105884,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Halden: product demo, new time",
+    "body": "Hi Quentin, I have booked the demo again for Tuesday 21 March at 11:00. The invitation is on its way. Tell me if that time does not work for you.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 105886,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Buyer missed the demo on 2028-03-16; new demo booked for 2028-03-21 at 11:00"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105944,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo, new time"
+  },
+  {
+   "t": 105955,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 69
+   },
+   "cost": 69
+  },
+  {
+   "t": 105956,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 244
+  }
+ ]
+}
