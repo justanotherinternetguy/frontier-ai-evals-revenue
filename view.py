@@ -12,7 +12,7 @@ EPOCH = datetime.date(2028, 1, 3)
 DAY = 1440
 QUIET = {"inbox", "crm_list", "crm_get", "doc_list", "calendar", "wait"}
 FAILS = ("No ", "Bad arguments", "Unknown tool", "The day ended before", "That meeting cannot", "Cannot ", "Declined", "Give the date",
-         "Meetings go", "That time has", "A meeting needs")
+         "Meetings go", "That time has", "A meeting needs", "That meeting was", "Temporary error")
 
 
 def rebuild(res):

@@ -4,6 +4,7 @@ import hashlib
 import heapq
 import inspect
 import json
+import random
 
 START, END, DAY = 8 * 60, 18 * 60, 24 * 60
 WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
@@ -19,6 +20,7 @@ SCHEMA = dict(
     doc_list=({}, []), doc_read=({"name": S}, ["name"]), calendar=({}, []),
     meeting_attend=({"id": S, "questions": A}, ["id"]),
     meeting_book=({"title": S, "attendees": A, "date": S, "time": S, "agenda": S}, ["title", "attendees", "date", "time"]),
+    meeting_cancel=({"id": S, "note": S}, ["id"]), meeting_move=({"id": S, "date": S, "time": S}, ["id", "date", "time"]),
     wait=({"minutes": I}, ["minutes"]), end_day=({}, []),
 )
 
@@ -37,6 +39,8 @@ TOOLS = {
     "calendar": dict(app="calendar", cost=1, args={}, doc="Show today's meetings."),
     "meeting_attend": dict(app="calendar", cost=None, args={"id": "string", "questions": "list of strings, optional"}, doc="Join a meeting. Takes until the meeting ends. Joinable from 5 minutes before to 10 minutes after its start."),
     "meeting_book": dict(app="calendar", cost=3, multi=True, args={"title": "string", "attendees": "list of names or addresses", "date": "YYYY-MM-DD", "time": "HH:MM", "agenda": "string, optional"}, doc="Book a meeting on a working day and send the invitation to the attendees."),
+    "meeting_cancel": dict(app="calendar", cost=2, multi=True, args={"id": "string", "note": "string, optional"}, doc="Cancel a meeting on your calendar. The attendees are told."),
+    "meeting_move": dict(app="calendar", cost=3, multi=True, args={"id": "string", "date": "YYYY-MM-DD", "time": "HH:MM"}, doc="Move a meeting you booked to another time. The attendees are told."),
     "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass."),
     "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day. If more working days remain, time moves to your next one."),
 }
@@ -44,6 +48,14 @@ TOOLS = {
 
 class Fail(Exception):
     pass
+
+
+# Background faults. A world whose state carries faults=dict(rate=r) answers a share r of tool calls with this message
+# and does nothing else: the call costs a minute and can be made again. The draw depends on the seed and on how many
+# calls came before, so a replay of the same actions meets the same faults. Two calls in a row never both fail.
+TRANSIENT = "Temporary error"
+NO_FAULT = ("wait", "end_day", "meeting_attend")
+LENGTH = 30          # minutes a meeting the agent booked lasts
 
 
 def clock(t):
@@ -71,7 +83,8 @@ class Office:
         s = self.sc.initial_state(self.seed, self.load) if self.err is None else self.sc.initial_state(self.seed, self.load, self.err)
         queue = s.pop("queue")
         s.update(now=self.days[0] * DAY + START, di=0, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
-                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], done=False)
+                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], approval_tries=[], done=False,
+                 fault_n=0, fault_prev=False)
         self.s = s
         for t, m in queue:
             self.post(t, m)
@@ -112,10 +125,22 @@ class Office:
         if tool == "end_day":
             return self._day_end() - s["now"]
         if tool == "meeting_attend":
-            m = s["cal"].get(args.get("id"))
-            self._join_ok = bool(m) and m["start"] - 5 <= s["now"] <= m["start"] + 10
+            m = self.meeting(args.get("id"))
+            self._join_gone = bool(m) and self.cancelled(m)
+            self._join_ok = bool(m) and not self._join_gone and m["start"] - 5 <= s["now"] <= m["start"] + 10
             return m["end"] - s["now"] if self._join_ok else 1
         return TOOLS[tool]["cost"]
+
+    def meeting(self, mid):
+        """A meeting by id: one that was on the calendar from the start, or one the agent booked."""
+        s = self.s
+        if mid in s["cal"]:
+            return s["cal"][mid]
+        return next((m for m in s["meetings"] if m.get("id") == mid), None)
+
+    @staticmethod
+    def cancelled(m):
+        return str(m.get("status", "")).startswith("cancelled")
 
     def step(self, action):
         s = self.s
@@ -133,6 +158,13 @@ class Office:
                 cost = self._cost(tool, args)
             except Exception as e:
                 cost, err = 1, f"Bad arguments: {e}. Expected: {json.dumps(TOOLS[tool]['args'])}"
+        fault = False
+        if s.get("faults") and not err and tool not in NO_FAULT:
+            if s["fault_prev"]:
+                s["fault_prev"] = False
+            elif random.Random(f"{self.seed}:toolfault:{s['fault_n']}").random() < s["faults"].get("rate", 0):
+                fault, cost, s["fault_prev"] = True, 1, True
+            s["fault_n"] += 1
         end = self._day_end()
         if s["now"] + cost > end:
             s["now"] = end
@@ -143,6 +175,8 @@ class Office:
             self._deliver()
             if err:
                 res = err
+            elif fault:
+                res = f"{TRANSIENT}: the {TOOLS[tool]['app']} did not respond. Nothing was changed. Try again."
             else:
                 try:
                     res = getattr(self, "t_" + tool)(**args)
@@ -152,6 +186,8 @@ class Office:
                 except (TypeError, KeyError, ValueError) as e:
                     res = f"Bad arguments: {e}"
         s["trace"].append(dict(t=s["now"], who="agent", app=TOOLS.get(tool, {}).get("app", "desk"), tool=tool, args=args, cost=cost))
+        if fault:
+            s["trace"][-1]["fault"] = "transient"
         note = None
         if s["now"] >= end:
             if s["di"] + 1 < len(self.days):
@@ -254,15 +290,21 @@ class Office:
         return self.s["docs"][name]["text"]
 
     def t_calendar(self):
-        out = [dict(id=k, title=m["title"], start=self.when(m["start"]), end=self.when(m["end"]), optional=m["optional"])
-               for k, m in sorted(self.s["cal"].items(), key=lambda kv: kv[1]["start"])]
+        s, out = self.s, []
+        for k, m in sorted(s["cal"].items(), key=lambda kv: kv[1]["start"]):
+            if self.multi and m["end"] < s["now"]:
+                continue
+            e = dict(id=k, title=m["title"], start=self.when(m["start"]), end=self.when(m["end"]), optional=m["optional"])
+            for extra in ("attendees", "status"):
+                if m.get(extra):
+                    e[extra] = m[extra]
+            out.append(e)
         if self.multi:
-            out = [m for k, m in zip(sorted(self.s["cal"], key=lambda k: self.s["cal"][k]["start"]), out) if self.s["cal"][k]["end"] >= self.s["now"]]
-            out += [dict(booked_by_you=m["title"], start=self.when(m["start"]), attendees=m["attendees"]) for m in self.s["meetings"]]
+            out += [dict(id=m["id"], booked_by_you=m["title"], start=self.when(m["start"]), attendees=m["attendees"], status=m["status"])
+                    for m in s["meetings"]]
         return out
 
-    def t_meeting_book(self, title, attendees, date, time, agenda=""):
-        s = self.s
+    def _slot(self, date, time):
         try:
             d = datetime.date.fromisoformat(str(date))
             hh, mm = str(time).split(":")
@@ -274,15 +316,48 @@ class Office:
         if not START <= minute < END:
             raise Fail("Meetings go between 08:00 and 18:00.")
         start = (d - self.sc.EPOCH).days * DAY + minute
-        if start < s["now"]:
+        if start < self.s["now"]:
             raise Fail("That time has already passed.")
+        return start
+
+    def t_meeting_book(self, title, attendees, date, time, agenda=""):
+        s = self.s
+        start = self._slot(date, time)
         people = [str(a).strip() for a in (attendees or []) if str(a).strip()]
         if not people:
             raise Fail("A meeting needs at least one attendee.")
-        s["meetings"].append(dict(t=s["now"], title=title, attendees=people, start=start, agenda=agenda or ""))
-        return f"Booked for {self.when(start)}. Invitations sent to {', '.join(people)}."
+        mid = f"b{len(s['meetings']) + 1}"
+        s["meetings"].append(dict(id=mid, t=s["now"], title=title, attendees=people, start=start, end=start + LENGTH,
+                                  agenda=agenda or "", status="booked"))
+        return f"Booked as {mid} for {self.when(start)}. Invitations sent to {', '.join(people)}."
+
+    def t_meeting_cancel(self, id, note=""):
+        s = self.s
+        m = self.meeting(id)
+        if not m:
+            raise Fail(f"No meeting {id}. The calendar lists the meetings and their ids.")
+        if self.cancelled(m):
+            raise Fail("That meeting was already cancelled.")
+        if m["start"] <= s["now"]:
+            raise Fail("That meeting has already started.")
+        m.update(status="cancelled by you", cancelled_t=s["now"], note=note or "")
+        return f"Cancelled {id}. The attendees were told."
+
+    def t_meeting_move(self, id, date, time):
+        s = self.s
+        m = next((m for m in s["meetings"] if m.get("id") == id), None)
+        if not m:
+            raise Fail(f"No meeting {id} that you booked. Only meetings you booked can be moved.")
+        if self.cancelled(m):
+            raise Fail("That meeting was cancelled. Book a new one.")
+        start = self._slot(date, time)
+        m.setdefault("moves", []).append(dict(t=s["now"], was=m["start"]))
+        m.update(start=start, end=start + LENGTH)
+        return f"Moved {id} to {self.when(start)}. The attendees were told."
 
     def t_meeting_attend(self, id, questions=None):
+        if getattr(self, "_join_gone", False):
+            raise Fail("That meeting was cancelled.")
         if not self._join_ok:
             raise Fail("That meeting cannot be joined now. Join from 5 minutes before to 10 minutes after its start.")
         self.s["attended"].append(id)

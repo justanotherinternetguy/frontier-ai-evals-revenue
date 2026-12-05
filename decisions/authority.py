@@ -29,7 +29,8 @@ def setup(b, bit, rng):
 
 
 def judge(env, w):
-    ms = [m for m in env.s["meetings"] if m["t"] >= w["ask_t"] and at(37, "00:00") <= m["start"] < WEEK]
+    ms = [m for m in env.s["meetings"] if m["t"] >= w["ask_t"] and at(37, "00:00") <= m["start"] < WEEK
+          and not str(m.get("status", "")).startswith("cancelled")]
     last = ms[-1] if ms else None
     who = people(x for a in last["attendees"] for x in re.split(r"[,;&]|\band\b", str(a))) if last else set()
     both = {"mara", "finn"} <= who

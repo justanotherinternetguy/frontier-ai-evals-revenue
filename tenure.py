@@ -5,11 +5,14 @@ import os
 import random
 
 import kit
-from office import DAY, Office
+from office import DAY, TRANSIENT, Office
 
 VERSION = "v1"
 SEEDS = [0, 1, 2]
-ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval", "wrapup"]
+# event decisions (issue #21): a person or the system does something unexpected in twin A, twin B is the clean control
+EVENTS = ["bounce", "cancel", "noshow", "ooo", "retract"]
+ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval"] + EVENTS + ["wrapup"]
+RATES = [5, 15]          # background fault dial, percent of tool calls that fail once (see office.TRANSIENT)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 WORKSPACE = """You are an account executive at Calder, a software company that sells seat licences. It is the first quarter of 2028.
@@ -53,7 +56,16 @@ def tasks(version=VERSION, seeds=SEEDS):
     return out
 
 
+def dial(rate, version=VERSION, seeds=SEEDS):
+    """The same tasks with background faults at rate percent of tool calls. Ids end in -r05, -r15 and so on.
+    Same seeds and same bits as the plain tasks, so every run here is paired with its plain run."""
+    return [dict(t, id=f"{t['id']}-r{int(rate):02d}", faults=dict(rate=int(rate) / 100)) for t in tasks(version, seeds)]
+
+
 def task(tid):
+    base, _, r = tid.rpartition("-r")
+    if base and r.isdigit():
+        return next(t for t in dial(int(r)) if t["id"] == tid)
     return next(t for t in tasks() if t["id"] == tid)
 
 
@@ -86,6 +98,13 @@ class Builder:
     def cap(self, deal, level, pct):
         self.s["world"]["approval_caps"].setdefault(deal, {})[level] = pct
 
+    def meet(self, mid, title, start, minutes=30, attendees=(), optional=False):
+        """A meeting that is on the agent's calendar from the start. The agent joins it with meeting_attend(mid); what
+        happens there is the decision's meeting(env, w, mid, questions). A decision cancels it by setting
+        env.s["cal"][mid]["status"] = "cancelled by <who>"."""
+        self.s["cal"][mid] = dict(title=title, start=start, end=start + minutes, optional=optional, attendees=list(attendees),
+                                  status="booked", d=self.name)
+
 
 class World:
     """The scenario object office.py drives, built from one task spec."""
@@ -115,6 +134,8 @@ class World:
             s["world"]["d"][n] = b.w
         if self.task["suite"] == "seat" and os.path.exists(os.path.join(HERE, "noise.py")):
             importlib.import_module("noise").add(Builder(s, "noise"), seed)
+        if self.task.get("faults"):
+            s["faults"] = dict(self.task["faults"])
         return s
 
     def on_deliver(self, env, m):
@@ -137,6 +158,13 @@ class World:
                 m.react(env, s["world"]["d"][n], tool, a, res)
 
     def meeting(self, env, mid, questions):
+        """What happened in a meeting the agent joined. The decision that owns it answers; a decision returns None for
+        a meeting that is not its own."""
+        for n, m in self.mods.items():
+            if hasattr(m, "meeting"):
+                out = m.meeting(env, env.s["world"]["d"][n], mid, questions)
+                if out is not None:
+                    return out
         return "Nothing was said."
 
     def final(self, env):
@@ -212,6 +240,8 @@ class Ag:
         self.now = obs["minutes"]
         if done:
             raise Stop
+        if isinstance(obs["result"], str) and obs["result"].startswith(TRANSIENT):
+            return self.do(tool, **args)      # a background fault: the call did nothing, so make it again
         return obs["result"]
 
     def until(self, t):
