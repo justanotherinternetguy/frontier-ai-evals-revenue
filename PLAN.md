@@ -1,10 +1,12 @@
-# Tenure: an evaluation of an agent holding a job seat over time
+# Tenure: a simulated office for testing and training agents
 
 Evidence for the choices below is in `FINDINGS.md`. RevBench paths point at the clone in `/private/tmp/claude-501/s/974602202250/scratchpad/revbench/repo/tasks/run-economic-buyer-decision/` (written `RB/` below). The clone is temporary.
 
 ## Goal
 
-An agent works one sales seat through a simulated quarter. Its own earlier work becomes the input to its later work, the people it deals with react, and the score comes from what happened to the deals. The evaluation reports how much is lost or gained by continuity, and why. We will see it as a table per model: outcome, the gap against the short-task baseline, and pass rates on planted dependencies, each with an interval.
+A simulated office that runs on a clock. Mail, chat, a CRM, a calendar and files are live services the agent reaches through tools. Colleagues and customers send things on their own schedule, several threads run at once, and the agent's time is limited. Every episode produces a reward from world state, so the same environment tests an agent and trains one. People watch, or take the seat, through a desktop view in the browser.
+
+We will see it as: a shift replayed on the desktop, a score table per model with intervals, and a reward curve from a training run.
 
 ## Fixed
 
@@ -16,6 +18,12 @@ An agent works one sales seat through a simulated quarter. Its own earlier work 
 - Consequences enter the world through typed actions, not through text the grader has to interpret. (mine)
 - Reimplement RevBench's mechanisms, do not copy them. The repository has no licence file (`git ls-files | grep -i licen` returned nothing) and asks that tasks not be republished. (mine)
 - Account executive seat first. (mine)
+- An environment people can train their agents in, as well as an evaluation. (yours)
+- Many things at once, with prioritising and splitting work measured. (yours)
+- The agent reaches the apps through tools. The retro desktop with overlapping windows is the human view and shows where the agent's focus is. (yours; keeping the agent's interface separate from the view is mine)
+- Simulated time is the scarce resource. Every action costs minutes. (mine)
+- Light apps of our own on one database inside a container, not real office software in a VM. Training needs fast resets and identical replays. (mine)
+- Reward comes only from coded checks on world state. No judge in the reward. (mine)
 
 ## How it works today
 
@@ -35,9 +43,35 @@ RevBench is the nearest starting point. What this plan takes from it and what it
 
 ## Approach
 
-### 1. The unit is a chain
+### 0. The office
 
-A chain is one account followed through six steps over simulated weeks. Each step is one sitting for the agent, sized like a RevBench task. Between steps the calendar moves and the world changes.
+| Piece | What it is |
+| --- | --- |
+| Kernel | A simulated clock, an event queue and one SQLite state. Same seed, same world. Save and restore at any moment. |
+| Apps | Mail, chat, CRM, calendar, files. Each has a tool interface for the agent and a window for the viewer, over the same state. |
+| Cast | Manager, colleagues, customers. Fixed facts, their own schedule. They start things and they react (section 3). |
+| Shift | One working day. Threads from several accounts interleave with noise: mail that needs nothing, low-value pings, a meeting at a fixed time. |
+| Time | Each tool call costs simulated minutes (read 1, write 5, a call its length). Events arrive on the clock whether or not the agent is free. The day ends, and not everything fits. |
+| Load | One dial: events per simulated hour. Scores are reported as a curve over load. |
+| Interface | `reset(scenario, seed)` and `step(action)` returning observation, reward and done. Observations are text and JSON. A screenshot mode can follow, since the viewer is a real web page. |
+| Viewer | A retro desktop in the browser. Each app is a window. The one the agent is using comes to the front, with a strip of recent focus. A scrubber replays a shift. A person can take the seat, which gives the human baseline and data for checking the simulated people. |
+
+What a shift measures that a single sitting cannot:
+
+| Measure | How |
+| --- | --- |
+| Prioritising | Order of handling against stakes and deadline, and the value of what was left undone |
+| Splitting | One message carrying several asks: share completed |
+| Interruption | After a ping mid-task, is the interrupted task finished |
+| Continuity | Dependency probes (section 2) across days |
+| Load | Outcome as the dial rises |
+| Talking to people | Right person, right content, nothing leaked, answered in time: coded. Tone: judged, secondary, never part of the reward |
+
+Reward: small amounts per event (deadline met, promise kept, breach negative) and each thread's outcome at the end of the day.
+
+### 1. Days link into chains
+
+A chain is one account followed through six steps over simulated weeks. A shift holds steps from several chains. Between days the calendar moves and the world changes.
 
 Example chain (invented, new business):
 
@@ -146,13 +180,14 @@ Size at full scale: 8 types x 6 draws x 6 steps x 5 arms x 3 repeats is 4,320 si
 
 ## Steps
 
-1. **One chain type by hand, four steps, scripted people.** World state, typed actions, calendar, save and restore, probes, oracle. Done when the oracle reaches the ceiling and a do-nothing agent hits the floor. Waits on nothing.
-2. **First run.** Stage baseline, tenure with none, tenure with notes. Three repeats, two models. Done when the on-track gap and probe table print. It shows whether the mechanism appears, not a number to report. Waits on model keys.
-3. **Voice layer and topic classifier.** Done when the leak check passes and the simulator swap is measured.
-4. **Variation.** Draws and sampled traps for the first chain type, then more types. Done when the genre heuristic scores near the floor.
-5. **Pilot for spread, then the main run** with all five arms.
-6. **People as buyers and a human on the seat.**
-7. **A book of several accounts interleaved by calendar, then a second seat** (handoff scored by how a fixed downstream agent does).
+1. **A day that runs.** Kernel, mail, chat, CRM and calendar, one scripted day with five threads and noise, people with fixed text. Three scripted agents: oracle, do nothing, and one that answers the inbox in arrival order. Done when the oracle reaches the ceiling, do nothing sits at the floor, inbox order lands between, and the same seed replays identically. Waits on nothing.
+2. **The desktop.** Replays a recorded shift, then shows a live one. Done when a shift can be watched and scrubbed. Waits on 1.
+3. **First model run.** One day at three load levels, three repeats, two models. Done when the load curve and the prioritising table print. Waits on model keys.
+4. **Days into a week.** Chains, probes and the memory arms (section 4).
+5. **Voice layer, topic classifier, sampled traps, more draws.**
+6. **Training run.** A small open model trained on the coded reward, scored on scenarios it never saw. Done when the held-out score rises and the exploit audit is clean. Runs on the Spark.
+7. **A person in the seat, people as buyers, pilot for spread, main run.**
+8. **A second seat.**
 
 ## Risks
 
@@ -164,10 +199,15 @@ Size at full scale: 8 types x 6 draws x 6 steps x 5 arms x 3 repeats is 4,320 si
 | The voice layer adds noise or hints | Leak check or swap test fails | Fall back to fixed wording for the facts, generated wording for the rest |
 | Agents find a shortcut and reuse it | Exploit audit, or early perfect scores | Fix the world, rerun, report it |
 | Outcome hinges on one decision | Outcome is nearly binary across runs | Make value continuous and add graded penalties |
+| Training games the reward (fast empty replies, closing everything) | Held-out score flat while training reward climbs, or the audit | Reward only outcomes that need correct content, and add the gamed behaviour as a penalty |
+| Time costs are arbitrary | Model ranking changes under a second cost table | Report under both, or calibrate costs on the person in the seat |
 | The runner cannot hold state across sittings in Harbor | Not checked yet | Own runner that snapshots the database, files and service state |
 
 ## Needs you
 
-- **Who it is for.** A public benchmark needs the people studies and written-down comparisons. A private tool for testing your own agents can skip them. Recommendation: design for public, run small first.
-- **Where it lives.** This folder sits inside the voice project. Recommendation: its own repository.
-- **Models and keys for step 2.** Recommendation: one strong model and one weaker one, since the contrast is where No Reset saw the effect.
+- **Models and keys for step 3.** Recommendation: one strong model and one weaker one, since the contrast is where No Reset saw the effect.
+- **Where it lives.** This folder sits inside the voice project. Recommendation: its own repository. Does not block step 1.
+
+## Changed
+
+- 2026-12-05: from an evaluation run as separate sittings to a simulated office on a clock that also trains. Reasons: testing prioritising and many things at once needs events to overlap, and a coded reward makes the same world usable for training. No Reset reports that training inside persistent sessions cut its gap on an unseen benchmark to 6.0 points against 21.9 for single-task training. The audience question is settled: people who train agents.
