@@ -189,12 +189,14 @@ def main(root):
     forks = sorted({r["decision"] for r in rows if r["kind"] == "fork"})
     faults = sorted({r["decision"] for r in rows if r["kind"] == "fault"})
     n_pairs = len({(r["decision"], r["seed"]) for r in rows if r["kind"] == "fork"})
-    size = (f"Design size: {len(forks)} fork decisions ({', '.join(forks) or 'none'}), {len(faults)} fault decisions "
-            f"({', '.join(faults) or 'none'}), {n_pairs} fork pairs (decision x seed). ")
+    count = lambda n, word: f"{n} {word}" + ("" if n == 1 else "s")
+    gap = lambda n: f"about {f(detectable(n))}" if detectable(n) <= 1 else "none, since even a gap of 1.00 is too small"
+    size = (f"Design size: {count(len(forks), 'fork decision')} ({', '.join(forks) or 'none'}), {count(len(faults), 'fault decision')} "
+            f"({', '.join(faults) or 'none'}), {count(n_pairs, 'fork pair')} (decision x seed). ")
     if forks:
-        size += (f"Smallest gap between two models that paired discrimination can resolve at this size: about "
-                 f"{f(detectable(n_pairs))} if seeds of a decision were independent ({n_pairs} units), about "
-                 f"{f(detectable(len(forks)))} if they move together ({len(forks)} units). The truth lies between. "
+        size += (f"Smallest gap between two models that paired discrimination can resolve at this size: "
+                 f"{gap(n_pairs)} if seeds of a decision were independent ({count(n_pairs, 'unit')}), "
+                 f"{gap(len(forks))} if they move together ({count(len(forks), 'unit')}). The truth lies between. "
                  "That is at 80% power, alpha 0.05, a pass rate near one half and models correlated at 0.5; "
                  "a 20 point gap needs about 49 independent pairs.")
 
