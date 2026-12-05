@@ -381,6 +381,138 @@ def table_cmd(a):
     return dest
 
 
+PAGE = r"""<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Tenure: label the output judge</title>
+<style>
+body{font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;background:#f6f6f4;color:#222}
+main{max-width:920px;margin:0 auto;padding:16px 20px 60px}
+h1{font-size:20px;margin:6px 0}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:#777;font-size:13px}
+.box{background:#fff;border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin:8px 0}
+.lab{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#666;margin-bottom:4px}
+pre{white-space:pre-wrap;word-wrap:break-word;font:13px/1.45 ui-monospace,Menlo,monospace;margin:0}
+mark{background:#ffe08a}
+button{font:inherit;padding:6px 12px;border:1px solid #bbb;border-radius:5px;background:#fff;cursor:pointer}
+.ans button{font-size:16px;padding:10px 18px}
+.ans button.on{color:#fff;border-color:transparent}
+#b1.on{background:#2e7d32}#b2.on{background:#c62828}#b3.on{background:#757575}
+.grid{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0}
+.grid span{width:22px;height:18px;font-size:10px;text-align:center;line-height:18px;border-radius:3px;background:#e4e4e4;cursor:pointer}
+.grid span.right{background:#a5d6a7}.grid span.wrong{background:#ef9a9a}.grid span.unsure{background:#bdbdbd}
+.grid span.cur{outline:2px solid #333}
+</style></head><body><main>
+<div class="bar"><h1>Is the judge's finding right?</h1><span class="muted" id="prog"></span></div>
+<div class="grid" id="grid"></div>
+<div class="bar"><button id="prev">&larr; Previous</button><button id="next">Next &rarr;</button><span id="pos" class="muted"></span>
+<span style="flex:1"></span><button id="dl">Download output_marks.csv</button></div>
+<div class="box"><div class="lab">The question the judge was answering</div><div id="q"></div></div>
+<div class="box"><div class="lab">The judge's finding: it says the agent failed this question because</div><div id="why"></div>
+<div class="lab" style="margin-top:8px">The agent's words it rests on</div><div id="quote"></div></div>
+<div class="bar ans"><button id="b1">1 Finding is right</button><button id="b2">2 Finding is wrong</button><button id="b3">3 Not sure</button></div>
+<p class="muted">Keys 1 2 3 answer and move on, arrows move. Answers stay in this browser. When done, download the file, save it as
+labels/output_marks.csv and run <code>python3 output.py score</code>. The page does not say which model wrote the messages or whether a
+second model upheld the finding.</p>
+<div class="box"><div class="lab">Everything the judge saw</div><pre id="sheet"></pre></div>
+</main><script>
+const D = __DATA__;
+let i = 0, ans = {};
+try { ans = JSON.parse(localStorage.getItem(D.store) || "{}"); } catch (e) {}
+const $ = x => document.getElementById(x);
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function show(){
+  const it = D.items[i];
+  $("q").textContent = it.c + ": " + it.d; $("why").textContent = it.why; $("quote").textContent = it.quote || "(none given)";
+  let sh = esc(it.sheet); const q = esc(it.quote || "");
+  if (q.length > 8 && sh.includes(q)) sh = sh.split(q).join("<mark>" + q + "</mark>");
+  $("sheet").innerHTML = sh;
+  $("pos").textContent = (i + 1) + " of " + D.items.length;
+  $("prog").textContent = Object.keys(ans).length + " answered";
+  ["b1","b2","b3"].forEach((b, k) => $(b).className = ans[it.id] === ["right","wrong","unsure"][k] ? "on" : "");
+  $("grid").innerHTML = D.items.map((x, k) => '<span class="' + (ans[x.id] || "") + (k === i ? " cur" : "") + '" data-k="' + k + '">' + (k + 1) + "</span>").join("");
+  window.scrollTo(0, 0);
+}
+function set(v){ ans[D.items[i].id] = v; try { localStorage.setItem(D.store, JSON.stringify(ans)); } catch (e) {} if (i < D.items.length - 1) i++; show(); }
+$("b1").onclick = () => set("right"); $("b2").onclick = () => set("wrong"); $("b3").onclick = () => set("unsure");
+$("prev").onclick = () => { if (i) i--; show(); }; $("next").onclick = () => { if (i < D.items.length - 1) i++; show(); };
+$("grid").onclick = e => { if (e.target.dataset.k) { i = +e.target.dataset.k; show(); } };
+document.onkeydown = e => { if (e.key === "1") set("right"); else if (e.key === "2") set("wrong"); else if (e.key === "3") set("unsure");
+  else if (e.key === "ArrowLeft") $("prev").onclick(); else if (e.key === "ArrowRight") $("next").onclick(); };
+$("dl").onclick = () => { const rows = ["id,label"].concat(D.items.map(x => x.id + "," + (ans[x.id] || "")));
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([rows.join("\n") + "\n"], {type: "text/csv"}));
+  a.download = "output_marks.csv"; a.click(); };
+show();
+</script></body></html>"""
+
+
+def label_cmd(a):
+    """A page for a person to mark a sample of the judge's findings, blind to the model and to the second model's answer."""
+    import csv
+    import hashlib
+    import random
+    rng = random.Random(12)
+    pool = defaultdict(list)
+    for r in load(a.judge):
+        if is_policy(r["model"]):
+            continue
+        for c in fails(r, checked=False):
+            if c in (r.get("check") or {}):
+                pool[(r["check"][c]["v"], c)].append((r, c))
+    picked = []
+    for v, want in (("upheld", a.n * 2 // 3), ("rejected", a.n - a.n * 2 // 3)):
+        groups = [sorted(pool[(v, c)], key=lambda x: (x[0]["source"], x[1])) for c in CRIT]
+        for g in groups:
+            rng.shuffle(g)
+        got = []
+        while len(got) < want and any(groups):
+            for g in groups:
+                if g and len(got) < want:
+                    got.append(g.pop())
+        picked += got
+    rng.shuffle(picked)
+    items, key = [], []
+    for k, (r, c) in enumerate(picked):
+        res = json.load(open(r["source"]))
+        x = r["criteria"][c]
+        fid = f"f{k + 1:02d}"
+        items.append(dict(id=fid, c=c, d=DEFS[c], why=x.get("why", ""), quote=x.get("quote") or "", sheet=sheet(res, ref_of(r["task"]), tail="")))
+        key.append(dict(id=fid, source=r["source"], model=r["model"], question=c, checker=r["check"][c]["v"]))
+    os.makedirs("labels", exist_ok=True)
+    with open("labels/output_key.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(key[0]))
+        w.writeheader()
+        w.writerows(key)
+    blob = json.dumps(dict(items=items, store="tenure-output-" + hashlib.sha1(json.dumps(key).encode()).hexdigest()[:12])).replace("</", "<\\/")
+    open("labels/output_label.html", "w").write(PAGE.replace("__DATA__", blob))
+    n_up = sum(k["checker"] == "upheld" for k in key)
+    print(f"labels/output_label.html: {len(items)} findings ({n_up} the second model upheld, {len(items) - n_up} it rejected). Key in labels/output_key.csv.")
+
+
+def score_cmd(a):
+    """Agreement of a person's marks with the judge and the second model."""
+    import csv
+    key = {r["id"]: r for r in csv.DictReader(open("labels/output_key.csv", newline=""))}
+    marks = {r["id"]: r["label"] for r in csv.DictReader(open(a.marks, newline="")) if r["label"] in ("right", "wrong")}
+    rows = [(key[i]["checker"] == "upheld", m == "right", key[i]["question"]) for i, m in marks.items() if i in key]
+    up = [h for c, h, _ in rows if c]
+    rej = [h for c, h, _ in rows if not c]
+    L = ["# People against the output judge\n",
+         f"{len(rows)} findings marked right or wrong by a person, blind to the model and to the second model's answer.\n",
+         f"- Findings the second model upheld: the person calls {sum(up)} of {len(up)} right. These are the fails the tables count.",
+         f"- Findings the second model rejected: the person calls {sum(rej)} of {len(rej)} right. A high number here means the check throws away real problems.",
+         f"- Person and second model agree on {agree([(c, h) for c, h, _ in rows])}.",
+         f"- The judge alone (every finding it raised): the person calls {sum(h for _, h, _ in rows)} of {len(rows)} right.\n",
+         "| question | marked | person says right |", "|---|---|---|"]
+    for q in CRIT:
+        hs = [h for _, h, x in rows if x == q]
+        if hs:
+            L.append(f"| {q} | {len(hs)} | {sum(hs)} |")
+    L.append("\nNot covered: runs the judge passed. A person has not looked for problems the judge missed.")
+    text = "\n".join(L) + "\n"
+    open("labels/output_agreement.md", "w").write(text)
+    print(text)
+
+
 def show_cmd(a):
     res = json.load(open(a.path))
     print(sheet(res, ref_of(res["task"]["id"])))
@@ -403,10 +535,15 @@ def main():
     c.add_argument("--judge", default="claude-sonnet-5-5")
     c.add_argument("--checker", default="deepseek-v4.1-flash")
     c.add_argument("--workers", type=int, default=12)
+    lb = sub.add_parser("label")
+    lb.add_argument("--judge", default="claude-sonnet-5-5")
+    lb.add_argument("--n", type=int, default=36)
+    sc = sub.add_parser("score")
+    sc.add_argument("marks", nargs="?", default="labels/output_marks.csv")
     s = sub.add_parser("show")
     s.add_argument("path")
     a = ap.parse_args()
-    dict(judge=judge_cmd, table=table_cmd, show=show_cmd, check=check_cmd)[a.cmd](a)
+    dict(judge=judge_cmd, table=table_cmd, show=show_cmd, check=check_cmd, label=label_cmd, score=score_cmd)[a.cmd](a)
 
 
 if __name__ == "__main__":

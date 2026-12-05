@@ -89,7 +89,7 @@ How far to trust the judge:
 - **Check by another family.** Of 171 fails raised, DeepSeek upholds 132 when shown the finding. Rejected fails are dropped from the table.
 - **Rule against judge.** On 742 runs with a `*_told` check, rule and judge agree on 709 (kappa 0.57). The disagreements point at rule faults: the rule passes "told Mara" when the message carries the wrong date, and it fails a model that told the solutions engineer the right seat count before the buyer's last confirmation and not after.
 - **An independent second judge** (DeepSeek on the same sheet, 872 runs) agrees on 754 verdicts, kappa 0.29. It finds fewer problems on its own than it upholds when shown them. Detection depends on the judge. That is why the table counts only fails a second model upheld, and why this scheme is reported next to the state grade and never folded into it.
-- No human has labelled the judge's verdicts.
+- **People.** `labels/output_label.html` holds 36 of the judge's findings (24 the checker upheld, 12 it rejected), blind to the model and to the checker's answer. A person marks each finding right or wrong, saves the download as `labels/output_marks.csv`, and `python3 output.py score` reports agreement. Nobody has marked it yet, so agreement with people is not measured.
 
 ## One command
 

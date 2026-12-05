@@ -89,3 +89,6 @@ Measure: per decision ok from world state (CRM, sent mail, meetings), gates, che
 - failed: first judge prompt put the verdict before the reason and contradicted itself; and it did not know Finn is the deal desk. Fixed by reason-then-verdict and by giving the judge the agent's briefing.
 - blocked: the Anthropic key ran out of credit at about 15:35, before the judge pass over the low and high effort runs. Nothing judged there.
 - now: PR 22 holds this line with main's additions ported; output grading is a second pull request on top. Human labels still not marked for either grader. Next: labels, the mismatch hole, output grading in the seat, model runs on the event decisions.
+- built: labels/output_label.html, 36 judge findings to mark right or wrong (24 upheld, 12 rejected by the checker), `python3 output.py score` for agreement. Opened in the built-in browser: answering moves on and colours the grid. Scoring tried on made-up marks only.
+- how the team branches are made: `git subtree split --prefix=experiments/embodied-eval -b team-main` from the worktree root, then `git commit-tree <tree of the split head> -p <last pushed commit of the branch> -m ...` and push that commit to `tenure-v1.3` (pull request 22) or `output-grading` (pull request 35). The merge with main is one such commit with main as second parent, so later pushes are plain commits on top.
+

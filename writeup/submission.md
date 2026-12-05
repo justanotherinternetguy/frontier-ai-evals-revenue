@@ -71,7 +71,7 @@ Output grade next to the state grade, 180 runs per model:
 - The output judge is proved like a task: on 240 scripted policy runs its verdict equals the state verdict 240 times. 123 of 125 of its quotes are verbatim. A second model from another family upholds 132 of the 171 fails it raises; the rest are dropped. Two models judging independently agree on 754 of 872 verdicts, kappa 0.29, so the scheme is reported beside the state grade and not folded into the reward.
 - Rule checks and the judge agree on 709 of 742 runs (kappa 0.57). The disagreements we read are rule faults.
 - Valkyrie: the oracle scores 1.0 on all 72 tasks. Kimi alone 1.000 on 60 tasks, DeepSeek alone 0.958 on 60 tasks with 56 rewards equal to a local trial.
-- Human labels: the marking page is built (`labels/label.html`, 50 decisions, blind). Nobody has marked it. Agreement with people is not measured.
+- Human labels: two marking pages are built, both blind to the model. `labels/label.html` has 50 decisions for the state grader (`python3 label.py score`). `labels/output_label.html` has 36 of the judge's findings (`python3 output.py score`). Nobody has marked either. Agreement with people is not measured.
 
 ## Limits
 
