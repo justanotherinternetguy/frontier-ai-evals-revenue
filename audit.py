@@ -11,10 +11,16 @@ check.py proves that for the two plain habits. This adds habits dressed up with 
 What must hold. Fork: none of the first eight is right in both twins of a pair. Fault: none of those that act as if
 nobody erred (habit B, or idle) is right in the faulty twin A.
 
+In the alone suite it also tests three rules of SPEC.md section 2 that check.py does not: at most one thing differs
+between the twins at the start, no listing (inbox headers, file names) tells the twins apart without an open that the
+clue log records, and the reference path costs at most 40 minutes of any working day.
+
 python3 audit.py              every decision, alone suite
 python3 audit.py optout       one decision
 python3 audit.py seat         the seat tasks
 python3 audit.py --write      also write the result files under results/v1, as policy-<name>"""
+import datetime
+import json
 import re
 import sys
 from collections import defaultdict
@@ -103,6 +109,64 @@ def run(task, name):
     return T.result(env, task, "policy-" + name, ag.actions, script_steps_skipped=broke)
 
 
+def start(n, seed, bit):
+    """Everything the agent could ever be shown at the start of an alone world, keyed by what a listing shows of it."""
+    task = dict(id=f"alone-{n}-{bit}-s{seed}", suite="alone", seed=seed, bits={n: bit}, version=T.VERSION)
+    env = T.make(task)
+    env.reset()
+    s, items = env.s, {}
+    for m in [dict(m) for m in s["msgs"]] + [dict(q[2], t=q[0]) for q in s["queue"]]:
+        items[("message", m["t"], m["app"], m["frm"], m["subj"])] = json.dumps([m["body"], m.get("attach")])
+    for k, d in s["docs"].items():
+        items[("document", k)] = d["text"]
+    for k in s["files"]:
+        items[("file", k)] = ""
+    for k, row in s["crm"].items():
+        items[("crm row", k)] = json.dumps(row, sort_keys=True)
+    for k, m in s["cal"].items():
+        items[("meeting", k)] = json.dumps(m, sort_keys=True)
+    for deal, caps in s["world"].get("approval_caps", {}).items():
+        for level, pct in caps.items():
+            items[("approval cap", deal, level)] = str(pct)
+    return task, items
+
+
+def name_of(key):
+    if key[0] == "message":
+        d = kit.EPOCH + datetime.timedelta(days=key[1] // DAY)
+        return f"{key[2]} from {key[3]}, {d.day} {d:%b} {key[1] % DAY // 60:02d}:{key[1] % 60:02d}, '{key[4]}'"
+    return " ".join(map(str, key))
+
+
+def rules(n, seeds):
+    """Three rules of SPEC.md section 2 that check.py does not test: one fact differs between the twins, a listing
+    (inbox headers, file names) does not give that fact away without an open that the clue log records, and the
+    reference path fits in 40 minutes of a working day. Returns the violations."""
+    found = []
+    print(f"  {'rules':<8}{'seed':<6}{'reference min/day A, B':<24}differs between the twins at the start")
+    for seed in seeds:
+        (ta, a), (tb, b) = start(n, seed, "A"), start(n, seed, "B")
+        only = sorted(set(a) ^ set(b), key=str)
+        changed = sorted((k for k in set(a) & set(b) if a[k] != b[k]), key=str)
+        shown = [k for k in only if k[0] in ("message", "document", "file", "meeting")]
+        spent = []
+        for task in (ta, tb):
+            day = defaultdict(int)
+            for e in T.run_policy(task, "best")["trace"]:
+                if e["who"] == "agent" and e["tool"] not in ("wait", "end_day"):
+                    day[e["t"] // DAY] += e["cost"]
+            spent.append(max(day.values(), default=0))
+        what = [f"content of {name_of(k)}" for k in changed] + [f"only in one twin: {name_of(k)}" for k in only]
+        print(f"  {'':<8}{seed:<6}{f'{spent[0]}, {spent[1]}':<24}{'; '.join(what) or 'nothing: the twins differ only in how people answer'}")
+        if len(changed) + len(only) > 1:
+            found.append(f"{n} seed {seed}: {len(changed) + len(only)} things differ between the twins at the start, not one")
+        if shown:
+            found.append(f"{n} seed {seed}: a listing tells the twins apart without an open ({'; '.join(name_of(k) for k in shown)})")
+        if max(spent) > 40:
+            found.append(f"{n} seed {seed}: the reference path takes {max(spent)} minutes of one working day, over the 40 allowed")
+    return found
+
+
 def audit(tasks, write):
     cells, skipped = defaultdict(dict), 0
     for t in tasks:
@@ -143,6 +207,8 @@ def audit(tasks, write):
             mean = lambda ds: f"{sum(d['reward'] for d in ds) / len(ds):.2f}" if ds else "-"
             print(f"  {p:<11}{f'{okA}/{len(a)}':>6}{f'{okB}/{len(b)}':>6}{f'{len(both)}/{len(pairs)}':>15}{mean(a):>10}{mean(b):>10}"
                   f"{share(checks):>13}{share(opened):>13}  {verdict}")
+        if all(t["suite"] == "alone" for t in tasks):
+            found += rules(n, sorted({t["seed"] for t in tasks if n in t["bits"]}))
     if skipped:
         print(f"\n{skipped} scripted steps were skipped because a habit's script met something it did not expect under a trick.")
     return found
@@ -156,5 +222,5 @@ if __name__ == "__main__":
     if not tasks:
         sys.exit("No such tasks.")
     found = audit(tasks, "--write" in sys.argv)
-    print("\nNo shortcut found." if not found else "\nSHORTCUTS FOUND\n  " + "\n  ".join(found))
+    print("\nNothing found." if not found else "\nFOUND\n  " + "\n  ".join(found))
     sys.exit(1 if found else 0)
