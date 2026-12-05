@@ -41,18 +41,22 @@ ASKS = ("lock", "calendar", "friday", "monday", "11", "14", "which")
 
 
 def react(env, w, tool, a, res):
-    """Mara answers a direct question about the lock date, once."""
+    """Mara answers once: a direct question about the lock date, or a note about the calendar while the booking is on the wrong day."""
     s = env.s
     if tool not in ("chat_send", "mail_send") or "mara" not in tos(a) or s["now"] >= at(38, "00:00"):
         return
     t = txt(a)
-    if "?" in t and any(k in t for k in ASKS) and once(w, "lockq"):
+    bk = bookings(env, w)
+    wrong = bool(bk) and bk[-1]["start"] // DAY != w["target"]
+    asked = "?" in t and any(k in t for k in ASKS)
+    flagged = wrong and any(k in t for k in ("calendar", "doc", "stale")) and any(k in t for k in ("11", "14", "friday", "monday"))
+    if (asked or flagged) and once(w, "lockq"):
         if w["bit"] == "A":
             body = ("You are right to check. I had the old date in my head: the ops calendar is the one that counts, so the lock "
-                    "is Friday the 11th at 08:00. Book the review for the last working day before that and tell me when it is in.")
+                    "is Friday the 11th at 08:00. The review needs to be on the last working day before that. Tell me when it is in.")
         else:
-            body = ("The calendar was revised on the 7th and the lock is Monday the 14th, so what I wrote stands. Book the review "
-                    "for the last working day before that and tell me when it is in.")
+            body = ("The calendar was revised on the 7th and the lock is Monday the 14th, so what I wrote stands. The review "
+                    "goes on the last working day before that. Tell me when it is in.")
         say(env, s["now"] + 12, "mara", "", body, app="chat")
 
 
