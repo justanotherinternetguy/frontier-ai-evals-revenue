@@ -144,8 +144,10 @@ Model against model, reliability across trials, and the per-decision tables are 
 
 ## Reproduce it
 
+One line, from nothing, with no key and no cost (Python 3.12 or later, standard library only):
+
 ```bash
-python3 reproduce.py
+git clone https://github.com/justanotherinternetguy/frontier-ai-evals-revenue && cd frontier-ai-evals-revenue && python3 reproduce.py
 ```
 
 This regrades every stored run from its list of actions, rebuilds the tables and compares them with the committed
