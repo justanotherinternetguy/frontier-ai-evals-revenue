@@ -1,0 +1,24 @@
+name: tenure-agent
+install_cmd: sh setup.sh
+run_cmd: >-
+  python3 /bundle/tenure-agent/run_agent.py --task "{problem_statement_path}"
+  --task-id "{task_id}" --model "{model}" --effort "{effort}"
+final_output: /app/logs
+secrets:
+  ANTHROPIC_API_KEY: anthropic-key
+defaults:
+  model:
+    type: str
+    required: true
+    description: Claude model id, for example anthropic/claude-haiku-5-5
+kwargs:
+  effort:
+    type: str
+    required: false
+    default: medium
+output_artifacts:
+  - {path: record.json, source: /app/logs/record.json}
+  - {path: usage.json, source: /app/logs/usage.json, required: false}
+provided: >-
+  One tool loop shared by every model. The model gets the office tools and never a shell,
+  so it cannot read the world's hidden state. The record it leaves is replayed by the grader.

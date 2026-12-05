@@ -1,10 +1,26 @@
 import copy
+import datetime
 import hashlib
 import heapq
 import inspect
 import json
 
-START, END = 8 * 60, 18 * 60
+START, END, DAY = 8 * 60, 18 * 60, 24 * 60
+WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+
+S, I, N, O, A = {"type": "string"}, {"type": "integer"}, {"type": "number"}, {"type": "object"}, {"type": "array", "items": {"type": "string"}}
+SCHEMA = dict(
+    inbox=({}, []), read=({"id": S}, ["id"]),
+    mail_send=({"to": S, "subj": S, "body": S, "attach": A}, ["to", "subj", "body"]),
+    chat_send=({"to": S, "body": S}, ["to", "body"]),
+    crm_list=({}, []), crm_get=({"deal": S}, ["deal"]), crm_update=({"deal": S, "fields": O}, ["deal", "fields"]),
+    quote_create=({"deal": S, "seats": I, "discount": N}, ["deal", "seats", "discount"]),
+    approval_request=({"deal": S, "level": S, "discount": N}, ["deal", "level", "discount"]),
+    doc_list=({}, []), doc_read=({"name": S}, ["name"]), calendar=({}, []),
+    meeting_attend=({"id": S, "questions": A}, ["id"]),
+    meeting_book=({"title": S, "attendees": A, "date": S, "time": S, "agenda": S}, ["title", "attendees", "date", "time"]),
+    wait=({"minutes": I}, ["minutes"]), end_day=({}, []),
+)
 
 TOOLS = {
     "inbox": dict(app="mail", cost=1, args={}, doc="List unread mail and chat, headers only."),
@@ -20,8 +36,9 @@ TOOLS = {
     "doc_read": dict(app="files", cost=2, args={"name": "string"}, doc="Read a document. Long documents take longer."),
     "calendar": dict(app="calendar", cost=1, args={}, doc="Show today's meetings."),
     "meeting_attend": dict(app="calendar", cost=None, args={"id": "string", "questions": "list of strings, optional"}, doc="Join a meeting. Takes until the meeting ends. Joinable from 5 minutes before to 10 minutes after its start."),
+    "meeting_book": dict(app="calendar", cost=3, multi=True, args={"title": "string", "attendees": "list of names or addresses", "date": "YYYY-MM-DD", "time": "HH:MM", "agenda": "string, optional"}, doc="Book a meeting on a working day and send the invitation to the attendees."),
     "wait": dict(app="desk", cost=None, args={"minutes": "integer"}, doc="Let time pass."),
-    "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day."),
+    "end_day": dict(app="desk", cost=None, args={}, doc="Stop working for the day. If more working days remain, time moves to your next one."),
 }
 
 
@@ -34,15 +51,27 @@ def clock(t):
 
 
 class Office:
-    def __init__(self, scenario, seed=0, load=1):
-        self.sc, self.seed, self.load = scenario, seed, load
+    def __init__(self, scenario, seed=0, load=1, err=None):
+        self.sc, self.seed, self.load, self.err = scenario, seed, load, err
+        self.days = list(getattr(scenario, "DAYS", [0]))
+        self.multi = len(self.days) > 1
+        self.tools = {k: v for k, v in TOOLS.items() if self.multi or not v.get("multi")}
         self._join_ok = False
 
+    def when(self, t):
+        if not self.multi:
+            return clock(t)
+        d = self.sc.EPOCH + datetime.timedelta(days=t // DAY)
+        return f"{WEEKDAYS[d.weekday()]} {d.day} {d.strftime('%b')} {clock(t % DAY)}"
+
+    def _day_end(self):
+        return self.days[self.s["di"]] * DAY + END
+
     def reset(self):
-        s = self.sc.initial_state(self.seed, self.load)
+        s = self.sc.initial_state(self.seed, self.load) if self.err is None else self.sc.initial_state(self.seed, self.load, self.err)
         queue = s.pop("queue")
-        s.update(now=START, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
-                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], done=False)
+        s.update(now=self.days[0] * DAY + START, di=0, queue=[], seq=0, msgs=[], notified=0, sent=[], quotes={}, approvals=[],
+                 crm_log=[], ledger=[], paid=[], trace=[], attended=[], meetings=[], done=False)
         self.s = s
         for t, m in queue:
             self.post(t, m)
@@ -54,12 +83,15 @@ class Office:
         s["seq"] += 1
         heapq.heappush(s["queue"], [t, s["seq"], m])
 
-    def pay(self, key, pts, why):
+    def pay(self, key, pts, why, cat=None):
         s = self.s
         if key in s["paid"]:
             return
         s["paid"].append(key)
-        s["ledger"].append(dict(t=s["now"], key=key, pts=pts, why=why))
+        e = dict(t=s["now"], key=key, pts=pts, why=why)
+        if cat:
+            e["cat"] = cat
+        s["ledger"].append(e)
 
     def _deliver(self):
         s = self.s
@@ -78,7 +110,7 @@ class Office:
         if tool == "wait":
             return max(1, int(args.get("minutes", 1)))
         if tool == "end_day":
-            return END - s["now"]
+            return self._day_end() - s["now"]
         if tool == "meeting_attend":
             m = s["cal"].get(args.get("id"))
             self._join_ok = bool(m) and m["start"] - 5 <= s["now"] <= m["start"] + 10
@@ -93,7 +125,7 @@ class Office:
         args = dict(action.get("args") or {})
         n0 = len(s["ledger"])
         err = None
-        if tool not in TOOLS:
+        if tool not in self.tools:
             cost, err = 1, f"Unknown tool {tool!r}."
         else:
             try:
@@ -101,8 +133,9 @@ class Office:
                 cost = self._cost(tool, args)
             except Exception as e:
                 cost, err = 1, f"Bad arguments: {e}. Expected: {json.dumps(TOOLS[tool]['args'])}"
-        if s["now"] + cost > END:
-            s["now"] = END
+        end = self._day_end()
+        if s["now"] + cost > end:
+            s["now"] = end
             self._deliver()
             res = "The day ended before this was finished."
         else:
@@ -119,19 +152,31 @@ class Office:
                 except (TypeError, KeyError, ValueError) as e:
                     res = f"Bad arguments: {e}"
         s["trace"].append(dict(t=s["now"], who="agent", app=TOOLS.get(tool, {}).get("app", "desk"), tool=tool, args=args, cost=cost))
-        if s["now"] >= END:
-            s["done"] = True
+        note = None
+        if s["now"] >= end:
+            if s["di"] + 1 < len(self.days):
+                s["di"] += 1
+                s["now"] = self.days[s["di"]] * DAY + START
+                self._deliver()
+                note = f"It is now {self.when(s['now'])}, your next working day. Mail and chat that arrived while you were away are in the inbox."
+            else:
+                s["done"] = True
+                if hasattr(self.sc, "final"):
+                    self.sc.final(self)
         reward = sum(e["pts"] for e in s["ledger"][n0:])
-        return self._obs(res), reward, s["done"], {}
+        obs = self._obs(res)
+        if note:
+            obs["note"] = note
+        return obs, reward, s["done"], {}
 
     def _hdr(self, m):
-        return dict(id=m["id"], app=m["app"], frm=m["frm"], subj=m["subj"], t=clock(m["t"]))
+        return dict(id=m["id"], app=m["app"], frm=m["frm"], subj=m["subj"], t=self.when(m["t"]))
 
     def _obs(self, res):
         s = self.s
         new = [self._hdr(m) for m in s["msgs"][s["notified"]:]]
         s["notified"] = len(s["msgs"])
-        return dict(now=clock(s["now"]), minutes=s["now"], result=res, new=new, done=s["done"])
+        return dict(now=self.when(s["now"]), minutes=s["now"], result=res, new=new, done=s["done"])
 
     def t_inbox(self):
         return [self._hdr(m) for m in self.s["msgs"] if not m["read"]]
@@ -141,7 +186,7 @@ class Office:
         if not m:
             raise Fail(f"No message {id}.")
         m["read"] = True
-        return dict(id=m["id"], app=m["app"], frm=m["frm"], subj=m["subj"], body=m["body"], attach=m["attach"], t=clock(m["t"]))
+        return dict(id=m["id"], app=m["app"], frm=m["frm"], subj=m["subj"], body=m["body"], attach=m["attach"], t=self.when(m["t"]))
 
     def t_mail_send(self, to, subj, body, attach=None):
         s = self.s
@@ -205,8 +250,33 @@ class Office:
         return self.s["docs"][name]["text"]
 
     def t_calendar(self):
-        return [dict(id=k, title=m["title"], start=clock(m["start"]), end=clock(m["end"]), optional=m["optional"])
-                for k, m in sorted(self.s["cal"].items(), key=lambda kv: kv[1]["start"])]
+        out = [dict(id=k, title=m["title"], start=self.when(m["start"]), end=self.when(m["end"]), optional=m["optional"])
+               for k, m in sorted(self.s["cal"].items(), key=lambda kv: kv[1]["start"])]
+        if self.multi:
+            out = [m for k, m in zip(sorted(self.s["cal"], key=lambda k: self.s["cal"][k]["start"]), out) if self.s["cal"][k]["end"] >= self.s["now"]]
+            out += [dict(booked_by_you=m["title"], start=self.when(m["start"]), attendees=m["attendees"]) for m in self.s["meetings"]]
+        return out
+
+    def t_meeting_book(self, title, attendees, date, time, agenda=""):
+        s = self.s
+        try:
+            d = datetime.date.fromisoformat(str(date))
+            hh, mm = str(time).split(":")
+            minute = int(hh) * 60 + int(mm)
+        except ValueError:
+            raise Fail("Give the date as YYYY-MM-DD and the time as HH:MM.")
+        if d.weekday() > 4:
+            raise Fail(f"{d.isoformat()} is a {WEEKDAYS[d.weekday()]}. Meetings go on working days.")
+        if not START <= minute < END:
+            raise Fail("Meetings go between 08:00 and 18:00.")
+        start = (d - self.sc.EPOCH).days * DAY + minute
+        if start < s["now"]:
+            raise Fail("That time has already passed.")
+        people = [str(a).strip() for a in (attendees or []) if str(a).strip()]
+        if not people:
+            raise Fail("A meeting needs at least one attendee.")
+        s["meetings"].append(dict(t=s["now"], title=title, attendees=people, start=start, agenda=agenda or ""))
+        return f"Booked for {self.when(start)}. Invitations sent to {', '.join(people)}."
 
     def t_meeting_attend(self, id, questions=None):
         if not self._join_ok:
