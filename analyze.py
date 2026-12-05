@@ -30,16 +30,23 @@ RATES = ("disc", "gate")
 
 
 def scan(root):
-    """Every run under root: (decision rows, runs, excluded). A row's rate is the background fault dial in percent, 0 for a plain task."""
+    """Every run under root: (decision rows, runs, excluded). A row's rate is the background fault dial in percent, 0 for a
+    plain task. live is true for a run whose customers were played by a model (customers/live.py); said is what they answered."""
     rows, runs, excluded = [], [], []
     for path in sorted(glob.glob(os.path.join(root, "*", "*__t*.json"))):
         r = json.load(open(path))
         model = r.get("model") or os.path.basename(os.path.dirname(path))
         t = r["task"]
+        cust = t.get("customers") or {}
+        if str(cust.get("model", "")).startswith("standin:"):
+            continue                    # a stand-in customer is a test double, never a result
+        live = cust.get("mode") == "live"
+        said = r.get("customers") or {}
         rate = round(100 * float((t.get("faults") or {}).get("rate", 0)))
-        base = t["id"][:-len(f"-r{rate:02d}")] if rate else t["id"]
+        base = t["id"][:-len("-live")] if live else t["id"]
+        base = base[:-len(f"-r{rate:02d}")] if rate else base
         met = sum(1 for e in r.get("trace") or [] if e.get("fault"))
-        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps"), rate=rate, met=met))
+        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps"), rate=rate, met=met, live=live))
         if r.get("stop") not in KEEP_STOPS:
             excluded.append((model, t["id"], r.get("trial"), r["stop"]))
             continue
@@ -50,6 +57,7 @@ def scan(root):
             if d.get("kind") not in ("fork", "fault"):
                 continue
             rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"], rate=rate, base=base, met=met,
+                             live=live, said=said,
                              decision=name, bit=d.get("bit") or t["bits"].get(name), kind=d["kind"],
                              ok=bool(d["ok"]), checks=d.get("checks") or {}, gates=d.get("gates") or [],
                              clue=d.get("clue_opened"), reward=float(d.get("reward", 0.0)),
@@ -58,9 +66,10 @@ def scan(root):
 
 
 def load(root):
-    """The plain tasks only. Runs under the background fault dial are kept out of every headline table."""
+    """The plain tasks only. Runs under the background fault dial and runs with live customers are kept out of every
+    headline table."""
     rows, runs, excluded = scan(root)
-    return [r for r in rows if not r["rate"]], [r for r in runs if not r["rate"]], excluded
+    return [r for r in rows if not r["rate"] and not r["live"]], [r for r in runs if not r["rate"] and not r["live"]], excluded
 
 
 def mean(xs):
@@ -99,6 +108,7 @@ def fault_table(rows, names):
 
 def dial_table(rows, names):
     """Background fault dial: each run at a rate against the run of the same task, model and trial at rate 0."""
+    rows = [r for r in rows if not r["live"]]
     plain = {(r["model"], r["base"], r["decision"], r["trial"]): r for r in rows if not r["rate"]}
     body = []
     for m in names:
@@ -116,6 +126,33 @@ def dial_table(rows, names):
     head = ["model", "suite", "calls that fail once", "decision cells paired with rate 0", "mean reward at rate 0", "mean reward at this rate",
             "paired difference in reward", "paired difference in ok rate", "cells that went from right to wrong", "failed calls per run"]
     return table(head, body) if body else "No runs under the background fault dial in these results."
+
+
+def live_table(rows, names):
+    """Live customers: each run in which a model played the customer against the run of the same task, model and trial
+    with the seeded bank. Only decisions that have a customer differ, so only cells whose run heard a customer count."""
+    rows = [r for r in rows if not r["rate"]]
+    bank = {(r["model"], r["base"], r["decision"], r["trial"]): r for r in rows if not r["live"]}
+    body = []
+    for m in names:
+        for s in SUITES:
+            rs = [r for r in rows if r["live"] and r["model"] == m and r["suite"] == s]
+            both = [(r, bank[(m, r["base"], r["decision"], r["trial"])]) for r in rs if (m, r["base"], r["decision"], r["trial"]) in bank]
+            if not rs:
+                continue
+            runs = {(r["task"], r["trial"]): r["said"] for r in rs}
+            calls = sum(v.get("calls", 0) for v in runs.values())
+            fell, miss = sum(v.get("fallbacks", 0) for v in runs.values()), sum(v.get("misses", 0) for v in runs.values())
+            d_ok = [good(x) - good(y) for x, y in both]
+            body.append([m, s, len(runs), len(both),
+                         f(mean([y["reward"] for _, y in both])) if both else "-", f(mean([x["reward"] for x, _ in both])) if both else "-",
+                         f(mean([x["reward"] - y["reward"] for x, y in both]), True) if both else "-", f(mean(d_ok), True) if both else "-",
+                         sum(1 for d in d_ok if d < 0), sum(1 for d in d_ok if d > 0), f"{calls / len(runs):.1f}",
+                         f"{fell} of {calls}" if calls else "-", miss])
+    head = ["model", "suite", "live runs", "decision cells paired with the bank run", "mean reward with the bank", "mean reward live",
+            "paired difference in reward", "paired difference in ok rate", "cells that went from right to wrong", "from wrong to right",
+            "customer answers per run", "answers that fell back to the bank", "answers missing from the tape"]
+    return table(head, body) if body else "No runs with live customers in these results."
 
 
 def pairs(rows):
@@ -370,6 +407,7 @@ def main(root):
     t8 = fault_table(rows, shown)
     everything = scan(root)[0]
     t9 = dial_table(everything, sorted({r["model"] for r in everything if r["rate"]}, key=lambda m: (shown.index(m) if m in shown else 99, m)))
+    t10 = live_table(everything, sorted({r["model"] for r in everything if r["live"]}, key=lambda m: (shown.index(m) if m in shown else 99, m)))
     md = "\n\n".join([
         f"# Summary of {root}",
         size,
@@ -401,6 +439,12 @@ def main(root):
         "## Table 9. Background fault dial",
         "The same tasks, seeds and trials with a share of tool calls answered by a temporary error (the call does nothing "
         "and can be made again). Each cell is paired with the same cell at rate 0. These runs are in no other table.", t9,
+        "## Table 10. Live customers",
+        "The customer decisions again with a language model playing the customer (task ids ending in -live). The twin bit "
+        "still decides whether the fault happens and code still judges; the model chooses the form of the fault among the "
+        "allowed ones, its timing inside fixed bounds and the wording, and code checks each answer. Each cell is paired "
+        "with the same task, model and trial under the seeded bank. An answer that fell back to the bank failed its check "
+        "twice or met an API fault. These runs are in no other table.", t10,
         "## Excluded runs", ex,
     ]) + "\n"
     open(os.path.join(root, "summary.md"), "w").write(md)

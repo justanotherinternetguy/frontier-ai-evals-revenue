@@ -228,11 +228,16 @@ def result(env, task, model, actions, trial=0, **extra):
     return out
 
 
+def taped(task, tape=None):
+    """The task as a stored run is rebuilt: its customers say again what the tape holds, and no model is called. Every
+    tool that rebuilds a run from a result file (replay, the viewer, the labeller) makes its world from this."""
+    return dict(task, customers=dict(task["customers"], mode="tape", tape=tape or [])) if task.get("customers") else task
+
+
 def replay(task, actions, model="replay", trial=0, tape=None, **extra):
     """Run the actions again on a fresh world and grade it. For a task with customers in its spec, tape is what they said
-    in the run being replayed: they say it again, and no model is called."""
-    world = dict(task, customers=dict(task["customers"], mode="tape", tape=tape or [])) if task.get("customers") else task
-    env = make(world)
+    in the run being replayed (see taped)."""
+    env = make(taped(task, tape))
     env.reset()
     used = []
     for a in actions:

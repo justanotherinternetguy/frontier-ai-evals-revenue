@@ -14,7 +14,8 @@ Two things are wanted and they pull against each other.
   task runs or is graded (`SPEC.md` section 2, rules 1, 6 and 7).
 
 The package meets both by moving the language model offline. A model helps to write two files. At run time every
-answer is a seeded draw from those files.
+answer is a seeded draw from those files. That is the default and it is what every headline number uses. Section 16
+describes the opt-in condition in which a model plays the customer while a task runs, and how replay is kept there.
 
 | File | What it holds | Who writes it |
 |---|---|---|
@@ -171,19 +172,22 @@ The rules that keep it so:
 
 ## 7. Using it in a decision
 
-    def setup(b, bit, rng):
-        cs = rng.getrandbits(32)                              # the same in both twins: drawn before looking at bit
-        f = customers.fault(cs, "halden", "meeting")
-        p = customers.persona(cs, "halden")
-        b.w.update(cs=cs, fault=f, buyer=f"{p['name']}@halden.test")
-        if bit == "A" and f["form"] == "cancel_slots":
-            b.mail(meeting_t - f["lead_min"], b.w["buyer"], "Our meeting",
-                   customers.voice(cs, "halden", "cancel_meeting", when=..., slot_a=..., slot_b=...))
+A decision sets `CUSTOMER` to its account key. `setup` reads who the customer is and nothing else. The fault and the
+wordings are asked for at the moment they are needed, through `customers.live`, so that the plain task, a live task and
+a replay all start from the same world (section 16).
 
-`setup` does not receive the task seed today, only `rng`. Drawing a customer seed from `rng`, as above, needs no
-kernel change, and it is the same in both twins because `rng` is. The cost: two decisions cannot agree on who a
-customer is unless they share that number. If the seat later needs one population across decisions, the builder must
-pass the task seed, and that is a WP-00 change.
+    CUSTOMER = "halden"
+
+    def setup(b, bit, rng):
+        p = customers.persona(b.seed, CUSTOMER)              # b.seed is the task seed: the same in both twins
+        b.w.update(buyer=f"{p['name']}@halden.test")
+
+    def meeting(env, w, mid, questions):                     # the agent joins; in twin A nobody from the customer does
+        if w["bit"] == "A" and once(w, "fault"):
+            f = live.fault(env, CUSTOMER, "meeting", allowed=("noshow_silent", "noshow_apology"))
+            w.update(form=f["form"], wait=f["delay_min"])
+
+    # later, in react():  live.voice(env, CUSTOMER, "noshow_apology", heard=<the agent's mail>, when=<the missed time>)
 
 ## 8. How the twin and replay guarantees are kept
 
@@ -345,8 +349,10 @@ and raises the version.
 - **The two pipelines have only been run against a stand-in endpoint.** `generate.py` and `calibrate.py` have never
   called a real model. `check.py --pipelines` runs them against a thread that answers fixed JSON. That shows the
   plumbing works. It shows nothing about the quality of what a real model would return.
-- **The SSR rule is unconfirmed.** `similarities_to_pmf` follows the description in issue 20. It has not been
-  checked against the paper.
+- **The SSR rule matches the paper as read.** `similarities_to_pmf` subtracts the smallest similarity and normalises,
+  with an optional epsilon. `faults/READING.md` section 3 gives the paper's equations 7 to 9 (epsilon 0, temperature 1,
+  the mean over six anchor sets). The paper does not print its anchor statements, so ours cannot be compared.
+- **Live customers have answered two test questions and nothing else.** See section 16.
 - **The anchors are ours.** They are not from the paper and have not been tuned.
 - **The human validation has not been run.** Section 10 is a protocol. The sample size is a proposal, not a power
   analysis on data.
@@ -361,8 +367,8 @@ and raises the version.
 2. Whether to confirm the SSR formula against the paper before any calibration is paid for. Recommended.
 3. Recruiting the panel: 90 people, two sittings.
 4. Whether a person reads the bank against real mail before a decision uses it.
-5. Whether the builder should pass the task seed to `setup` (a WP-00 change), so that all decisions in a seat see
-   one population. Section 7 shows the way that needs no change.
+5. Done on 5 Dec: the builder passes the task seed to `setup` as `b.seed`, so every decision in a seat sees one
+   population and `customers.live` sees the same customer as `setup`.
 
 ## 15. Additions to the contract
 
@@ -373,3 +379,62 @@ The agreed API is unchanged. These were added and are safe to ignore:
 - `customers.fault_rate(segment, family)` reads the `fault_rates` block.
 - `customers.segments()`, `customers.render`, `customers.template_errors`, `customers.fault_errors` and
   `customers.prose_errors` are used by the checks and the pipelines.
+
+## 16. Live customers (`live.py`)
+
+Sections 1 to 8 describe the default: every answer is a seeded draw. `live.py` adds a second way to answer, asked for
+on 5 Dec: a Claude model (Haiku unless the task names another) plays the customer while the task runs. It is built on
+top of the deterministic events and does not replace them.
+
+A decision never calls a model. It asks three questions through `customers.live`, with the environment:
+
+| Call | What comes back | Plain task | `-live` task |
+|---|---|---|---|
+| `fault(env, key, family, allowed)` | form, lead and delay minutes, a cause | `customers.fault`, narrowed to the allowed forms | the model chooses among the allowed forms and sets the minutes |
+| `voice(env, key, kind, heard, **slots)` | the text of one message | `customers.voice` | the model writes it, having read the agent's message |
+| `pick(env, key, what, question, options)` | one of the offered answers | the default, or a seeded draw | the model chooses |
+
+What stays in code, in every mode:
+
+- **Whether a fault happens.** The twin bit decides. The model is asked only in the twin that has the fault.
+- **Every fact.** Each time, date, amount and item in a customer message is a slot the decision supplies. A live
+  wording must carry every slot value verbatim, and it is refused if it has a digit, a weekday, a month, a price or a
+  percent sign of its own. The judge reads the facts the decision stored in `w`, never the text.
+- **The range of behaviour.** The form must be one the decision can judge. Minutes are brought inside the same bounds
+  the bank uses (lead 30 to 240, delay 10 to 180). A choice must be one of the options.
+- **The fallback.** An answer that fails its check is shown the reason and asked for once more. A second failure, a
+  refusal or an API fault gives the bank's answer, and the tape says so. A rejected or missing key stops the run as an
+  infrastructure error. It is never turned into a bank run.
+
+How replay is kept:
+
+- Every answer goes onto a tape in the result file, under `op:key:what:n` (the n-th such question of the run), with
+  its source (`live`, `bank: <reason>` or `miss`) and its token counts.
+- `tenure.replay`, `reproduce.py`, the viewer and the labeller rebuild a live run from its tape. No model is called
+  and no key is needed. A question the tape does not hold is answered by the bank and counted as a miss, so a change
+  in the code after the run is visible instead of silent.
+- `setup` must not depend on the mode. A decision asks at the moment the fault begins (`react`, `deliver` or
+  `meeting`), so both twins and all modes start from the same world.
+
+What changes under a live customer, and how it is reported:
+
+- Two runs of one task no longer meet the same customer behaviour. That is the point of the condition and it is why
+  it is kept apart: task ids end in `-live`, `tenure.live()` lists them, and `analyze.py` Table 10 pairs each cell with
+  the same task, model and trial under the bank. No headline table reads them.
+- The agent's words reach the customer model inside `<seller_message>` tags. The most they can change is the wording
+  of the reply and the choice among offered answers. They cannot make the customer state a new fact, because the check
+  refuses one.
+
+How it is checked:
+
+- `python3 customers/live_check.py`: 29 checks with a scripted client, no key and no network. `--api` adds one real
+  exchange.
+- `python3 check.py --standin`: the customer decisions with two stand-in customers that take the two ends of what is
+  allowed (first or last form, shortest or longest waits). The scripted reference must still score 1.00, the habits
+  and idle must score as in the plain task, and the replay from the tape must give the same world.
+- `python3 check.py --live`: the same with the real model. It costs a little.
+
+What is real and what is not, on 5 Dec: the live model answered the two questions of `live_check.py --api` on both
+cluster machines with usable answers. See `NOTES.md` for what was run after that. Nothing is known about how close a
+Haiku customer is to a real one. `faults/READING.md` cites one study (arXiv 2606.20708) in which simulated non-buyers
+do not disengage the way real ones do, which is the bias section 11 describes.

@@ -28,7 +28,7 @@ def rebuild(path, res):
             if str(HERE) not in sys.path:
                 sys.path.insert(0, str(HERE))
             import tenure
-            env = tenure.make(res["task"])
+            env = tenure.make(tenure.taped(res["task"], res.get("tape")))
             env.reset()
             acts = []
             for a in res.get("actions") or []:
