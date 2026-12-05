@@ -10,7 +10,7 @@ from office import DAY, TRANSIENT, Office
 VERSION = "v1"
 SEEDS = [0, 1, 2]
 ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval", "wrapup"]
-EXTRA = ["booking", "handover"]
+EXTRA = ["booking", "handover", "ooo", "bounce"]
 RATES = [5, 15]          # background fault dial, percent of tool calls that fail once (office.TRANSIENT)
 HERE = os.path.dirname(os.path.abspath(__file__))
 
