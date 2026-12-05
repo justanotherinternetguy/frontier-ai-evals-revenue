@@ -56,3 +56,18 @@ Measure: ledger out of 100 from coded rules in `quarter.py`. Runs: `python3 quar
 - changed: redesign as paired twin worlds. Every decision exists twice with one fact different; forks (best action differs) and faults (a person erred, clean twin is the control); each run alone and inside the quarter; clue opens logged. Spec in `SPEC.md`, work packages in `tasks/` and as issues on the team repo.
 - keys: stored in `~/.tenure.env` outside the repo. Anthropic key checked on Haiku, Sonnet, Opus 5.5 (`check_key.py`). Valkyrie login works (org hamsters); Modal provider and secrets not set, needs a person.
 - now: spec and briefs written, no redesign code yet. Next: WP-00 kernel (`tenure.py`, `kit.py`, `check.py`, `decisions/optout.py`), then the other decisions in parallel. No model runs until `check.py` is green on everything.
+
+## 2026-12-05 Analysis plan for the v1 headline runs, fixed before any run
+
+Question: on the paired tasks, do models differ in being right in both twins, and does the seat lower it.
+Measure: written here before the first headline run so that nothing is chosen after seeing results. Source: issue #19. Computed by `python3 analyze.py results/v1`.
+
+- primary measure: paired discrimination in the alone suite. The share of (fork decision, seed) pairs where `ok` is true in both twins, trials of a pair averaged first.
+- primary comparison: the three paired differences between the Claude models (Opus minus Sonnet, Opus minus Haiku, Sonnet minus Haiku) on that measure, taken pair by pair. Test: exact sign-flip on the per-decision mean differences, Holm-corrected across the three. One model is said to beat another only when the Holm p is under 0.05.
+- known before running: with 5 fork decisions that test cannot go below p = 0.0625. So v1 cannot support a "beats" claim on the primary measure whatever the runs show. v1 is a pilot and reports estimates with intervals.
+- secondary, described and not tested: seat gap (alone minus seat on the same unit), fault cost, gate rate, did not look against saw and ignored, pass^k, mean reward. Table 5 prints p values for mean reward over all 8 decisions; they are secondary. A second model family, if WP-13 lands, is secondary too.
+- intervals: 95%. Cluster bootstrap that resamples whole decisions (2000 resamples, seed 0), and Wilson on the number of units for rates. Both are too narrow at this size, and the summary says so.
+- smallest gap worth claiming: `sqrt(7.84 * 0.25 / n)`, which is 0.36 at 15 independent pairs and 0.63 at 5 (alpha 0.05 two-sided, power 0.8, pass rate near one half, models correlated at 0.5; assumed, not measured). A 20 point gap needs about 49 independent fork pairs.
+- trials: 3 per task and model, 5 if the budget allows. The number is set before the first run and is the same for every model.
+- exclusions: only runs whose `stop` is not `done` or `step cap`, and they are listed in the summary. A pair counts only when both twins have a result for the same model and trial. No single run is rerun because its result looked wrong.
+- built: `analyze.py` now does the above (decision as the cluster, Wilson, paired seat gap, model against model, pass^k, a table of why runs stopped). Checked on fabricated files for 3 models, 3 trials, 8 decisions: 33 values equal to a separate by-hand count, Wilson 7 of 15 gives [0.25, 0.70] as in issue #19. Checked on the `optout` policy files. Not run on model results: there are none yet.

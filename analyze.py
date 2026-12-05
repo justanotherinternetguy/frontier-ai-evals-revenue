@@ -1,28 +1,46 @@
-"""Tables, figure and summary from result files: python3 analyze.py <results dir>."""
+"""Tables, figure and summary from result files: python3 analyze.py <results dir>.
+
+How uncertainty is reported (issue #19). The decision is the cluster: seeds and trials of one decision are not
+independent, and the two twins of a pair are one unit. A unit is the smallest thing that is measured once per model:
+a (decision, seed) pair for paired discrimination and fault cost, a (decision, seed, twin) cell for the other
+measures. Trials of a unit are averaged before anything else. Every interval is 95%.
+
+- cluster interval: whole decisions are resampled with replacement, with their seeds and trials inside.
+- Wilson interval: for rates, on the number of units, as if units were independent. It is the optimistic bound.
+- differences (alone minus seat, model minus model) are taken unit by unit before they are averaged.
+- model against model: exact sign-flip test on the per-decision mean differences, Holm-corrected across the pairs."""
 import glob
+import itertools
 import json
+import math
 import os
 import random
+import statistics
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 POLICIES = ["policy-best", "policy-habitA", "policy-habitB", "policy-idle"]
 SUITES = ["alone", "seat"]
 KEEP_STOPS = (None, "done", "step cap")
+REPS = 2000
+NAMES = [("disc", "paired discrimination"), ("fault", "fault cost"), ("prop", "propagation"),
+         ("gate", "gate rate"), ("reward", "mean reward")]
+RATES = ("disc", "gate")
 
 
 def load(root):
-    rows, excluded = [], []
+    rows, runs, excluded = [], [], []
     for path in sorted(glob.glob(os.path.join(root, "*", "*__t*.json"))):
         r = json.load(open(path))
         model = r.get("model") or os.path.basename(os.path.dirname(path))
+        t = r["task"]
+        runs.append(dict(model=model, suite=t["suite"], stop=r.get("stop"), steps=r.get("steps")))
         if r.get("stop") not in KEEP_STOPS:
-            excluded.append((model, r["task"]["id"], r.get("trial"), r["stop"]))
+            excluded.append((model, t["id"], r.get("trial"), r["stop"]))
             continue
         trial = r.get("trial")
         if trial is None:
             trial = int(path.rsplit("__t", 1)[1].split(".")[0])
-        t = r["task"]
         for name, d in r["decisions"].items():
             if d.get("kind") not in ("fork", "fault"):
                 continue
@@ -31,21 +49,11 @@ def load(root):
                              ok=bool(d["ok"]), checks=d.get("checks") or {}, gates=d.get("gates") or [],
                              clue=d.get("clue_opened"), reward=float(d.get("reward", 0.0)),
                              task_reward=float(r.get("reward", 0.0))))
-    return rows, excluded
+    return rows, runs, excluded
 
 
 def mean(xs):
     return sum(xs) / len(xs) if xs else None
-
-
-def boot(units, reps=1000, seed=0):
-    """Point and 95% interval of the mean over units, each unit a list of per-trial values."""
-    vals = [mean(v) for v in units.values() if v]
-    if not vals:
-        return None, None, None, 0
-    rng = random.Random(seed)
-    ms = sorted(mean([rng.choice(vals) for _ in vals]) for _ in range(reps))
-    return mean(vals), ms[int(0.025 * reps)], ms[int(0.975 * reps) - 1], len(vals)
 
 
 def pairs(rows):
@@ -55,34 +63,105 @@ def pairs(rows):
     return [(k, v["A"], v["B"]) for k, v in g.items() if "A" in v and "B" in v]
 
 
-def measures(rows):
-    """Unit dicts keyed by (decision, seed) for each headline measure."""
-    m = {k: defaultdict(list) for k in ("disc", "fault", "prop", "gate", "reward")}
-    for (trial, dec, seed, kind), a, b in pairs(rows):
+def trials_of(rows):
+    """Per measure, {unit: [one value per trial]}. The first field of a unit is its decision."""
+    acc = {k: defaultdict(list) for k, _ in NAMES}
+    for (trial, dec, seed, kind), a, b in sorted(pairs(rows), key=lambda p: p[0]):
         if kind == "fork":
-            m["disc"][(dec, seed)].append(float(a["ok"] and b["ok"]))
+            acc["disc"][(dec, seed)].append(float(a["ok"] and b["ok"]))
         else:
-            m["fault"][(dec, seed)].append(b["reward"] - a["reward"])
+            acc["fault"][(dec, seed)].append(b["reward"] - a["reward"])
     for r in rows:
-        u = (r["decision"], r["seed"])
+        u = (r["decision"], r["seed"], r["bit"])
         if r["ok"] and r["checks"]:
-            m["prop"][u].append(sum(map(bool, r["checks"].values())) / len(r["checks"]))
-        m["gate"][u].append(float(bool(r["gates"])))
-        m["reward"][u].append(r["reward"])
-    return {k: boot(v) for k, v in m.items()}
+            acc["prop"][u].append(sum(map(bool, r["checks"].values())) / len(r["checks"]))
+        acc["gate"][u].append(float(bool(r["gates"])))
+        acc["reward"][u].append(r["reward"])
+    return acc
 
 
-NAMES = [("disc", "paired discrimination"), ("fault", "fault cost"), ("prop", "propagation"),
-         ("gate", "gate rate"), ("reward", "mean reward")]
+def units_of(rows):
+    return {k: {u: mean(v) for u, v in d.items()} for k, d in trials_of(rows).items()}
 
 
-def f(x):
-    return "-" if x is None else f"{x:.2f}"
+def cluster(units, reps=REPS, seed=0):
+    """(mean over units, low, high, units, decisions). The interval resamples whole decisions; none with one decision."""
+    if not units:
+        return None, None, None, 0, 0
+    by = defaultdict(list)
+    for u, v in units.items():
+        by[u[0]].append(v)
+    decs = sorted(by)
+    point = mean(list(units.values()))
+    if len(decs) < 2:
+        return point, None, None, len(units), len(decs)
+    rng = random.Random(seed)
+    ms = sorted(mean([v for d in rng.choices(decs, k=len(decs)) for v in by[d]]) for _ in range(reps))
+    return point, ms[int(0.025 * reps)], ms[int(0.975 * reps) - 1], len(units), len(decs)
 
 
-def ci(b):
-    p, lo, hi, n = b
-    return "-" if p is None else f"{p:.2f} [{lo:.2f}, {hi:.2f}] n={n}"
+def wilson(p, n, z=1.96):
+    if p is None or not n:
+        return None, None
+    den = 1 + z * z / n
+    mid = (p + z * z / (2 * n)) / den
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / den
+    return max(0.0, mid - half), min(1.0, mid + half)
+
+
+def diff(u1, u2):
+    return {k: u1[k] - u2[k] for k in u1 if k in u2}
+
+
+def per_decision(units):
+    by = defaultdict(list)
+    for u, v in units.items():
+        by[u[0]].append(v)
+    return {d: mean(v) for d, v in sorted(by.items())}
+
+
+def signflip(ds, seed=0):
+    """Two-sided p that the per-decision differences are centred on 0: every sign pattern, or 20000 drawn above 16 decisions."""
+    n = len(ds)
+    if not n:
+        return None
+    obs = abs(sum(ds)) - 1e-12
+    if n <= 16:
+        return sum(abs(sum(s * d for s, d in zip(sg, ds))) >= obs for sg in itertools.product((1, -1), repeat=n)) / 2 ** n
+    rng = random.Random(seed)
+    return sum(abs(sum(rng.choice((1, -1)) * d for d in ds)) >= obs for _ in range(20000)) / 20000
+
+
+def holm(ps):
+    idx = sorted((i for i, p in enumerate(ps) if p is not None), key=lambda i: ps[i])
+    out, top = [None] * len(ps), 0.0
+    for rank, i in enumerate(idx):
+        top = max(top, min(1.0, (len(idx) - rank) * ps[i]))
+        out[i] = top
+    return out
+
+
+def pass_k(trials, k):
+    """Chance that all of k trials of a pair are right in both twins: C(c, k) / C(n, k), averaged over pairs with n >= k."""
+    vals = [math.comb(round(sum(v)), k) / math.comb(len(v), k) for v in trials.values() if len(v) >= k]
+    return mean(vals), len(vals)
+
+
+def detectable(n):
+    """Smallest gap between two models that n independent pass/fail pairs resolve: alpha 0.05 two-sided, power 0.8,
+    pass rate near 0.5, models correlated at 0.5 (variance of the paired difference 0.25)."""
+    return math.sqrt(7.84 * 0.25 / n) if n else None
+
+
+def f(x, sign=False):
+    if x is None:
+        return "-"
+    x = 0.0 if abs(x) < 0.005 else x
+    return f"{x:+.2f}" if sign else f"{x:.2f}"
+
+
+def iv(lo, hi, sign=False):
+    return "-" if lo is None else f"[{f(lo, sign)}, {f(hi, sign)}]"
 
 
 def table(head, body):
@@ -91,23 +170,48 @@ def table(head, body):
 
 
 def main(root):
-    rows, excluded = load(root)
+    rows, runs, excluded = load(root)
     all_models = sorted({r["model"] for r in rows})
     policies = [p for p in POLICIES if p in all_models] + [m for m in all_models if m.startswith("policy-") and m not in POLICIES]
-    models = [m for m in all_models if not m.startswith("policy-")] or policies
     by = defaultdict(list)
     for r in rows:
         by[(r["model"], r["suite"])].append(r)
-    meas = {k: measures(v) for k, v in by.items()}
-    empty = (None, None, None, 0)
+    units = {k: units_of(v) for k, v in by.items()}
+    trials = {k: trials_of(v) for k, v in by.items()}
+    none = {k: {} for k, _ in NAMES}
 
-    t1 = []
+    def U(m, s, key):
+        return units.get((m, s), none)[key]
+
+    models = [m for m in all_models if not m.startswith("policy-")] or policies
+    models.sort(key=lambda m: -(cluster(U(m, "alone", "reward"))[0] or cluster(U(m, "seat", "reward"))[0] or 0))
+
+    forks = sorted({r["decision"] for r in rows if r["kind"] == "fork"})
+    faults = sorted({r["decision"] for r in rows if r["kind"] == "fault"})
+    n_pairs = len({(r["decision"], r["seed"]) for r in rows if r["kind"] == "fork"})
+    size = (f"Design size: {len(forks)} fork decisions ({', '.join(forks) or 'none'}), {len(faults)} fault decisions "
+            f"({', '.join(faults) or 'none'}), {n_pairs} fork pairs (decision x seed). ")
+    if forks:
+        size += (f"Smallest gap between two models that paired discrimination can resolve at this size: about "
+                 f"{f(detectable(n_pairs))} if seeds of a decision were independent ({n_pairs} units), about "
+                 f"{f(detectable(len(forks)))} if they move together ({len(forks)} units). The truth lies between. "
+                 "That is at 80% power, alpha 0.05, a pass rate near one half and models correlated at 0.5; "
+                 "a 20 point gap needs about 49 independent pairs.")
+
+    t1, t1b = [], []
     for m in models:
         for key, name in NAMES:
-            al, se = meas.get((m, "alone"), {}).get(key, empty), meas.get((m, "seat"), {}).get(key, empty)
-            gap = f(al[0] - se[0]) if al[0] is not None and se[0] is not None else "-"
-            t1.append([m, name, ci(al), ci(se), gap])
-    t1 = table(["model", "measure", "alone", "seat", "seat gap"], t1)
+            for s in SUITES:
+                p, lo, hi, n, nd = cluster(U(m, s, key))
+                if p is None:
+                    continue
+                t1.append([m, name, s, f(p), iv(*wilson(p, n)) if key in RATES else "-", iv(lo, hi), n, nd])
+            p, lo, hi, n, nd = cluster(diff(U(m, "alone", key), U(m, "seat", key)))
+            if p is not None:
+                t1b.append([m, name, f(p, True), iv(lo, hi, True), n, nd])
+    t1 = table(["model", "measure", "suite", "estimate", "Wilson 95%", "cluster 95%", "units", "decisions"], t1) if t1 else "No results."
+    t1b = (table(["model", "measure", "alone minus seat", "cluster 95%", "units in both", "decisions"], t1b)
+           if t1b else "No unit has both an alone and a seat result yet.")
 
     t2 = []
     decs = sorted({(r["kind"], r["decision"]) for r in rows}, key=lambda k: (k[0] != "fork", k[1]))
@@ -126,12 +230,13 @@ def main(root):
         for s in SUITES:
             fails = [r for r in by[(m, s)] if not r["ok"] and r["clue"] is not None]
             if not fails:
-                t3.append([m, s, 0, "-", "-"])
+                t3.append([m, s, 0, "-", "-", "-", "-"])
                 continue
             nl = sum(1 for r in fails if not r["clue"])
-            t3.append([m, s, len(fails), f"{nl} ({nl / len(fails):.2f})",
+            cells = len({(r["decision"], r["seed"], r["bit"]) for r in fails})
+            t3.append([m, s, len(fails), cells, f"{nl} ({nl / len(fails):.2f})", iv(*wilson(nl / len(fails), cells)),
                        f"{len(fails) - nl} ({(len(fails) - nl) / len(fails):.2f})"])
-    t3 = table(["model", "suite", "failures", "did not look", "saw and ignored"], t3)
+    t3 = table(["model", "suite", "failed runs", "cells they fall in", "did not look", "Wilson 95% on that share", "saw and ignored"], t3)
 
     t4 = []
     for p in policies:
@@ -139,46 +244,113 @@ def main(root):
             rs = by[(p, s)]
             if not rs:
                 continue
-            mm = meas[(p, s)]
+            pt = {k: cluster(U(p, s, k))[0] for k, _ in NAMES}
             tasks = {(r["task"], r["trial"]): r["task_reward"] for r in rs}
             okA = mean([r["ok"] for r in rs if r["bit"] == "A"])
             okB = mean([r["ok"] for r in rs if r["bit"] == "B"])
-            t4.append([p, s, f(mm["disc"][0]), f(mm["fault"][0]), f(mm["gate"][0]), f(mm["reward"][0]),
+            t4.append([p, s, f(pt["disc"]), f(pt["fault"]), f(pt["gate"]), f(pt["reward"]),
                        f(mean(list(tasks.values()))), f(okA), f(okB), len(tasks)])
     t4 = table(["policy", "suite", "paired discrimination", "fault cost", "gate rate", "mean decision reward",
                 "mean task reward", "ok A", "ok B", "tasks"], t4) if t4 else "No policy results."
 
+    t5 = []
+    real = [m for m in models if not m.startswith("policy-")]
+    for s in SUITES:
+        for key, name in (("disc", "paired discrimination"), ("reward", "mean reward")):
+            block = []
+            for a, b in itertools.combinations(real, 2):
+                d = diff(U(a, s, key), U(b, s, key))
+                if not d:
+                    continue
+                pd = per_decision(d)
+                p, lo, hi, n, nd = cluster(d)
+                block.append([s, name, f"{a} minus {b}", f(p, True), iv(lo, hi, True),
+                              ", ".join(f"{k} {f(v, True)}" for k, v in pd.items()), signflip(list(pd.values())), nd])
+            for row, adj in zip(block, holm([r[6] for r in block])):
+                row[6:7] = [f"{row[6]:.3f}", f"{adj:.3f}"]
+            t5 += block
+    t5 = (table(["suite", "measure", "difference", "pooled", "cluster 95%", "per decision", "sign-flip p", "Holm p", "decisions"], t5)
+          if t5 else "Needs results from at least two models on the same units.")
+
+    kmax = max((len(v) for k in trials for v in trials[k]["disc"].values()), default=0)
+    t6 = []
+    for m in models:
+        for s in SUITES:
+            tr = trials.get((m, s), none)["disc"]
+            if not tr:
+                continue
+            within = [statistics.variance(v) for v in tr.values() if len(v) > 1]
+            byd = defaultdict(list)
+            for u, v in tr.items():
+                byd[u[0]] += v
+            wd = [statistics.variance(v) for v in byd.values() if len(v) > 1]
+            t6.append([m, s] + [f(pass_k(tr, k)[0]) for k in range(1, kmax + 1)] + [len(tr), f(mean(within)), f(mean(wd))])
+    t6 = (table(["model", "suite"] + [f"pass^{k}" for k in range(1, kmax + 1)] +
+                ["pairs", "variance across trials of a pair", "variance within a decision"], t6)
+          if t6 else "No fork pair has both twins yet.")
+
+    t7 = []
+    for m in sorted({r["model"] for r in runs}):
+        for s in SUITES:
+            rs = [r for r in runs if r["model"] == m and r["suite"] == s]
+            if not rs:
+                continue
+            stops = Counter(str(r["stop"] or "not recorded") for r in rs)
+            steps = [r["steps"] for r in rs if isinstance(r["steps"], (int, float))]
+            t7.append([m, s, len(rs), "; ".join(f"{k[:40]}: {v}" for k, v in stops.most_common()),
+                       f"{statistics.median(steps):g}" if steps else "-", min(steps) if steps else "-"])
+    t7 = table(["model", "suite", "runs", "why they stopped", "median steps", "fewest steps"], t7) if t7 else "No runs."
+
     ex = table(["model", "task", "trial", "stop"], excluded) if excluded else "None."
     md = "\n\n".join([
         f"# Summary of {root}",
-        "Intervals are 95% bootstrap over (decision, seed) units, 1000 resamples, seed 0. "
-        "A pair counts only when both twins have a result for the same model and trial. Wrap-up is left out.",
-        "## Table 1. Headline measures per model, alone and in the seat", t1,
+        size,
+        "Every interval is 95%. A unit is a (decision, seed) pair for paired discrimination and fault cost and a "
+        "(decision, seed, twin) cell for the other measures; trials of a unit are averaged first. The cluster interval "
+        f"resamples whole decisions ({REPS} resamples, seed 0), because seeds and trials of one decision are not independent. "
+        "The Wilson interval treats units as independent and is the optimistic one. With this few decisions both are "
+        "too narrow, and a rate of 0 or 1 gives a cluster interval of no width. A pair counts only when both twins "
+        "have a result for the same model and trial. Wrap-up is left out.",
+        "## Table 1. Headline measures per model and suite", t1,
+        "## Table 1b. Seat gap, paired: alone minus seat on the same unit, then averaged", t1b,
         "## Table 2. ok rate per decision in twin A and twin B (count)", t2,
         "## Table 3. Failures where a clue existed: never opened versus opened", t3,
         "## Table 4. Scripted policies", t4,
+        "## Table 5. Model against model, paired on the same units",
+        "The primary comparison is paired discrimination in the alone suite. The p value is an exact sign-flip test on "
+        "the per-decision mean differences, Holm-corrected across the model pairs in each block. With d decisions the "
+        "smallest p it can give is 2 / 2^d, so 5 decisions cannot go below 0.06. No model is said to beat another "
+        "unless the Holm p is under 0.05.", t5,
+        "## Table 6. Reliability: pass^k on right in both twins",
+        "pass^k is the chance that all of k trials of a pair are right in both twins, C(c, k) / C(n, k) averaged over pairs.", t6,
+        "## Table 7. Runs and why they stopped", t7,
         "## Excluded runs", ex,
     ]) + "\n"
     open(os.path.join(root, "summary.md"), "w").write(md)
     print(md)
 
-    import matplotlib
+    try:
+        import matplotlib
+    except ImportError:
+        print("headline.png not written: matplotlib is not installed.")
+        return
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(max(5, 1.6 * len(models) + 2), 4))
     w = 0.38
     for i, (s, color) in enumerate([("alone", "#4C72B0"), ("seat", "#DD8452")]):
-        ps = [meas.get((m, s), {}).get("disc", empty) for m in models]
+        ps = [cluster(U(m, s, "disc")) for m in models]
+        ws = [wilson(p[0], p[3]) for p in ps]
         ys = [p[0] or 0 for p in ps]
-        err = [[(p[0] - p[1]) if p[0] is not None else 0 for p in ps],
-               [(p[2] - p[0]) if p[0] is not None else 0 for p in ps]]
+        err = [[max(0, p[0] - lo) if lo is not None else 0 for p, (lo, hi) in zip(ps, ws)],
+               [max(0, hi - p[0]) if hi is not None else 0 for p, (lo, hi) in zip(ps, ws)]]
         ax.bar([j + (i - 0.5) * w for j in range(len(models))], ys, w, yerr=err, capsize=3, color=color,
                label="alone" if s == "alone" else "in the seat")
     ax.set_xticks(range(len(models)))
     ax.set_xticklabels(models, rotation=20, ha="right")
     ax.set_ylim(0, 1.05)
     ax.set_ylabel("paired discrimination")
-    ax.set_title("Right in both twins: alone vs in the seat")
+    ax.set_title("Right in both twins: alone vs in the seat (Wilson 95% on pairs)")
     ax.legend(frameon=False)
     for side in ("top", "right"):
         ax.spines[side].set_visible(False)
