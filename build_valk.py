@@ -1,6 +1,6 @@
 """Write the Valkyrie dataset for the v1 tasks of this branch (one Harbor task folder per task spec) and refresh agent_v1/.
 
-python3 build_valk.py        writes datasets/salesmanbench-v1 (72 tasks) and copies the runners into agent_v1/
+python3 build_valk.py        writes datasets/salesmenbench-v1 (72 tasks) and copies the runners into agent_v1/
 
 The builder is the one of the branch tenure-v1.3 (pull request #22), pointed at this branch's engine. The task folder
 holds the engine twice: once for the agent's sandbox and once for the grader, which replays the agent's record."""
@@ -15,7 +15,7 @@ import sys
 import tenure
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "datasets", "salesmanbench-v1")
+OUT = os.path.join(HERE, "datasets", "salesmenbench-v1")
 ENGINE = ["office.py", "kit.py", "tenure.py", "keys.py"]
 CUSTOMERS = ["__init__.py", "live.py", "table.json", "bank.json"]
 IMAGE = "python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3"

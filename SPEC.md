@@ -1,4 +1,4 @@
-# SalesmanBench: spec sheet
+# SalesmenBench: spec sheet
 
 One page to build from. Anyone, person or AI, should be able to pick a work package below and finish it without asking.
 Deadline: submission today, Saturday 5 December, 18:00 ET. Work packages are GitHub issues with the same numbers.

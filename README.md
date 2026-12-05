@@ -4,7 +4,7 @@ git clone https://github.com/justanotherinternetguy/frontier-ai-evals-revenue &&
 ```
 
 
-# SalesmanBench: is the model right in both worlds?
+# SalesmenBench: is the model right in both worlds?
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,
 calendar, files, a clock) for one quarter. Every decision it meets exists in two twin worlds that differ by one fact,
@@ -20,7 +20,7 @@ Each model also gets a reply quality score from a panel of three judge models (0
 95.9, DeepSeek 95.5, GLM 94.9, Haiku 94.9, Sonnet 92.7. It is reported beside the reward; see "Reply quality and
 promptness" below.
 
-The product is named SalesmanBench. The code keeps its working name: `tenure.py`, the `tenure:` prefix of commits and
+The product is named SalesmenBench. The code keeps its working name: `tenure.py`, the `tenure:` prefix of commits and
 the `tenure/` benchmark name on Valkyrie.
 
 ## Headline
@@ -179,8 +179,9 @@ with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy
 call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
 
 The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
-dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmanbench-agent`
-(`agent_v1/`). Two runs show that the path works:
+dataset `tenure/salesmenbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmenbench-agent`
+(`agent_v1/`). Two runs show that the path works. They were made before the rename, under the dataset
+`tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`; the new names are not pushed yet:
 
 - Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
 - Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
@@ -188,10 +189,10 @@ dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`
 
 ```bash
 python3 build_valk.py
-valk dataset push tenure/salesmanbench-v1 datasets/salesmanbench-v1 --tag v1
+valk dataset push tenure/salesmenbench-v1 datasets/salesmenbench-v1 --tag v1
 valk agent push ./agent_v1
-valk run start --agent oracle --dataset tenure/salesmanbench-v1@v1 --provider modal
-valk run start --agent salesmanbench-agent --model <name> --dataset tenure/salesmanbench-v1@v1 --provider modal \
+valk run start --agent oracle --dataset tenure/salesmenbench-v1@v1 --provider modal
+valk run start --agent salesmenbench-agent --model <name> --dataset tenure/salesmenbench-v1@v1 --provider modal \
   -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
 ```
 
@@ -365,7 +366,7 @@ and `python3 audit.py <name>` finds no shortcut.
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
 | `judge/` | The reply quality score from a panel of judge models and promptness by code (`quality.py`, `promptness.py`, results in `judge/x1`), and the reading behind them. Beside the reward, not part of it. |
-| `build_valk.py`, `agent_v1/` | The Valkyrie dataset and agent bundle for the v1 tasks (`tenure/salesmanbench-v1`, `salesmanbench-agent`) |
+| `build_valk.py`, `agent_v1/` | The Valkyrie dataset and agent bundle for the v1 tasks (`tenure/salesmenbench-v1`, `salesmenbench-agent`) |
 | `build_dataset.py`, `agent/`, `valk_setup.sh` | The Valkyrie bundle of the earlier one-day version. Not used by v1. |
 | `NOTES.md`, `FINDINGS.md`, `PLAN.md` | The log, the reading behind the design, the earlier plan |
 | `day1.py`, `quarter.py`, `agents.py`, `quarter_agents.py`, `run.py`, `serve.py`, `desk.py`, `admin.py`, `look.py` | The earlier one-day and checklist versions. Kept as the record of what was tried. Not used by v1. |

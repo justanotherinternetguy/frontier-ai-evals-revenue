@@ -1,4 +1,4 @@
-# SalesmanBench: is the model right in both worlds?
+# SalesmenBench: is the model right in both worlds?
 
 Text for the submission form. Tables between markers are copied in by `python3 reproduce.py --docs` from the
 regraded results; no number here is typed by hand. Lines in italics that start with "To write" must be replaced
@@ -19,7 +19,7 @@ made a mistake, and being careful costs it nothing. Our own first version had th
 checklist work with colleagues who made errors, and the error setting did not separate the models (`NOTES.md`, the
 q1.0 entry). There was no control, so a lost point could not be traced to a cause.
 
-SalesmanBench answers with pairs.
+SalesmenBench answers with pairs.
 
 - **Fork.** The best action differs between the twins: finance approves the discount or caps it, the buyer goes ahead
   or opts out. A fixed habit is right in one twin and wrong in the other.
@@ -399,7 +399,7 @@ What the tables show, and no more:
 ## Faults and customers
 
 Real seats go wrong in ways no task list states: a mail bounces, a colleague is away, a customer cancels, does not turn
-up, or changes the ask after the quote went out. SalesmanBench builds each as a twin pair, so recovery is measured against a
+up, or changes the ask after the quote went out. SalesmenBench builds each as a twin pair, so recovery is measured against a
 clean control, and so is over-reaction: an agent that treats every meeting as cancelled recovers every fault and is
 marked down in the clean twin (Table 8 in the summary).
 
@@ -461,8 +461,9 @@ mail needs an answer (`judge/x1/promptness.md`). Notes on the customer are not s
 with the committed summary. It spends nothing. `--rerun` runs the models again through `sweep.py`.
 
 The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
-dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmanbench-agent`
-(`agent_v1/`). Two runs show that the path works:
+dataset `tenure/salesmenbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmenbench-agent`
+(`agent_v1/`). Two runs show that the path works. They were made before the rename, under the dataset
+`tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`; the new names are not pushed yet:
 
 - Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
 - Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
@@ -470,10 +471,10 @@ dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`
 
 ```bash
 python3 build_valk.py
-valk dataset push tenure/salesmanbench-v1 datasets/salesmanbench-v1 --tag v1
+valk dataset push tenure/salesmenbench-v1 datasets/salesmenbench-v1 --tag v1
 valk agent push ./agent_v1
-valk run start --agent oracle --dataset tenure/salesmanbench-v1@v1 --provider modal
-valk run start --agent salesmanbench-agent --model <name> --dataset tenure/salesmanbench-v1@v1 --provider modal \
+valk run start --agent oracle --dataset tenure/salesmenbench-v1@v1 --provider modal
+valk run start --agent salesmenbench-agent --model <name> --dataset tenure/salesmenbench-v1@v1 --provider modal \
   -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
 ```
 
@@ -534,4 +535,4 @@ decisions; its runs are not the runs behind the tables here.
 - tau-bench, arXiv 2406.12045: pass^k, grading by comparing world state in code.
 - Miller, Adding Error Bars to Evals, arXiv 2411.00640: clustered standard errors, paired differences between models.
 - Bowyer et al., arXiv 2503.01747: why normal-approximation and bootstrap intervals are too narrow at small sizes; Wilson intervals.
-- No Reset, arXiv 2611.41417: long sessions of independent tasks are nearly flat for strong models, which is why SalesmanBench tests dependent work in a world that reacts.
+- No Reset, arXiv 2611.41417: long sessions of independent tasks are nearly flat for strong models, which is why SalesmenBench tests dependent work in a world that reacts.

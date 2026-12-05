@@ -155,3 +155,8 @@ Measure: written here before the first headline run so that nothing is chosen af
 - ran: oracle on all 72 tasks, run `ce7564a2-85ab-4170-b904-b1acaa9608b2`, 72 of 72 finished, score 100%. DeepSeek-V4.1-Flash on two tasks through the organization's Modal endpoint secrets, run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`, 2 of 2, reward 1.0, 30 and 26 actions, replay equal to the record.
 - before that, the guide's one-task check on the existing dataset: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1, 100%.
 - not done: the sweep behind the tables did not go through Valkyrie, and no Claude model ran there (no Anthropic key is stored in Valkyrie).
+
+## 2026-12-05 Rename to SalesmenBench
+
+- the product is now named SalesmenBench in every document, and the Valkyrie names in `build_valk.py` and `agent_v1/contract.yaml` are `salesmenbench-v1` and `salesmenbench-agent`. The working name tenure is unchanged.
+- not done: the dataset and agent are not pushed under the new names. The oracle and DeepSeek runs above stay under `tenure/salesmanbench-v1@v1` and `salesmanbench-agent`.
