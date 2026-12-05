@@ -53,19 +53,6 @@ def setup(b, bit, rng):
                f"Hi,\n\nA quick update so there is no doubt on your side. Legal has the order form for the {sb} seats and we are "
                f"on track to sign by 25 February.\n\nBest,\n{cfo_first} {cfo_last}\nCFO, Brightwell", clue=True)
 
-    won = ["arden", "castell"] + ([] if bit == "A" else ["brightwell"])
-    b.w["booked"] = won
-    lines = "\n".join(f"  {k.capitalize()}: {money(amt[k])}, countersigned" for k in won)
-    b.mail(at(day(3, 27), "15:20"), "finn@calder.test", "Bookings: countersigned this week",
-           f"Hi,\n\nThese came back countersigned and are booked for the quarter. I have set them to Closed Won in the CRM:\n\n{lines}\n\nFinn",
-           tag="booked")
-
-
-def deliver(env, w, m, tag):
-    if tag == "booked":
-        for k in w["booked"]:
-            env.s["crm"][k].update(stage="Closed Won", next_step="Booked")
-
 
 def _moved(close):
     m = re.match(r"(\d{4})-(\d{1,2})", str(close or ""))

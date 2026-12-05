@@ -2,8 +2,11 @@ name: tenure-agent
 install_cmd: sh setup.sh
 run_cmd: >-
   python3 /bundle/tenure-agent/run_agent.py --task "{problem_statement_path}"
-  --task-id "{task_id}" --model "{model}" --effort "{effort}"
+  --task-id "{task_id}" --model "{model}" --effort "{effort}" --trial "{trial}"
 final_output: /app/logs
+install_egress: "*"
+egress_allowlist:
+  - api.anthropic.com
 secrets:
   ANTHROPIC_API_KEY: anthropic-key
 defaults:
@@ -16,6 +19,10 @@ kwargs:
     type: str
     required: false
     default: medium
+  trial:
+    type: str
+    required: false
+    default: "0"
 output_artifacts:
   - {path: record.json, source: /app/logs/record.json}
   - {path: usage.json, source: /app/logs/usage.json, required: false}

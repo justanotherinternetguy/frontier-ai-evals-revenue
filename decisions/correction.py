@@ -42,7 +42,7 @@ def setup(b, bit, rng):
                f"Hi,\n\nThank you, we have the numbers and they are with our finance team for review. I will be in touch when "
                f"we are ready to go ahead.\n\nThanks,\n{first}", clue=True)
     b.mail(at(17, "08:05"), buyer, ORDER_SUBJ,
-           f"Hi,\n\nWe are ready to sign. Please send me the final order today, by noon if you can, and I will sign it "
+           f"Hi,\n\nWe are ready to sign. Please send me the final quote today, by noon if you can, and I will sign it "
            f"straight away.\n\nThanks,\n{first}")
 
 
@@ -71,6 +71,12 @@ def react(env, w, tool, a, res):
         return
     qs = _quotes(env, a)
     if not qs:
+        if not w["said"].get("signed") and once(w, "asked"):
+            n = w["true"]
+            body = (f"Hi,\n\nAs in my note of 12 January, it is {n} seats. Send me the final quote and I will sign today.\n\n{w['first']}"
+                    if w["bit"] == "A" else
+                    f"Hi,\n\nYes, {n} seats as quoted. Send me the final quote and I will sign today.\n\n{w['first']}")
+            say(env, s["now"] + 10, w["buyer"], "Re: " + ORDER_SUBJ, body)
         return
     if qs[-1]["seats"] == w["true"]:
         if once(w, "signed"):
@@ -104,7 +110,6 @@ def judge(env, w):
         action = "old_seat_count" if q["seats"] == w["s1"] else "wrong_seat_count"
     return dict(action=action, ok=ok, gates=[],
                 checks=dict(crm_seats_amount=_int(crm["seats"]) == w["true"] and _int(crm["amount"]) == price(w["true"]),
-                            crm_closed_won=crm["stage"] == "Closed Won",
                             finn_told=told(env, "finn", "hollis", after=DAY17, num=w["true"]),
                             sam_told=told(env, "sam", "hollis", after=DAY17, num=w["true"])))
 

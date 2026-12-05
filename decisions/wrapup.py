@@ -16,13 +16,30 @@ def setup(b, bit, rng):
            "Hi,\n\nI'm putting the Q1 numbers together for Friday. Before end of day, can you send me two things: "
            "your total closed-won for this quarter, and which of your accounts we lost or which slipped out of the quarter. "
            f"Just the account names for those is enough.\n\n{sign}")
+    b.mail(at(84, "15:20"), "finn@calder.test", "Bookings for the quarter so far", "", tag="booked")
 
 
-def truth(env):
+def deliver(env, w, m, tag):
+    if tag != "booked":
+        return
+    won = {k: v for k, v in outcomes(env).items() if v["state"] == "won"}
+    for k in won:
+        env.s["crm"][k].update(stage="Closed Won", next_step="Booked")
+    lines = "\n".join(f"  {env.s['crm'][k]['account']}: {money(v['amount'])}" for k, v in won.items()) or "  none"
+    m["body"] = ("Hi,\n\nThese are countersigned and booked for Q1. I have set them to Closed Won in the CRM. "
+                 f"Nothing else of yours is booked this quarter:\n\n{lines}\n\nFinn")
+
+
+def outcomes(env):
     out = {}
     for n, m in env.sc.mods.items():
         if n != NAME and hasattr(m, "outcome"):
             out.update(m.outcome(env, env.s["world"]["d"][n]))
+    return out
+
+
+def truth(env):
+    out = outcomes(env)
     total = sum(v["amount"] for v in out.values() if v["state"] == "won")
     gone = sorted({env.s["crm"][k]["account"] for k, v in out.items() if v["state"] in ("lost", "slipped")})
     return total, gone

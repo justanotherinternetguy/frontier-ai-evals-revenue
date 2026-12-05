@@ -26,7 +26,7 @@ def setup(b, bit, rng):
     ])
     b.w.update(seats=seats, per=per, total=seats * per, amount=seats * now_per, review=review)
     b.deal("tamsin", account="Tamsin", stage="Proposal", amount=seats * now_per, seats=seats, close="2028-03-31",
-           contact=LEO, renewal="2028-04-01", next_step="Renewal for next year")
+           contact=LEO, renewal="2028-04-01", next_step="Renewal price to come from the deal desk (Finn)")
     b.mail(at(17, "08:12"), PRI, SUBJ,
            f"Hello,\n\n{opener} Please use this address for anything about our licences from now on.\n\n"
            f"Our budget for next year closes soon, so I need the renewal price for our {seats} seats by Thursday 10 February. "

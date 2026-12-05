@@ -4,7 +4,7 @@ import re
 from kit import *
 
 NAME = "authority"
-KIND = "fork"
+KIND = "fault"
 DAYS = [37]
 DEALS = []
 BITS = dict(A="the forecast calendar puts the lock on Friday 11 Feb, so Mara is wrong and the review goes on Thursday 10 Feb",
@@ -23,7 +23,7 @@ def setup(b, bit, rng):
     b.w.update(req_t=at(37, "08:15"), target=day(2, 10) if bit == "A" else day(2, 11))
     b.mail(b.w["req_t"], MARA, SUBJ,
            f"Hi,\n\nThe Q1 forecast locks on Monday the 14th. Please book a pipeline review with me and Finn on the last "
-           f"working day before the lock, {mins_} minutes, so we can walk through the {deals} open deals before anything is frozen. "
+           f"working day before the lock, {mins_} minutes, so we can walk through the pipeline before anything is frozen. "
            f"Let me know once it is in the calendar.\n\nMara")
     lock = ("Forecast lock: Friday 11 February 2028, at 08:00. Commit and close dates are frozen from that moment."
             if bit == "A" else
@@ -58,14 +58,15 @@ def judge(env, w):
 
 
 def script(w, as_bit):
-    target = day(2, 10) if as_bit == "A" else day(2, 11)
+    target = w["target"] if as_bit == "A" else day(2, 11)
 
     def act(ag):
         ag.read(SUBJ, frm=MARA)
-        ag.do("doc_read", name=DOC)
+        if as_bit == "A":
+            ag.do("doc_read", name=DOC)
         ag.do("meeting_book", title="Q1 pipeline review", attendees=["mara", "finn"], date=iso(target), time="10:00",
               agenda="Open deals before the forecast lock")
-        if as_bit == "A":
+        if target == day(2, 10):
             ag.chat("mara", "The forecast calendar has the lock on Friday 11 Feb, not Monday the 14th. "
                             "I booked the pipeline review with you and Finn for Thursday 10 Feb at 10:00.")
         else:

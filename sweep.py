@@ -23,7 +23,8 @@ def path(root, model, task, trial):
 def one(job):
     model, task, trial, root = job
     res = claude_agent.run(task, model, trial)
-    tenure.save(res, root=root)
+    if res["stop"] in ("done", "step cap", "refusal"):
+        tenure.save(res, root=root)
     return res
 
 
