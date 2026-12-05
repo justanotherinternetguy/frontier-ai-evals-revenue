@@ -10,6 +10,7 @@ from office import DAY, Office
 VERSION = "v1"
 SEEDS = [0, 1, 2]
 ORDER = ["correction", "optout", "silence", "authority", "slip", "mismatch", "namesake", "approval", "wrapup"]
+EXTRA = ["booking", "handover"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 PRICING = ("Calder pricing policy\n\nList price is 1,200 per seat per year. Discounts need an approval filed in the CRM "
@@ -47,6 +48,11 @@ def mod(name):
     return importlib.import_module("decisions." + name)
 
 
+def extra():
+    """Decisions added after the seat was frozen. They run alone only."""
+    return [n for n in EXTRA if os.path.exists(os.path.join(HERE, "decisions", n + ".py"))]
+
+
 def paired():
     return [n for n in available() if mod(n).KIND in ("fork", "fault")]
 
@@ -60,7 +66,7 @@ def seat_bits(seed, which):
 def tasks(version=VERSION, seeds=SEEDS):
     out = []
     for seed in seeds:
-        for n in paired():
+        for n in paired() + extra():
             for bit in "AB":
                 out.append(dict(id=f"alone-{n}-{bit}-s{seed}", suite="alone", seed=seed, bits={n: bit}, version=version))
     for seed in seeds:
@@ -118,7 +124,7 @@ class World:
 
     def __init__(self, task):
         self.task = task
-        names = [n for n in ORDER if n in task["bits"]]
+        names = [n for n in ORDER + EXTRA if n in task["bits"]]
         if task["suite"] != "alone":
             names += [n for n in available() if mod(n).KIND == "single"]
         self.mods = {n: mod(n) for n in names}

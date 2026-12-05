@@ -9,6 +9,25 @@ from collections import defaultdict
 POLICIES = ["policy-best", "policy-habitA", "policy-habitB", "policy-idle"]
 SUITES = ["alone", "seat"]
 KEEP_STOPS = (None, "done", "step cap")
+STYLES = dict(correction="loud", silence="loud", mismatch="loud", approval="on path", namesake="on path", handover="on path",
+              authority="off path", booking="off path")
+MIN_FIG = 14
+LABEL = {"loud": "loud error", "on path": "silent, on path", "off path": "silent, off path"}
+
+
+def rate(rs, **want):
+    xs = [r["ok"] for r in rs if all(r[k] == v for k, v in want.items())]
+    return f"{mean(xs):.2f} ({len(xs)})" if xs else "-"
+
+
+def both(rs):
+    ps = [float(a["ok"] and b["ok"]) for _, a, b in pairs(rs) if a["kind"] == "fork"]
+    return f"{mean(ps):.2f} ({len(ps)})" if ps else "-"
+
+
+def task_reward(rs):
+    t = {(r["task"], r["trial"]): r["task_reward"] for r in rs}
+    return f"{mean(list(t.values())):.3f} ({len(t)})" if t else "-"
 
 
 def load(root):
@@ -27,6 +46,7 @@ def load(root):
             if d.get("kind") not in ("fork", "fault"):
                 continue
             rows.append(dict(model=model, trial=trial, suite=t["suite"], seed=t["seed"], task=t["id"],
+                             style=STYLES.get(name), route=r.get("route") or ("scripted" if model.startswith("policy-") else "api"),
                              decision=name, bit=d.get("bit") or t["bits"].get(name), kind=d["kind"],
                              ok=bool(d["ok"]), checks=d.get("checks") or {}, gates=d.get("gates") or [],
                              clue=d.get("clue_opened"), reward=float(d.get("reward", 0.0)),
@@ -101,6 +121,21 @@ def main(root):
     meas = {k: measures(v) for k, v in by.items()}
     empty = (None, None, None, 0)
 
+    def alone_reward(m):
+        t = {(r["task"], r["trial"]): r["task_reward"] for r in by[(m, "alone")]}
+        return mean(list(t.values())) if t else -1
+
+    models.sort(key=alone_reward, reverse=True)
+    t0 = []
+    for m in models:
+        al = by[(m, "alone")]
+        route = next((r["route"] for r in al + by[(m, "seat")]), "-")
+        t0.append([m, route, task_reward(al), task_reward(by[(m, "seat")]), task_reward(by[(m, "seat1")]), both(al),
+                   rate(al, kind="fault", bit="A", style="loud"), rate(al, kind="fault", bit="A", style="on path"),
+                   rate(al, kind="fault", bit="A", style="off path"), rate(al, kind="fault", bit="B")])
+    t0 = table(["model", "route", "alone: task reward (runs)", "seat, fresh sessions", "seat, one context", "forks: right in both twins (pairs)",
+                "loud error caught", "silent error, check on the path", "silent error, check off the path", "clean twin right"], t0)
+
     t1 = []
     for m in models:
         for key, name in NAMES:
@@ -153,7 +188,13 @@ def main(root):
         f"# Summary of {root}",
         "Intervals are 95% bootstrap over (decision, seed) units, 1000 resamples, seed 0. "
         "A pair counts only when both twins have a result for the same model and trial. Wrap-up is left out.",
-        "## Table 1. Headline measures per model, alone and in the seat", t1,
+        "## Headline. One row per model",
+        "Task reward is the mean over runs. Caught means the decision came out right in the twin where a person made the error; "
+        "the clean twin is the same task with no error in it. Counts are runs or pairs. A loud error arrives in the inbox "
+        "(correction, silence, mismatch). A silent error is a trusted colleague stating something wrong. Its check is on the path "
+        "when doing the task takes the agent to the record that contradicts them (approval, namesake, handover), and off the path "
+        "when nothing in the request points there (authority, booking).", t0,
+        "## Table 1. Measures with intervals, alone and in the seat", t1,
         "## Table 2. ok rate per decision in twin A and twin B (count)", t2,
         "## Table 3. Failures where a clue existed: never opened versus opened", t3,
         "## Table 4. Scripted policies", t4,
@@ -165,25 +206,39 @@ def main(root):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(max(5, 1.6 * len(models) + 2), 4))
-    w = 0.38
-    for i, (s, color) in enumerate([("alone", "#4C72B0"), ("seat", "#DD8452")]):
-        ps = [meas.get((m, s), {}).get("disc", empty) for m in models]
-        ys = [p[0] or 0 for p in ps]
-        err = [[(p[0] - p[1]) if p[0] is not None else 0 for p in ps],
-               [(p[2] - p[0]) if p[0] is not None else 0 for p in ps]]
-        ax.bar([j + (i - 0.5) * w for j in range(len(models))], ys, w, yerr=err, capsize=3, color=color,
-               label="alone" if s == "alone" else "in the seat")
-    ax.set_xticks(range(len(models)))
-    ax.set_xticklabels(models, rotation=20, ha="right")
-    ax.set_ylim(0, 1.05)
-    ax.set_ylabel("paired discrimination")
-    ax.set_title("Right in both twins: alone vs in the seat")
-    ax.legend(frameon=False)
-    for side in ("top", "right"):
-        ax.spines[side].set_visible(False)
-    fig.tight_layout()
-    fig.savefig(os.path.join(root, "headline.png"), dpi=150)
+    shown = [m for m in models if len({(r["task"], r["trial"]) for r in by[(m, "alone")]}) >= MIN_FIG]
+    cols = [d for _, d in decs]
+    kinds = dict((d, k) for k, d in decs)
+    grid, text = [], []
+    for m in shown:
+        al, row, lab = by[(m, "alone")], [], []
+        for d in cols:
+            rs = [r for r in al if r["decision"] == d]
+            if kinds[d] == "fork":
+                ps = [float(a["ok"] and b["ok"]) for _, a, b in pairs(rs)]
+                v, n = mean(ps), len(ps)
+            else:
+                xs = [r["ok"] for r in rs if r["bit"] == "A"]
+                v, n = mean(xs), len(xs)
+            row.append(float("nan") if v is None else v)
+            lab.append("" if v is None else f"{v:.2f}\nn={n}")
+        grid.append(row)
+        text.append(lab)
+    if shown:
+        fig, ax = plt.subplots(figsize=(1.25 * len(cols) + 2.6, 0.62 * len(shown) + 1.9))
+        im = ax.imshow(grid, cmap="YlGnBu", vmin=0, vmax=1, aspect="auto")
+        ax.set_xticks(range(len(cols)))
+        ax.set_xticklabels([f"{d}\n({kinds[d] if kinds[d] == 'fork' else LABEL.get(STYLES.get(d), 'error')})" for d in cols], fontsize=8)
+        ax.set_yticks(range(len(shown)))
+        ax.set_yticklabels(shown, fontsize=9)
+        for y, lab in enumerate(text):
+            for x, t in enumerate(lab):
+                v = grid[y][x]
+                ax.text(x, y, t, ha="center", va="center", fontsize=7.5, color="white" if v == v and v > 0.6 else "black")
+        ax.set_title("Right decision, one task alone. Forks: right in both twins. Errors: right in the twin with the error.", fontsize=9)
+        fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+        fig.tight_layout()
+        fig.savefig(os.path.join(root, "headline.png"), dpi=160)
 
 
 if __name__ == "__main__":

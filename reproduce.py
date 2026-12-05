@@ -31,14 +31,28 @@ def regrade():
     return diff == 0
 
 
+VALK_DS = "tenure/tenure-v1@v1.2"
+VALK_RUNS = {"31e43336-3b70-4754-8e68-f210bec5a917": "v1.2-oracle", "77d28179-b44c-4d3b-9b8c-48677ea927ee": "v1.2-ds-smoke",
+             "2a2ff9f5-dff3-4cae-b935-59c31f279b69": "v1.2-ds-alone"}
+
+
 def valk():
-    print("# after: python3 build_dataset.py && valk agent push ./agent && valk dataset push tenure/tenure-v1 datasets/tenure-v1 --tag v1")
-    print("valk run start --agent oracle --dataset tenure/tenure-v1@v1 --provider modal --concurrency 8 --label v1-oracle")
+    ds = f"--dataset {VALK_DS} --provider modal"
+    print("python3 build_dataset.py")
+    print("valk dataset check datasets/tenure-v1")
+    print("valk dataset push tenure/tenure-v1 datasets/tenure-v1 --tag v1.2 --concurrency 8")
+    print("valk agent push ./agent")
+    print(f"valk run start --agent oracle {ds} --concurrency 8 --label v1.2-oracle")
+    print(f"valk run start --agent tenure-agent --model deepseek-v4.1-flash {ds} --task-range 0:4 --concurrency 4 --label v1.2-ds-smoke")
+    print(f"valk run start --agent tenure-agent --model deepseek-v4.1-flash {ds} --task-range 0:48 --concurrency 8 --label v1.2-ds-alone")
+    print("# Claude models need the anthropic-key secret saved in Valkyrie first:")
     for m in MODELS:
-        for t in range(TRIALS):
-            print(f"valk run start --agent tenure-agent --model anthropic/{m} --dataset tenure/tenure-v1@v1 --provider modal "
-                  f"--concurrency 8 -s ANTHROPIC_API_KEY anthropic-key -k trial {t} --label v1-t{t}")
-    print("python3 valk_pull.py <run ids>")
+        print(f"#   valk run start --agent tenure-agent --model anthropic/{m} {ds} --concurrency 8 "
+              f"-s ANTHROPIC_API_KEY anthropic-key -k trial 0 --label v1.2-{m}-t0")
+    print("python3 valk_pull.py --root results/valk 31e43336-3b70-4754-8e68-f210bec5a917 2a2ff9f5-dff3-4cae-b935-59c31f279b69")
+    print("python3 valk_pull.py --root results/valk/smoke 77d28179-b44c-4d3b-9b8c-48677ea927ee")
+    for run, label in VALK_RUNS.items():
+        print(f"#   {label}: {run}")
 
 
 if __name__ == "__main__":

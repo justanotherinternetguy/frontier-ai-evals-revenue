@@ -91,7 +91,7 @@ def seat(write):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     write = "--write" in sys.argv
-    names = args or T.paired() + ["seat"]
+    names = args or T.paired() + T.extra() + ["seat"]
     good = True
     for n in names:
         good &= seat(write) if n == "seat" else decision(n, write)

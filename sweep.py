@@ -7,6 +7,7 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import claude_agent
+import codex_agent
 import openai_agent
 import tenure
 
@@ -25,7 +26,13 @@ def path(root, model, task, trial):
 
 def one(job):
     model, task, trial, root = job
-    res = openai_agent.run(task, model, trial, api_model=API[model]) if model in API else claude_agent.run(task, model, trial)
+    api = API.get(model, "")
+    if api.startswith("codex:"):
+        res = codex_agent.run(task, model, trial, api_model=api[6:], keep="out/codex")
+    elif api:
+        res = openai_agent.run(task, model, trial, api_model=api)
+    else:
+        res = claude_agent.run(task, model, trial)
     if res["stop"] in ("done", "step cap", "refusal"):
         tenure.save(res, root=root)
     return res
@@ -33,7 +40,7 @@ def one(job):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--models", required=True, help="comma separated model ids; label=api_id sends that one to an OpenAI-compatible endpoint")
+    p.add_argument("--models", required=True, help="comma separated model ids; label=api_id sends that one to an OpenAI-compatible endpoint, label=codex:model to the Codex CLI")
     p.add_argument("--suite", choices=["alone", "seat", "seat1", "all"], default="all")
     p.add_argument("--trials", type=int, default=3)
     p.add_argument("--workers", type=int, default=8)

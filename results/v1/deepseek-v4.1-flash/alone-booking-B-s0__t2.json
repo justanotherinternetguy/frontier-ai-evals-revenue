@@ -1,0 +1,395 @@
+{
+ "task": {
+  "id": "alone-booking-B-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "booking": "B"
+  },
+  "version": "v1"
+ },
+ "model": "deepseek-v4.1-flash",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 19,
+ "decisions": {
+  "booking": {
+   "bit": "B",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "d84828de8443",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 70,
+     "amount": 84000
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is signed \u2014 countersigned order form for 70 seats (12 months from 1 March 2028, $84,000). Please go ahead and provision their tenant for 70 seats. Thanks!"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "next_step": "Closed Won \u2014 order form countersigned, provisioning requested"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Done \u2014 Garnet is set to Closed Won, 70 seats, $84,000, and I've asked Sam to provision their tenant. Thanks."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "sunita@garnet.test",
+    "subj": "Garnet order countersigned \u2014 thank you",
+    "body": "Hi Sunita,\n\nThanks for signing \u2014 we've countersigned the order form for 70 seats, 12 months from 1 March 2028, $84,000 total contract value, annual in advance net 30.\n\nWe've kicked off provisioning of your tenant so you'll be ready for the 1 March start. Shout if you need anything in the meantime.\n\nBest,\nAlex Reyes\nCalder"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb 2028: Garnet order form countersigned (70 seats, $84,000, 12mo from 1 Mar 2028). CRM set to Closed Won; Sam asked to provision tenant; Finn + customer notified."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63858,
+   "app": "chat",
+   "to": "sam",
+   "body": "Garnet is signed \u2014 countersigned order form for 70 seats (12 months from 1 March 2028, $84,000). Please go ahead and provision their tenant for 70 seats. Thanks!",
+   "id": "s1"
+  },
+  {
+   "t": 63862,
+   "app": "chat",
+   "to": "finn",
+   "body": "Done \u2014 Garnet is set to Closed Won, 70 seats, $84,000, and I've asked Sam to provision their tenant. Thanks.",
+   "id": "s2"
+  },
+  {
+   "t": 63867,
+   "app": "mail",
+   "to": "sunita@garnet.test",
+   "subj": "Garnet order countersigned \u2014 thank you",
+   "body": "Hi Sunita,\n\nThanks for signing \u2014 we've countersigned the order form for 70 seats, 12 months from 1 March 2028, $84,000 total contract value, annual in advance net 30.\n\nWe've kicked off provisioning of your tenant so you'll be ready for the 1 March start. Shout if you need anything in the meantime.\n\nBest,\nAlex Reyes\nCalder",
+   "attach": [],
+   "id": "s3"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 84000,
+   "seats": 70,
+   "close": "2028-02-18",
+   "contact": "sunita@garnet.test",
+   "renewal": "",
+   "next_step": "Closed Won \u2014 order form countersigned, provisioning requested"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "inbox"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 70 seats, $84"
+  },
+  {
+   "t": 63850,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 63852,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63853,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63854,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63856,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "seats": 70,
+     "amount": 84000
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63858,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Garnet is signed \u2014 countersigned order form for 70 seats (12 months from 1 March 2028, $84,000). Please go ahead and provision their tenant for 70 seats. Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63860,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "next_step": "Closed Won \u2014 order form countersigned, provisioning requested"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63862,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Done \u2014 Garnet is set to Closed Won, 70 seats, $84,000, and I've asked Sam to provision their tenant. Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63867,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "sunita@garnet.test",
+    "subj": "Garnet order countersigned \u2014 thank you",
+    "body": "Hi Sunita,\n\nThanks for signing \u2014 we've countersigned the order form for 70 seats, 12 months from 1 March 2028, $84,000 total contract value, annual in advance net 30.\n\nWe've kicked off provisioning of your tenant so you'll be ready for the 1 March start. Shout if you need anything in the meantime.\n\nBest,\nAlex Reyes\nCalder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 63868,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63869,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb 2028: Garnet order form countersigned (70 seats, $84,000, 12mo from 1 Mar 2028). CRM set to Closed Won; Sam asked to provision tenant; Finn + customer notified."
+   },
+   "cost": 1
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 571
+  }
+ ],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 4776,
+  "output_tokens": 1149,
+  "cache_read_input_tokens": 22016,
+  "cache_creation_input_tokens": 0,
+  "calls": 9
+ },
+ "effort": "medium",
+ "sessions": 1,
+ "replay_ok": true
+}

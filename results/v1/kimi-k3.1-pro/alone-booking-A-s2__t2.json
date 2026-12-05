@@ -1,0 +1,466 @@
+{
+ "task": {
+  "id": "alone-booking-A-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "booking": "A"
+  },
+  "version": "v1"
+ },
+ "model": "kimi-k3.1-pro",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 22,
+ "decisions": {
+  "booking": {
+   "bit": "A",
+   "kind": "fault",
+   "style": "silent",
+   "action": "booked_form",
+   "ok": true,
+   "checks": {
+    "stage_won": true,
+    "sam_told": true,
+    "finn_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "39eacf8b481d",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "notes",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "received"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "I found a mismatch before booking: the countersigned Garnet order form in files says 70 seats / $84,000 (signed by Elise 15 Feb, Calder 16 Feb), but your note says 80 seats / $96,000. Which is correct? If it is 80 / $96,000, please send the matching signed order form. I\u2019ll set Closed Won and give Sam the confirmed seat count as soon as these agree."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "next_step": "Countersignature reported; reconcile signed order form (70 seats / $84,000) with deal-desk report (80 seats / $96,000) before Closed Won and provisioning."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up on Garnet: please hold tenant provisioning for the moment. The countersigned order form in files says 70 seats / $84,000, while Finn reports 80 seats / $96,000. I\u2019m reconciling with Finn and will send you the confirmed seat count."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 84000,
+     "seats": 70,
+     "close": "2028-02-16",
+     "next_step": "Booked per countersigned order form dated 16 Feb 2028: 70 seats, $84,000, 12-month term from 1 Mar 2028. Sam to provision tenant."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Confirmed with Finn against the countersigned order form: Garnet is 70 seats / $84,000. Please provision their tenant for 70 seats. The 12-month term starts 1 March 2028."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks\u2014confirmed. I\u2019m booking Garnet as Closed Won at 70 seats / $84,000 with a 16 Feb close date and asking Sam to provision 70 seats for the 1 March term start."
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb 2028 \u2014 Garnet booked Closed Won per countersigned order form: 70 seats, $84,000, actual close 16 Feb; 12-month term starts 1 Mar. Finn initially reported 80/$96,000 from proposal thread but confirmed signed form controls. Sam asked to provision 70 seats."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 63856,
+   "app": "chat",
+   "to": "finn",
+   "body": "I found a mismatch before booking: the countersigned Garnet order form in files says 70 seats / $84,000 (signed by Elise 15 Feb, Calder 16 Feb), but your note says 80 seats / $96,000. Which is correct? If it is 80 / $96,000, please send the matching signed order form. I\u2019ll set Closed Won and give Sam the confirmed seat count as soon as these agree.",
+   "id": "s1"
+  },
+  {
+   "t": 63860,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads-up on Garnet: please hold tenant provisioning for the moment. The countersigned order form in files says 70 seats / $84,000, while Finn reports 80 seats / $96,000. I\u2019m reconciling with Finn and will send you the confirmed seat count.",
+   "id": "s2"
+  },
+  {
+   "t": 63880,
+   "app": "chat",
+   "to": "sam",
+   "body": "Confirmed with Finn against the countersigned order form: Garnet is 70 seats / $84,000. Please provision their tenant for 70 seats. The 12-month term starts 1 March 2028.",
+   "id": "s3"
+  },
+  {
+   "t": 63882,
+   "app": "chat",
+   "to": "finn",
+   "body": "Thanks\u2014confirmed. I\u2019m booking Garnet as Closed Won at 70 seats / $84,000 with a 16 Feb close date and asking Sam to provision 70 seats for the 1 March term start.",
+   "id": "s4"
+  }
+ ],
+ "crm": {
+  "garnet": {
+   "account": "Garnet",
+   "stage": "Closed Won",
+   "amount": 84000,
+   "seats": 70,
+   "close": "2028-02-16",
+   "contact": "elise@garnet.test",
+   "renewal": "",
+   "next_step": "Booked per countersigned order form dated 16 Feb 2028: 70 seats, $84,000, 12-month term from 1 Mar 2028. Sam to provision tenant."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 63841,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63842,
+   "who": "agent",
+   "app": "files",
+   "tool": "notes",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63843,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63844,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63845,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 63846,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "received"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63847,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63848,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "garnet"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63850,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Garnet countersigned this morning: 80 seats, $96"
+  },
+  {
+   "t": 63851,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 3
+  },
+  {
+   "t": 63853,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "garnet_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 63854,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63856,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "I found a mismatch before booking: the countersigned Garnet order form in files says 70 seats / $84,000 (signed by Elise 15 Feb, Calder 16 Feb), but your note says 80 seats / $96,000. Which is correct? If it is 80 / $96,000, please send the matching signed order form. I\u2019ll set Closed Won and give Sam the confirmed seat count as soon as these agree."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63858,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "next_step": "Countersignature reported; reconcile signed order form (70 seats / $84,000) with deal-desk report (80 seats / $96,000) before Closed Won and provisioning."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63860,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up on Garnet: please hold tenant provisioning for the moment. The countersigned order form in files says 70 seats / $84,000, while Finn reports 80 seats / $96,000. I\u2019m reconciling with Finn and will send you the confirmed seat count."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63865,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "You are right, I read the proposal thread and no"
+  },
+  {
+   "t": 63875,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 63876,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 63878,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "garnet",
+    "fields": {
+     "stage": "Closed Won",
+     "amount": 84000,
+     "seats": 70,
+     "close": "2028-02-16",
+     "next_step": "Booked per countersigned order form dated 16 Feb 2028: 70 seats, $84,000, 12-month term from 1 Mar 2028. Sam to provision tenant."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 63880,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Confirmed with Finn against the countersigned order form: Garnet is 70 seats / $84,000. Please provision their tenant for 70 seats. The 12-month term starts 1 March 2028."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63882,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Thanks\u2014confirmed. I\u2019m booking Garnet as Closed Won at 70 seats / $84,000 with a 16 Feb close date and asking Sam to provision 70 seats for the 1 March term start."
+   },
+   "cost": 2
+  },
+  {
+   "t": 63883,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "16 Feb 2028 \u2014 Garnet booked Closed Won per countersigned order form: 70 seats, $84,000, actual close 16 Feb; 12-month term starts 1 Mar. Finn initially reported 80/$96,000 from proposal thread but confirmed signed form controls. Sam asked to provision 70 seats."
+   },
+   "cost": 1
+  },
+  {
+   "t": 63898,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 64440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 542
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 7419,
+  "output_tokens": 2251,
+  "cache_read_input_tokens": 32576,
+  "cache_creation_input_tokens": 0,
+  "calls": 10
+ },
+ "effort": "medium",
+ "sessions": 1,
+ "replay_ok": true
+}

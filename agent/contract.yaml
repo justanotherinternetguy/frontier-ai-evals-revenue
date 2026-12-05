@@ -7,13 +7,19 @@ final_output: /app/logs
 install_egress: "*"
 egress_allowlist:
   - api.anthropic.com
+  - "*.modal.direct"
+  - "*.modal.run"
 secrets:
-  ANTHROPIC_API_KEY: anthropic-key
+  TENURE_BASE_URL: modal-model-url
+  TENURE_AUTH_TOKEN: modal-model-key
+  TENURE_API_MODEL: modal-model-name
 defaults:
   model:
     type: str
     required: true
-    description: Claude model id, for example anthropic/claude-haiku-5-5
+    description: >-
+      Claude model id such as anthropic/claude-haiku-5-5 (add -s ANTHROPIC_API_KEY anthropic-key), or a label such as
+      deepseek-v4.1-flash for the Anthropic-compatible endpoint in the TENURE_* secrets
 kwargs:
   effort:
     type: str

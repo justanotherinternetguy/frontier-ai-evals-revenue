@@ -1,4 +1,4 @@
-"""Valkyrie entry point: run one Claude model on the task in this sandbox and leave the record for the grader."""
+"""Valkyrie entry point: run one model on the task in this sandbox and leave the record for the grader."""
 import argparse
 import json
 import os
@@ -25,6 +25,10 @@ effort = given(a.effort, "medium")
 trial = int(given(a.trial, "0"))
 os.environ["EFFORT"] = effort
 model = a.model.split("/")[-1]
+if model.startswith("claude-") or not os.environ.get("TENURE_BASE_URL"):
+    # the contract maps the TENURE_* secrets by default, so a Claude run must not be routed to that endpoint
+    for k in ("TENURE_BASE_URL", "TENURE_AUTH_TOKEN", "TENURE_API_MODEL"):
+        os.environ.pop(k, None)
 
 import claude_agent  # noqa: E402
 
