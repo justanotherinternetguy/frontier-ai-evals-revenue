@@ -231,6 +231,18 @@ def build(ra, rb, name, show_all):
         kb = [e for e in eb if e[0] == k]
         stamp = hhmm(k) if timed else str(k)
         rows.append(f"<div class=t>{stamp}</div><div class=c>{cell(ka, sa, wb, wla, wlb)}</div><div class=c>{cell(kb, sb, wa, wlb, wla)}</div>")
+    # a clue that is a document sits in the files from the start: show it in both twins, read or not
+    docrows = []
+    for dn in sorted(set(wla["docs"]) | set(wlb["docs"])) if wla else []:
+        da, db = wla["docs"].get(dn) or {}, wlb["docs"].get(dn) or {}
+        if name not in (da.get("clue"), db.get("clue")):
+            continue
+        diff = da.get("text") != db.get("text")
+        tags = ("<span class=only>differs between the twins</span>" if diff else "") + "<span class=only>the clue</span>"
+        cells = "".join(f"<div class=c><div class='world{' unique' if diff else ''}'>document {esc(dn)}{tags}"
+                        f"<div class=wbody>{esc(d['text'])}</div></div></div>" if d else "<div class=c></div>" for d in (da, db))
+        docrows.append(f"<div class=t>files</div>{cells}")
+    rows = docrows + rows
     kind = va.get("kind") or vb.get("kind") or ""
     task_a = (ra.get("task") or {}).get("id", "")
     task_b = (rb.get("task") or {}).get("id", "")
