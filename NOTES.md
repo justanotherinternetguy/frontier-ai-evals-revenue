@@ -12,3 +12,5 @@ Measure: for now a reading result. A claim counts only if it points at a line of
 - scouts: three reports in (long-horizon benchmarks, memory evaluations, rigor and simulated humans). Mostly abstract pages, several items snippet only. Marked in `FINDINGS.md`.
 - changed my mind: the split-session test I suggested earlier is the independent-task version No Reset already ran. The open question is dependent tasks.
 - now: gap and design written in `FINDINGS.md`. Nothing run. Next: build one four-step dependent chain on RevBench's CRM and message service, three entry arms, three runs, two models.
+- design: worked out in `PLAN.md`. Chain of six dependent steps per account, six dependency kinds with coded checks, typed actions move world state, people are a fixed fact layer with a generated voice, five entry arms, outcome and on-track scoring, sampled traps, oracle per chain type. RevBench has no licence file, so its mechanisms get reimplemented.
+- now: nothing built or run. Blocked on three decisions in `PLAN.md` (who it is for, where it lives, models and keys). Step 1 is one chain type by hand with scripted people.
