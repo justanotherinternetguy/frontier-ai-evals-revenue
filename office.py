@@ -1,6 +1,7 @@
 import copy
 import hashlib
 import heapq
+import inspect
 import json
 
 START, END = 8 * 60, 18 * 60
@@ -96,9 +97,10 @@ class Office:
             cost, err = 1, f"Unknown tool {tool!r}."
         else:
             try:
+                inspect.signature(getattr(self, "t_" + tool)).bind(**args)
                 cost = self._cost(tool, args)
             except Exception as e:
-                cost, err = 1, f"Bad arguments: {e}"
+                cost, err = 1, f"Bad arguments: {e}. Expected: {json.dumps(TOOLS[tool]['args'])}"
         if s["now"] + cost > END:
             s["now"] = END
             self._deliver()

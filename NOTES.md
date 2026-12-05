@@ -16,3 +16,15 @@ Measure: for now a reading result. A claim counts only if it points at a line of
 - now: nothing built or run. Blocked on three decisions in `PLAN.md` (who it is for, where it lives, models and keys). Step 1 is one chain type by hand with scripted people.
 - changed: the plan is now a simulated office on a clock (mail, chat, CRM, calendar as tool services, time as the scarce resource, load dial, coded reward, retro desktop as the human view). Usable for testing and for training. Details and reasons in `PLAN.md` under Changed.
 - now: nothing built or run. Step 1 is a day that runs: kernel, four apps, one scripted day, oracle, do nothing and inbox-order agents.
+
+## 2026-12-05 Does a day that runs measure prioritising
+
+Question: with the same knowledge, does handling order change the score, and does the world replay exactly.
+Measure: reward ledger total out of 112, from coded rules in `day1.py` written before the first run. Run: `python3 run.py`, 10 seeds, loads 0 1 2 4 6.
+
+- built: kernel and apps (`office.py`), one scripted day (`day1.py`), three scripted agents (`agents.py`). State is plain JSON data, not SQLite. Lives on branch `tenure` in a worktree.
+- result: priority agent 112.0 at every load. Do nothing 0. Inbox order 112.0 at loads 0, 1, 2, then 109.5 [87, 112] at load 4 and 85.0 [77, 87] at load 6. The loss is the late Pellman countersign (25 points, 0.0 at load 6) and part of the SOC 2 deadline.
+- result: same seed reruns to the same digest, replaying the action list matches, and restoring from a JSON snapshot at the midpoint matches (seed 3, load 4, both agents).
+- reading: the day is too light. Real work is about 90 minutes of 600, so order only matters once junk overloads the day. Prioritising is measured at loads 4 and 6 and not below. Next scenario needs real work of unequal value that does not all fit.
+- built: local HTTP server, command-line client and operator tool (`serve.py`, `desk.py`, `admin.py`), and an adapter for OpenAI-compatible endpoints (`llm_agent.py`). The adapter loop was checked with a stand-in model replaying the priority agent's actions: 112.0, same digest. Not run against a real endpoint.
+- changed after the first run: a malformed tool call now costs 1 minute, not the tool's full cost. Scripted results identical before and after.
