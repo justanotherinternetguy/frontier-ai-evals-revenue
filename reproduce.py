@@ -24,9 +24,9 @@ OUT = os.path.join(HERE, "out", "reproduce")
 DOCS = ["README.md", os.path.join("writeup", "submission.md")]
 KEEP = ("stop", "seconds", "usage", "effort", "run_id", "endpoint_model")
 MODELS = "claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5"
-# RERUN. The headline runs are Valkyrie runs (SPEC.md, "Valkyrie is the run path"). Their exact commands are written
-# here by WP-10 once they are known to work: one `valk run start` per model and trial, then `python3 valk_pull.py <run ids>`.
-# Until then --rerun uses the local runner, which builds the same worlds and uses the same grader.
+# RERUN. SPEC.md names Valkyrie as the run path and sweep.py as the fallback when Valkyrie is blocked. The Valkyrie
+# bundle (build_dataset.py, agent/) still drives the earlier one-day scenarios and not the v1 tasks (issue #23), so
+# --rerun uses sweep.py: the same worlds and the same grader, run from this folder. Finished runs are kept.
 RERUN = [sys.executable, "sweep.py", "--models", MODELS, "--suite", "all", "--trials", "3", "--workers", "8"]
 
 

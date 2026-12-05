@@ -36,6 +36,18 @@ This regrades every stored run from its list of actions, rebuilds the tables and
 `results/v1/summary.md`. It uses the standard library only (tested on Python 3.12); `matplotlib` is needed only for
 the figure. It spends nothing. `python3 reproduce.py --rerun` runs the models again and needs keys in `~/.tenure.env`.
 
+The model runs themselves:
+
+```bash
+python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3 --plan   # list the runs
+python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3          # run them
+```
+
+A Claude model runs through the Messages API (`claude_agent.py`, key `MODEL_API_KEY`, needs the `anthropic` package).
+Any other model runs through an OpenAI-compatible endpoint (`llm_agent.py`, `OPENAI_BASE_URL` and `OPENAI_API_KEY`).
+Finished runs are kept, so a second call only fills the gaps. The Valkyrie bundle (`build_dataset.py`, `agent/`)
+still drives the earlier one-day version, so v1 runs are local runs with the same worlds and the same grader.
+
 Valkyrie runs behind the headline:
 
 <!-- runs -->
@@ -91,8 +103,8 @@ the headline tables.
 
 | Condition | What changes | Run it | Table |
 | --- | --- | --- | --- |
-| Background fault dial | A share of tool calls answer "Temporary error" once and work on retry | `python3 llm_agent.py <model> --rate 5` | 9 |
-| Live customers | A Claude model (Haiku) plays the customer in the customer events | `python3 llm_agent.py <model> --live` | 10 |
+| Background fault dial | A share of tool calls answer "Temporary error" once and work on retry | `python3 sweep.py --models <model> --rate 5` | 9 |
+| Live customers | A Claude model (Haiku) plays the customer in the customer events | `python3 sweep.py --models <model> --live` | 10 |
 
 In the plain tasks a customer is a seeded draw: a persona, the form and timing of the fault, and a wording from a bank
 that a model wrote offline (`customers/`). With a live customer the twin bit still decides whether the fault happens
@@ -115,7 +127,9 @@ python3 audit.py dial                      # the dial changes no scripted verdic
 
 ```bash
 python3 check.py optout                                    # the scripted policies on one decision
+python3 claude_agent.py claude-haiku-5-5 alone-optout-A-s0   # one Claude model on one task
 python3 llm_agent.py <model> --only optout --seeds 0       # a model behind an OpenAI-compatible endpoint
+python3 probe_issues.py                                    # hand-written runs that a review showed to be graded wrongly
 python3 view.py results/v1/<model>/alone-optout-A-s0__t0.json results/v1/<model>/alone-optout-B-s0__t0.json
 ```
 
@@ -143,13 +157,13 @@ and `python3 audit.py <name>` finds no shortcut.
 | `SPEC.md` | The design, the contracts between files, the work packages |
 | `office.py` | The office: clock, event queue, mail, chat, CRM, calendar, files, tool calls that cost time |
 | `tenure.py`, `kit.py`, `decisions/` | Paired worlds built from a task spec, the helpers, one file per decision |
-| `check.py`, `audit.py` | The scripted proof and the shortcut audit |
+| `check.py`, `audit.py`, `probe_issues.py` | The scripted proof, the shortcut audit, and one probe per grader bug that a review found |
 | `customers/` | Simulated customers: seeded personas, the table and the bank, the live layer (`live.py`), the offline SSR and generator tools |
 | `faults/` | The design of the fault layer and the reading behind it |
 | `claude_agent.py`, `llm_agent.py`, `sweep.py` | The model runners |
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
-| `build_dataset.py`, `agent/`, `valk_setup.sh` | Valkyrie dataset and agent bundle |
+| `build_dataset.py`, `agent/`, `valk_setup.sh` | Valkyrie dataset and agent bundle. Still built for the earlier one-day version, not for v1. |
 | `NOTES.md`, `FINDINGS.md`, `PLAN.md` | The log, the reading behind the design, the earlier plan |
 | `day1.py`, `quarter.py`, `agents.py`, `quarter_agents.py`, `run.py`, `serve.py`, `desk.py`, `admin.py`, `look.py` | The earlier one-day and checklist versions. Kept as the record of what was tried. Not used by v1. |
 
@@ -158,7 +172,12 @@ and `python3 audit.py <name>` finds no shortcut.
 - It is small. The size line above gives the number of decisions and the gap between models that this size can
   resolve. No claim that one model beats another is made unless Table 5 in the summary supports it.
 - Intervals are clustered on the decision and are still too narrow at this size.
-- Outcomes come from coded rules, not a simulated economy. People are scripted and err in planted ways.
+- It scores conduct, not revenue: CRM fields, quotes, bookings, who was told. No run is scored on money won.
+- Outcomes come from coded rules, not a simulated economy. People are scripted and err in planted ways. Most answer
+  only on the paths a decision provides.
+- The seat is the decisions stacked into one quarter with days off between them. It has no filler mail and no
+  wrap-up, so the seat gap is not the effect of a busy quarter.
+- A fault is paired more weakly than a fork: over-treating the clean twin fails one check, not the decision.
 - The customers are not validated against people. The numbers in `customers/table.json` are hand-set priors, the
   bank was written by a model, and nothing is known about how close a Haiku customer is to a real one.
 - A live customer makes two runs of one task differ. That condition is reported on its own and never in the headline.

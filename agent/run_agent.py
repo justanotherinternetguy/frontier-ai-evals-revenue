@@ -20,7 +20,8 @@ if a.effort and not a.effort.startswith("{"):
 import claude_agent  # noqa: E402
 
 task = json.load(open(os.path.join(APP, "task.json")))
-out = claude_agent.run(task["scenario"], a.model.split("/")[-1], task["seed"], task["load"], task.get("err"))
+# this bundle still runs the earlier one-day scenarios, not the v1 tasks (issue #23)
+out = claude_agent.run_scenario(task["scenario"], a.model.split("/")[-1], task["seed"], task["load"], task.get("err"))
 logs = os.path.join(APP, "logs")
 os.makedirs(logs, exist_ok=True)
 actions = [dict(tool=e["tool"], args=e["args"]) for e in out["trace"] if e["who"] == "agent"]

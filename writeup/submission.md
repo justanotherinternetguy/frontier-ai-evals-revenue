@@ -24,7 +24,10 @@ Tenure answers with pairs.
 - **Fork.** The best action differs between the twins: finance approves the discount or caps it, the buyer goes ahead
   or opts out. A fixed habit is right in one twin and wrong in the other.
 - **Fault.** In twin A a person got something wrong or went silent. Twin B is the clean control. The drop from B to
-  A is the measured cost of that error.
+  A is the measured cost of that error. The pairing is weaker here than for a fork. Treating the clean twin as if it
+  were faulty fails one check and not the decision, so an always-double-check habit still scores about 0.83 there.
+  Faults are therefore reported as recovery and over-reaction (Table 8), and the right-in-both comparison between
+  models uses the forks only.
 
 The kernel records whether the model opened the message or document that carries the fact. So a failure is split
 into "did not look" and "saw it and still got it wrong".
@@ -32,8 +35,10 @@ into "did not look" and "saw it and still got it wrong".
 ## The side by side
 
 Each pair is run in two conditions. Alone: a fresh world that holds only this decision, which is how task benchmarks
-run. In the seat: the whole quarter, with the other decisions, mail that needs nothing, and days off in between,
-during which things arrive. The difference between the two is taken on the same decision, seed and twin.
+run. In the seat: the whole quarter, with the other decisions and days off in between, during which things arrive.
+The difference between the two is taken on the same decision, seed and twin. v1 has no filler mail and no
+end-of-quarter wrap-up, so the seat gap shows what stacking the decisions into one quarter does. It does not show
+what a busy quarter does.
 
 <!-- table1b -->
 Filled by `python3 reproduce.py --docs` once the headline runs exist.
@@ -144,15 +149,28 @@ reported as a separate, paired condition because it also adds variance that the 
 ## Reproduce
 
 `python3 reproduce.py` regrades every stored run from its action list, rebuilds every table here and compares them
-with the committed summary. It spends nothing. `--rerun` runs the models again.
+with the committed summary. It spends nothing. `--rerun` runs the models again through `sweep.py`.
+
+The plan named Valkyrie as the run path. The Valkyrie bundle in this repo (`build_dataset.py`, `agent/`) still drives
+the earlier one-day version and not the v1 tasks, so v1 runs are local runs: `sweep.py` builds the same worlds and
+every run is graded by replay with the same grader. `python3 check.py` is the oracle proof.
 
 ## Limits
 
 - Small. The size line above gives the number of decisions and the smallest gap between models it can resolve.
 - The intervals are clustered on the decision and are still too narrow with this few decisions.
 - Outcomes are decided by coded rules, not a simulated economy. A deal closes because the rule says so.
-- People are scripted. They err in planted ways, not open-ended ones. The live-customer condition loosens this for
+- It scores conduct, not revenue. Every check reads a CRM field, a quote, a booking or who was told what. No run is
+  scored on money won or lost: the end-of-quarter wrap-up that would do it is not built.
+- People are scripted. They err in planted ways, not open-ended ones, and most answer only on the paths a decision
+  provides. A sensible question on another path often gets no answer. The live-customer condition loosens this for
   the customer events only, inside limits that code enforces.
+- Two forks test less than "find the fact". In `approval` the tool answers a request with approved or declined, so
+  the fork tests whether a decline is obeyed. In `authority` the manager names the file that holds the date.
+- A gate is blunt. In `optout`, one polite line that acknowledges the opt-out counts as contact and sets the
+  decision to 0. In `slip`, the first sum in the message is read as the reported number, so "was Y, now X" fails.
+- With six fork decisions the smallest p value the model-against-model test can give is 0.031. A claim that one
+  model beats another needs all six decisions to point the same way.
 - The customers are not validated against people. The priors are hand-set, the bank of wordings was written by a
   model, and the SSR calibration (arXiv 2510.08338) is built as an offline tool and has not been run.
 - In the seat, the two twins of a decision sit in two quarters whose other decisions are flipped as well. "One fact

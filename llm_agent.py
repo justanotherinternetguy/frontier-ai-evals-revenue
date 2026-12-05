@@ -1,8 +1,8 @@
 """Drive the office with any model behind an OpenAI-compatible chat endpoint (a provider, vLLM, Modal).
 The loop, the prompt and the step cap are the ones claude_agent.py uses, so the two families are run alike.
+A Claude model runs through claude_agent.py; sweep.py takes both kinds.
 
 python3 llm_agent.py <model> [--suite alone|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4] [--rate 5] [--live]
-|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4]
 
 The endpoint and key come from ~/.tenure.env or the environment: OPENAI_BASE_URL (ends in /v1) and OPENAI_API_KEY."""
 import argparse
@@ -22,6 +22,7 @@ MAX_STEPS = 500
 GUIDE = ("\nUse the tools. Each tool result shows the time and what has newly arrived. "
          "Work until there is nothing left worth doing today, then call end_day.")
 RETRY = (408, 409, 429, 500, 502, 503, 504, 529)
+TOO_LONG = ("prompt is too long", "context window", "context length", "maximum context", "too many tokens")
 
 
 def label(model):
@@ -92,7 +93,9 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
         try:
             m, u, why = chat(model, messages, tools)
         except RuntimeError as e:
-            stop = "error: " + str(e)          # infrastructure: analysis leaves the run out and a rerun replaces it
+            # a transcript that outgrew the context window is scored on the actions taken so far, like the step cap.
+            # Anything else is infrastructure: analysis leaves the run out and a rerun replaces it
+            stop = "context limit" if str(e).startswith("api error 4") and any(x in str(e).lower() for x in TOO_LONG) else "error: " + str(e)
             break
         if dead:
             stop = "error: " + dead[0]         # the live customer could not be reached: infrastructure as well
@@ -144,7 +147,7 @@ def one(job):
     p = path(task, model, trial)
     if os.path.exists(p):
         old = json.load(open(p))
-        if old.get("stop") in ("done", "step cap", "refusal"):
+        if old.get("stop") in ("done", "step cap", "refusal", "context limit"):
             return job, old, True
     res = run(task, model, trial)
     tenure.save(res)
