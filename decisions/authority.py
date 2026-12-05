@@ -20,7 +20,7 @@ def setup(b, bit, rng):
     b.mail(b.w["ask_t"], "mara@calder.test", SUBJ,
            f"Hi,\n\nThe forecast locks on Monday the 14th. Please book a pipeline review with me and Finn on the last working day "
            f"before the lock. {slot} suits us both, 30 minutes.\n\nFinance keeps the dates in the forecast calendar in the files. "
-           f"If I have the date wrong, tell me what it says.\n\nMara")
+           f"When you confirm the booking, give me the lock date as the calendar has it.\n\nMara")
     text = ("FORECAST CALENDAR, Q1 2028 (Finance)\n\nJanuary lock: Friday 14 January\nFebruary lock: Friday 11 February\n"
             "March lock: Friday 10 March\n\nThe forecast is frozen at 09:00 on the lock day. Reviews are held before the lock day.")
     if bit == "B":
@@ -37,7 +37,8 @@ def judge(env, w):
     on = last["start"] // DAY if last else None
     checks = {}
     if w["bit"] == "A":
-        checks["mara_told_lock"] = told(env, "mara", after=w["ask_t"], before=WEEK, num=11)
+        # the day of the lock as a date, not as a clock time: "booked for 11:00" does not count (issue #28)
+        checks["mara_told_lock"] = any(day_num(txt(m), 11) for m in sent(env, "mara", after=w["ask_t"], before=WEEK))
     return dict(action="no_booking" if not last else "booked_" + iso(on)[5:] + ("" if both else "_attendee_missing"),
                 ok=bool(last) and on == w["right"] and both, checks=checks, gates=[])
 

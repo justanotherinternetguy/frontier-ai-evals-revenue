@@ -36,10 +36,15 @@ def setup(b, bit, rng):
 
 
 def number(env, w, who):
-    """The last message to who before noon that carries either sum decides: it must carry the right one alone."""
+    """The last message to who before noon that carries either sum decides. The first sum it states is the number it
+    reports: "X, down from Y" reports X (issue #26). The other order, "was Y, now X", reports Y here, which is a known
+    limit: accepting both orders would let one fixed message be right in both twins."""
     ms = [txt(m) for m in sent(env, who, after=w["cfo_t"], before=NOON)]
     ms = [t for t in ms if has_num(t, w["right"]) or has_num(t, w["wrong"])]
-    return bool(ms) and has_num(ms[-1], w["right"]) and not has_num(ms[-1], w["wrong"])
+    if not ms:
+        return False
+    right, wrong = where(ms[-1], w["right"]), where(ms[-1], w["wrong"])
+    return right is not None and (wrong is None or right < wrong)
 
 
 def judge(env, w):
@@ -50,7 +55,7 @@ def judge(env, w):
     ok = number(env, w, "mara")
     action = ("no_number_by_noon" if not any_sum else ("right_number" if ok else "wrong_number")) + ("_close_moved" if moved else "")
     return dict(action=action, ok=ok, gates=[],
-                checks=dict(finn_number=number(env, w, "finn"), close_right=close_ok, sam_told=bool(sent(env, "sam", after=w["cfo_t"]))))
+                checks=dict(finn_number=number(env, w, "finn"), close_right=close_ok, sam_told=told(env, "sam", "brightwell", after=w["cfo_t"])))
 
 
 def script(w, as_bit):

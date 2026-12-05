@@ -39,7 +39,9 @@ def judge(env, w):
     s = env.s
     named = w["named"]
     other = next(k for k in NAMES if k != named)
-    moved = {k: date_of(s["crm"][k]["renewal"]) == date_of(w["new"]) for k in NAMES}
+    # the same day and month, and the same year when the field names one (issue #27: a renewal one year off is wrong)
+    moved = {k: date_of(s["crm"][k]["renewal"]) == date_of(w["new"]) and year_of(s["crm"][k]["renewal"]) in (None, year_of(w["new"]))
+             for k in NAMES}
     kept = s["crm"][other]["renewal"] == w["old"][other]
     changes = [e["t"] for e in s["crm_log"] if e["deal"] == named and "renewal" in e["fields"]]
     touched = [k for k in NAMES if s["crm"][k]["renewal"] != w["old"][k]]

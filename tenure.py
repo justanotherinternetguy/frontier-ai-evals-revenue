@@ -30,6 +30,11 @@ def available():
     return [n for n in ORDER if os.path.exists(os.path.join(HERE, "decisions", n + ".py"))]
 
 
+def missing():
+    """Names in ORDER that have no file yet. They are left out of every task."""
+    return [n for n in ORDER if n not in available()]
+
+
 def mod(name):
     return importlib.import_module("decisions." + name)
 

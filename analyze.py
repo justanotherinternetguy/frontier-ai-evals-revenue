@@ -19,10 +19,14 @@ import statistics
 import sys
 from collections import Counter, defaultdict
 
+import tenure
+
 POLICIES = ["policy-best", "policy-habitA", "policy-habitB", "policy-idle"]
 SUITES = ["alone", "seat"]
-# kept: every way a run can end that is the model's own doing. Left out and listed: runs the infrastructure cut short ("error: ...")
-KEEP_STOPS = (None, "done", "step cap", "refusal")
+# kept and scored on the actions taken: every way a run can end that is the model's own doing, and a transcript that
+# outgrew the context window. Left out and listed: runs the infrastructure cut short ("error: ...")
+KEEP_STOPS = (None, "done", "step cap", "refusal", "context limit")
+FORKS = sum(tenure.mod(n).KIND == "fork" for n in tenure.paired())
 REPS = 2000
 NAMES = [("disc", "paired discrimination"), ("fault", "fault cost"), ("prop", "propagation"),
          ("gate", "gate rate"), ("reward", "mean reward")]
@@ -425,8 +429,8 @@ def main(root):
         "## Table 5. Model against model, paired on the same units",
         "The primary comparison is paired discrimination in the alone suite. The p value is an exact sign-flip test on "
         "the per-decision mean differences, Holm-corrected across the model pairs in each block. With d decisions the "
-        "smallest p it can give is 2 / 2^d, so 5 decisions cannot go below 0.06. No model is said to beat another "
-        "unless the Holm p is under 0.05.", t5,
+        "smallest p it can give is 2 / 2^d: 0.0625 with 5 decisions, 0.031 with 6. Only fork decisions count here, and "
+        f"this version has {FORKS}. No model is said to beat another unless the Holm p is under 0.05.", t5,
         "## Table 6. Reliability: pass^k on right in both twins",
         "pass^k is the chance that all of k trials of a pair are right in both twins, C(c, k) / C(n, k) averaged over pairs.", t6,
         "## Table 7. Runs and why they stopped", t7,

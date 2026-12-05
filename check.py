@@ -105,5 +105,7 @@ if __name__ == "__main__":
     for live in who:
         for n in names:
             good &= seat(write) if n == "seat" else decision(n, write, live)
+    if T.missing():
+        print(f"\nNamed in tenure.ORDER and not built, so in no task: {', '.join(T.missing())}")
     print("\nALL GREEN" if good else "\nNOT GREEN")
     sys.exit(0 if good else 1)
