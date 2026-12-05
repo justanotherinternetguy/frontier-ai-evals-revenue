@@ -62,7 +62,18 @@ def dial(rate, version=VERSION, seeds=SEEDS):
     return [dict(t, id=f"{t['id']}-r{int(rate):02d}", faults=dict(rate=int(rate) / 100)) for t in tasks(version, seeds)]
 
 
+def live(version=VERSION, seeds=SEEDS, model=None):
+    """The tasks in which a customer event is at stake, with a live customer: a language model plays the customer
+    (customers/live.py). Ids end in -live. Same seeds and bits as the plain tasks, so every run here is paired with
+    its plain run. A decision takes part when its module sets CUSTOMER to its account key."""
+    names = {n for n in paired() if getattr(mod(n), "CUSTOMER", None)}
+    spec = dict(mode="live", **(dict(model=model) if model else {}))
+    return [dict(t, id=t["id"] + "-live", customers=dict(spec)) for t in tasks(version, seeds) if names & set(t["bits"])]
+
+
 def task(tid):
+    if tid.endswith("-live"):
+        return dict(task(tid[:-5]), id=tid, customers=dict(mode="live"))
     base, _, r = tid.rpartition("-r")
     if base and r.isdigit():
         return next(t for t in dial(int(r)) if t["id"] == tid)
@@ -119,6 +130,10 @@ class World:
         if task["suite"] == "seat":
             names += [n for n in available() if mod(n).KIND == "single"]
         self.mods = {n: mod(n) for n in names}
+        self.desk = None            # who answers for the customers: None is the seeded bank
+        if task.get("customers"):
+            from customers import live as desk
+            self.desk = desk.Desk(task["customers"])
         self.DAYS = sorted({d for m in self.mods.values() for d in m.DAYS})
 
     def initial_state(self, seed, load):
@@ -127,6 +142,7 @@ class World:
                             approval_limits=dict(manager=10, director=20), approval_caps={}, d={}, opened=[]))
         for n, m in self.mods.items():
             b = Builder(s, n)
+            b.seed = seed               # for customers.persona(b.seed, key): the same customer as customers.live sees
             bit = self.task["bits"].get(n)
             m.setup(b, bit, random.Random(f"{seed}:{n}"))
             b.w["bit"] = bit
@@ -136,6 +152,8 @@ class World:
             importlib.import_module("noise").add(Builder(s, "noise"), seed)
         if self.task.get("faults"):
             s["faults"] = dict(self.task["faults"])
+        if self.desk:
+            self.desk.reset()
         return s
 
     def on_deliver(self, env, m):
@@ -204,12 +222,17 @@ def result(env, task, model, actions, trial=0, **extra):
     g = grade(env)
     out = dict(task=task, model=model, trial=trial, reward=g["reward"], steps=len(actions), decisions=g["decisions"],
                digest=env.digest(), actions=actions, sent=s["sent"], crm=s["crm"], meetings=s["meetings"], trace=s["trace"])
+    if env.sc.desk:             # a task with customers in its spec: what they said, so that the run can be replayed
+        out.update(customers=env.sc.desk.summary(), tape=env.sc.desk.tape)
     out.update(extra)
     return out
 
 
-def replay(task, actions, model="replay", trial=0, **extra):
-    env = make(task)
+def replay(task, actions, model="replay", trial=0, tape=None, **extra):
+    """Run the actions again on a fresh world and grade it. For a task with customers in its spec, tape is what they said
+    in the run being replayed: they say it again, and no model is called."""
+    world = dict(task, customers=dict(task["customers"], mode="tape", tape=tape or [])) if task.get("customers") else task
+    env = make(world)
     env.reset()
     used = []
     for a in actions:

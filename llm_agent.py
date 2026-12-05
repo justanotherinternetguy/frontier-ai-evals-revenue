@@ -1,7 +1,8 @@
 """Drive the office with any model behind an OpenAI-compatible chat endpoint (a provider, vLLM, Modal).
 The loop, the prompt and the step cap are the ones claude_agent.py uses, so the two families are run alike.
 
-python3 llm_agent.py <model> [--suite alone|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4]
+python3 llm_agent.py <model> [--suite alone|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4] [--rate 5] [--live]
+|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4]
 
 The endpoint and key come from ~/.tenure.env or the environment: OPENAI_BASE_URL (ends in /v1) and OPENAI_API_KEY."""
 import argparse
@@ -14,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 import keys
 import tenure
+from customers.live import LiveError
 from office import SCHEMA
 
 MAX_STEPS = 500
@@ -76,17 +78,24 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
     messages = [dict(role="system", content=env.sc.WORKSPACE + GUIDE),
                 dict(role="user", content=f"It is {obs['now']}. New: {json.dumps(obs['new'])}")]
     use = dict(input_tokens=0, output_tokens=0, calls=0)
-    actions, quiet, stop, t0 = [], 0, "done", time.time()
+    actions, quiet, stop, dead, t0 = [], 0, "done", [], time.time()
 
     def step(a):
         actions.append(a)
-        return env.step(a)[0]
+        try:
+            return env.step(a)[0]
+        except LiveError as e:
+            dead.append(str(e))
+            return dict(obs, result="The office did not respond.", new=[])
 
     while not obs["done"] and len(actions) < max_steps:
         try:
             m, u, why = chat(model, messages, tools)
         except RuntimeError as e:
             stop = "error: " + str(e)          # infrastructure: analysis leaves the run out and a rerun replaces it
+            break
+        if dead:
+            stop = "error: " + dead[0]         # the live customer could not be reached: infrastructure as well
             break
         use["calls"] += 1
         use["input_tokens"] += u.get("prompt_tokens") or 0
@@ -118,9 +127,11 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
             messages.append(dict(role="tool", tool_call_id=c.get("id"), content=json.dumps(view(obs))))
         if log:
             print(f"{log} {obs['now']} steps {len(actions)}", flush=True)
-    if not obs["done"] and stop == "done":
+    if dead:
+        stop = "error: " + dead[0]
+    elif not obs["done"] and stop == "done":
         stop = "step cap"
-    return tenure.replay(task, actions, model=label(model), trial=trial, stop=stop, seconds=round(time.time() - t0),
+    return tenure.replay(task, actions, model=label(model), trial=trial, tape=env.sc.desk.tape if env.sc.desk else None, stop=stop, seconds=round(time.time() - t0),
                          usage=use, endpoint_model=model.split(":", 1)[-1])
 
 
@@ -149,12 +160,13 @@ if __name__ == "__main__":
     ap.add_argument("--trials", type=int, default=1)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--rate", type=int, default=0, help="background fault dial: percent of tool calls that fail once (0 is the plain task)")
+    ap.add_argument("--live", action="store_true", help="the customer tasks with a live customer: a model plays the customer (customers/live.py)")
     a = ap.parse_args()
     keys.load()
     if not os.environ.get("OPENAI_BASE_URL"):
         raise SystemExit("Set OPENAI_BASE_URL (and OPENAI_API_KEY) in ~/.tenure.env or the environment.")
     seeds = {int(x) for x in a.seeds.split(",")}
-    jobs = [(t, a.model, k) for k in range(a.trials) for t in (tenure.dial(a.rate) if a.rate else tenure.tasks())
+    jobs = [(t, a.model, k) for k in range(a.trials) for t in (tenure.live() if a.live else tenure.dial(a.rate) if a.rate else tenure.tasks())
             if t["seed"] in seeds and a.suite in ("all", t["suite"]) and (not a.only or a.only in t["bits"] and t["suite"] == "alone")]
     tin = tout = 0
     with ThreadPoolExecutor(a.workers) as ex:

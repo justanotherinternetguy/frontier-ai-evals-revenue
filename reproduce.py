@@ -40,7 +40,7 @@ def regrade():
         if not isinstance(r.get("actions"), list):
             bare.append(p)
             continue
-        new = tenure.replay(r["task"], r["actions"], model=r["model"], trial=r.get("trial", 0), **{k: r[k] for k in KEEP if k in r})
+        new = tenure.replay(r["task"], r["actions"], model=r["model"], trial=r.get("trial", 0), tape=r.get("tape"), **{k: r[k] for k in KEEP if k in r})
         if new["reward"] != r.get("reward") or new["decisions"] != r.get("decisions"):
             changed.append((p, r.get("reward"), new["reward"]))
         tenure.save(new, OUT)
