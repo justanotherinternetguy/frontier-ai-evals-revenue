@@ -7,7 +7,10 @@ import traceback
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import claude_agent
+import openai_agent
 import tenure
+
+API = {}
 
 COST = ["haiku", "sonnet", "opus", "fable"]
 
@@ -22,7 +25,7 @@ def path(root, model, task, trial):
 
 def one(job):
     model, task, trial, root = job
-    res = claude_agent.run(task, model, trial)
+    res = openai_agent.run(task, model, trial, api_model=API[model]) if model in API else claude_agent.run(task, model, trial)
     if res["stop"] in ("done", "step cap", "refusal"):
         tenure.save(res, root=root)
     return res
@@ -30,7 +33,7 @@ def one(job):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--models", required=True, help="comma separated model ids")
+    p.add_argument("--models", required=True, help="comma separated model ids; label=api_id sends that one to an OpenAI-compatible endpoint")
     p.add_argument("--suite", choices=["alone", "seat", "seat1", "all"], default="all")
     p.add_argument("--trials", type=int, default=3)
     p.add_argument("--workers", type=int, default=8)
@@ -38,7 +41,13 @@ def main():
     p.add_argument("--seeds", default="", help="comma separated seeds")
     p.add_argument("--root", default="results/v1")
     a = p.parse_args()
-    models = sorted(a.models.split(","), key=rank)
+    models = []
+    for m in a.models.split(","):
+        label, _, api = m.partition("=")
+        models.append(label)
+        if api:
+            API[label] = api
+    models.sort(key=rank)
     only = set(filter(None, a.only.split(",")))
     seeds = {int(x) for x in a.seeds.split(",") if x}
     tasks = [t for t in tenure.tasks() if (a.suite == "all" or t["suite"] == a.suite)
