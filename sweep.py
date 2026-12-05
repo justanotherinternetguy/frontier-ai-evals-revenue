@@ -1,37 +1,77 @@
-"""Run a grid of model runs in parallel. Finished runs are kept, so rerunning only fills the gaps.
-usage: python3 sweep.py <scenario> <models,comma> <seeds,comma> <loads,comma> [errs,comma] [workers]"""
+"""Run models over the task specs in parallel. Finished result files are kept, so rerunning only fills the gaps."""
+import argparse
 import json
 import os
-import sys
-from concurrent.futures import ThreadPoolExecutor
+import time
+import traceback
+from concurrent.futures import ThreadPoolExecutor, as_completed
 
 import claude_agent
+import tenure
+
+COST = ["haiku", "sonnet", "opus", "fable"]
 
 
-def path(sc, model, seed, load, err):
-    return f"results/{sc}/{model}_s{seed}_L{load}" + (f"_e{err}" if err is not None else "") + ".json"
+def rank(model):
+    return next((i for i, k in enumerate(COST) if k in model), len(COST))
+
+
+def path(root, model, task, trial):
+    return os.path.join(root, model, f"{task['id']}__t{trial}.json")
 
 
 def one(job):
-    sc, model, seed, load, err = job
-    p = path(*job)
-    if os.path.exists(p):
-        return job, json.load(open(p))
-    out = claude_agent.run(sc, model, seed, load, err)
-    if out["stop"] in ("done", "step cap", "refusal"):
-        os.makedirs(os.path.dirname(p), exist_ok=True)
-        json.dump(out, open(p, "w"), indent=1)
-    return job, out
+    model, task, trial, root = job
+    res = claude_agent.run(task, model, trial)
+    tenure.save(res, root=root)
+    return res
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--models", required=True, help="comma separated model ids")
+    p.add_argument("--suite", choices=["alone", "seat", "all"], default="all")
+    p.add_argument("--trials", type=int, default=3)
+    p.add_argument("--workers", type=int, default=8)
+    p.add_argument("--only", default="", help="comma separated decision names")
+    p.add_argument("--seeds", default="", help="comma separated seeds")
+    p.add_argument("--root", default="results/v1")
+    a = p.parse_args()
+    models = sorted(a.models.split(","), key=rank)
+    only = set(filter(None, a.only.split(",")))
+    seeds = {int(x) for x in a.seeds.split(",") if x}
+    tasks = [t for t in tenure.tasks() if (a.suite == "all" or t["suite"] == a.suite)
+             and (not seeds or t["seed"] in seeds) and (not only or only & set(t["bits"]))]
+    jobs, kept = [], 0
+    for m in models:
+        for trial in range(a.trials):
+            for t in tasks:
+                if os.path.exists(path(a.root, m, t, trial)):
+                    kept += 1
+                else:
+                    jobs.append((m, t, trial, a.root))
+    print(f"{len(jobs)} runs to do, {kept} already done, {len(models)} models, {len(tasks)} tasks, {a.trials} trials", flush=True)
+    tokens = {m: dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0) for m in models}
+    bad, failed, t0 = 0, 0, time.time()
+    with ThreadPoolExecutor(a.workers) as ex:
+        futs = {ex.submit(one, j): j for j in jobs}
+        for f in as_completed(futs):
+            m, t, trial, _ = futs[f]
+            try:
+                res = f.result()
+            except Exception:
+                failed += 1
+                print(f"{m:<20} {t['id']:<24} t{trial}  RAISED\n{traceback.format_exc()}", flush=True)
+                continue
+            for k in tokens[m]:
+                tokens[m][k] += res["usage"].get(k, 0)
+            if res["stop"] != "done":
+                bad += 1
+            print(claude_agent.line(res) + ("" if res.get("replay_ok", True) else "  REPLAY MISMATCH"), flush=True)
+    for m, u in tokens.items():
+        print(f"tokens {m}: {json.dumps(u)}")
+    print(f"stop not done: {bad}   raised: {failed}   {round(time.time() - t0)}s")
 
 
 if __name__ == "__main__":
-    sc = sys.argv[1]
-    models = sys.argv[2].split(",")
-    seeds = [int(x) for x in sys.argv[3].split(",")]
-    loads = [int(x) for x in sys.argv[4].split(",")]
-    errs = [int(x) for x in sys.argv[5].split(",")] if len(sys.argv) > 5 and sys.argv[5] != "-" else [None]
-    workers = int(sys.argv[6]) if len(sys.argv) > 6 else 6
-    jobs = [(sc, m, s, l, e) for m in models for e in errs for l in loads for s in seeds]
-    with ThreadPoolExecutor(workers) as ex:
-        for job, out in ex.map(one, jobs):
-            print(f"{job[1]:<20} seed {job[2]} load {job[3]} err {job[4]}  {out['score']:>6} of {out['ceiling']}  {out['stop']}  steps {out['steps']}  {out['seconds']}s", flush=True)
+    main()

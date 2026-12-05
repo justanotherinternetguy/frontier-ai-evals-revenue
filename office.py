@@ -56,7 +56,10 @@ class Office:
         self.days = list(getattr(scenario, "DAYS", [0]))
         self.multi = getattr(scenario, "MULTI", len(self.days) > 1)
         self.tools = {k: v for k, v in TOOLS.items() if self.multi or not v.get("multi")}
-        self._join_ok = False
+        self.recall = getattr(scenario, "RECALL", False)
+        if self.recall:
+            self.tools["end_day"] = dict(TOOLS["end_day"], doc="Stop working for the day. If mail or chat arrives before 18:00 you are brought back to your desk for it. Otherwise time moves to your next working day.")
+        self._join_ok = self._recalled = False
 
     def when(self, t):
         if not self.multi:
@@ -110,7 +113,9 @@ class Office:
         if tool == "wait":
             return max(1, int(args.get("minutes", 1)))
         if tool == "end_day":
-            return self._day_end() - s["now"]
+            nxt = s["queue"][0][0] if s["queue"] else None
+            self._recalled = bool(self.recall and nxt is not None and s["now"] < nxt < self._day_end())
+            return nxt - s["now"] if self._recalled else self._day_end() - s["now"]
         if tool == "meeting_attend":
             m = s["cal"].get(args.get("id"))
             self._join_ok = bool(m) and m["start"] - 5 <= s["now"] <= m["start"] + 10
@@ -292,6 +297,8 @@ class Office:
         return None
 
     def t_end_day(self):
+        if self._recalled:
+            return "Something arrived before the end of your day, so you are still at your desk. Call end_day again when nothing is left to do."
         return "Day ended."
 
     def snapshot(self):

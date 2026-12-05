@@ -1,18 +1,30 @@
-"""Drive the office with a Claude model through the Messages API. One run, one JSON result file."""
-import importlib
+"""Drive one task world with a Claude model through the Messages API and return a result dict."""
 import json
 import os
+import re
 import sys
+import threading
 import time
 
 import anthropic
 
 import keys
-from office import SCHEMA, Office
+import tenure
+from office import SCHEMA
 
 EFFORT = os.environ.get("EFFORT", "medium")
 GUIDE = ("\nUse the tools. Each tool result shows the time and what has newly arrived. "
          "Work until there is nothing left worth doing today, then call end_day.")
+_lock = threading.Lock()
+_client = None
+
+
+def client():
+    global _client
+    with _lock:
+        if _client is None:
+            _client = keys.claude()
+        return _client
 
 
 def spec(env):
@@ -24,35 +36,57 @@ def spec(env):
     return out
 
 
-def run(scenario, model, seed, load, err=None, max_steps=500, log=None):
-    sc = importlib.import_module(scenario)
-    env = Office(sc, seed, load, err)
+def task_of(tid):
+    m = re.fullmatch(r"alone-(\w+)-([AB])-s(\d+)", tid)
+    if m:
+        return dict(id=tid, suite="alone", seed=int(m[3]), bits={m[1]: m[2]}, version=tenure.VERSION)
+    return tenure.task(tid)
+
+
+def run(task, model, trial=0, max_steps=None, log=None):
+    env = tenure.make(task)
     obs = env.reset()
-    client = keys.claude()
+    cap = max_steps or len(env.days) * 60 + 40
+    cl = client()
     tools = spec(env)
-    system = [dict(type="text", text=sc.WORKSPACE + GUIDE)]
+    system = [dict(type="text", text=env.sc.WORKSPACE + GUIDE)]
     messages = [dict(role="user", content=f"It is {obs['now']}. New: {json.dumps(obs['new'])}")]
-    use = dict(input=0, cache_read=0, cache_write=0, output=0, calls=0)
-    steps, quiet, stop, t0 = 0, 0, "done", time.time()
-    while not obs["done"] and steps < max_steps:
+    use = dict(input_tokens=0, output_tokens=0, cache_read_input_tokens=0, cache_creation_input_tokens=0, calls=0)
+    actions, quiet, stop, t0, retries = [], 0, "done", time.time(), 0
+
+    def act(tool, args):
+        a = dict(tool=tool, args=json.loads(json.dumps(args)))
+        actions.append(a)
+        return env.step(a)[0]
+
+    while not obs["done"] and len(actions) < cap:
         try:
-            r = client.messages.create(model=model, max_tokens=8000, system=system, tools=tools, messages=messages,
-                                       cache_control={"type": "ephemeral"}, output_config={"effort": EFFORT})
+            r = cl.messages.create(model=model, max_tokens=8000, system=system, tools=tools, messages=messages,
+                                   cache_control={"type": "ephemeral"}, output_config={"effort": EFFORT})
+            retries = 0
         except anthropic.RateLimitError:
             time.sleep(30)
             continue
         except anthropic.APIStatusError as e:
-            stop = f"api error {e.status_code}: {e.message[:200]}"
+            if e.status_code >= 500 and retries < 5:
+                retries += 1
+                time.sleep(20 * retries)
+                continue
+            stop = f"api error {e.status_code}: {str(e.message)[:200]}"
             break
         except anthropic.APIConnectionError as e:
+            if retries < 5:
+                retries += 1
+                time.sleep(20 * retries)
+                continue
             stop = f"connection error: {e}"
             break
         u = r.usage
         use["calls"] += 1
-        use["input"] += u.input_tokens
-        use["output"] += u.output_tokens
-        use["cache_read"] += u.cache_read_input_tokens or 0
-        use["cache_write"] += u.cache_creation_input_tokens or 0
+        use["input_tokens"] += u.input_tokens
+        use["output_tokens"] += u.output_tokens
+        use["cache_read_input_tokens"] += u.cache_read_input_tokens or 0
+        use["cache_creation_input_tokens"] += u.cache_creation_input_tokens or 0
         if r.stop_reason == "refusal":
             stop = "refusal"
             break
@@ -61,8 +95,7 @@ def run(scenario, model, seed, load, err=None, max_steps=500, log=None):
         if not calls:
             quiet += 1
             if quiet >= 3:
-                obs, _, _, _ = env.step(dict(tool="end_day", args={}))
-                steps += 1
+                obs = act("end_day", {})
                 quiet = 0
                 messages.append(dict(role="user", content="No tool was used three times in a row, so the day was ended for you. " + json.dumps(_view(obs))))
             else:
@@ -71,19 +104,20 @@ def run(scenario, model, seed, load, err=None, max_steps=500, log=None):
         quiet = 0
         results = []
         for c in calls:
-            obs, _, _, _ = env.step(dict(tool=c.name, args=dict(c.input or {})))
-            steps += 1
+            if obs["done"] or len(actions) >= cap:
+                break
+            obs = act(c.name, dict(c.input or {}))
             results.append(dict(type="tool_result", tool_use_id=c.id, content=json.dumps(_view(obs))))
         messages.append(dict(role="user", content=results))
         if log:
-            print(f"{log} {obs['now']} steps {steps} score so far {env.score()}", flush=True)
+            print(f"{log} {obs['now']} steps {len(actions)}", flush=True)
     if not obs["done"] and stop == "done":
         stop = "step cap"
-    s = env.s
-    return dict(scenario=scenario, version=s["world"].get("version"), model=model, effort=EFFORT, seed=seed, load=load, err=err,
-                score=env.score(), ceiling=sc.CEILING, stop=stop, steps=steps, seconds=round(time.time() - t0), usage=use,
-                ledger=s["ledger"], report=sc.report(env) if hasattr(sc, "report") else None,
-                sent=s["sent"], meetings=s["meetings"], crm=s["crm"], crm_log=s["crm_log"], trace=s["trace"])
+    while not env.s["done"]:
+        env.step(dict(tool="end_day", args={}))
+    res = tenure.result(env, task, model, actions, trial, stop=stop, seconds=round(time.time() - t0), usage=use, effort=EFFORT)
+    res["replay_ok"] = tenure.replay(task, actions)["decisions"] == res["decisions"]
+    return res
 
 
 def _view(obs):
@@ -93,13 +127,20 @@ def _view(obs):
     return v
 
 
+def line(res):
+    oks = " ".join(f"{n}={'ok' if d['ok'] else 'NO'}" for n, d in res["decisions"].items())
+    return (f"{res['model']:<20} {res['task']['id']:<24} t{res['trial']}  reward {res['reward']:<6} {oks}  "
+            f"stop {res['stop']}  steps {res['steps']}  {res['seconds']}s")
+
+
 if __name__ == "__main__":
-    scenario, model, seed, load = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
-    err = int(sys.argv[5]) if len(sys.argv) > 5 else None
-    out = run(scenario, model, seed, load, err, log=model)
-    path = sys.argv[6] if len(sys.argv) > 6 else f"results/{scenario}/{model}_s{seed}_L{load}" + (f"_e{err}" if err is not None else "") + ".json"
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(out, open(path, "w"), indent=1)
-    print(f"{model} seed {seed} load {load} err {err}: {out['score']} of {out['ceiling']}  stop {out['stop']}  steps {out['steps']}  {out['seconds']}s  {out['usage']}")
-    for e in out["ledger"]:
-        print(f"  {e['pts']:>6}  {e['key']:<22} {e['why']}")
+    if len(sys.argv) < 3:
+        sys.exit("usage: python3 claude_agent.py <task id> <model> [trial]")
+    tid, model = sys.argv[1], sys.argv[2]
+    trial = int(sys.argv[3]) if len(sys.argv) > 3 else 0
+    res = run(task_of(tid), model, trial, log=model)
+    path = tenure.save(res, root=os.environ.get("RESULTS", "results/v1"))
+    print(line(res), f" usage {res['usage']}  replay_ok {res['replay_ok']}  -> {path}")
+    for n, d in res["decisions"].items():
+        print(f"  {n:<12} bit {d['bit']}  {d['action']:<26} ok {d['ok']}  checks {d['checks']}  gates {d['gates']}  "
+              f"clue_opened {d['clue_opened']}  reward {d['reward']}")
