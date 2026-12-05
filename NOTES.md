@@ -159,4 +159,5 @@ Measure: written here before the first headline run so that nothing is chosen af
 ## 2026-12-05 Rename to SalesmenBench
 
 - the product is now named SalesmenBench in every document, and the Valkyrie names in `build_valk.py` and `agent_v1/contract.yaml` are `salesmenbench-v1` and `salesmenbench-agent`. The working name tenure is unchanged.
-- not done: the dataset and agent are not pushed under the new names. The oracle and DeepSeek runs above stay under `tenure/salesmanbench-v1@v1` and `salesmanbench-agent`.
+- pushed: `tenure/salesmenbench-v1@v1` (72 tasks, built on pve2-cpu) and `salesmenbench-agent`. The oracle and DeepSeek runs above stay under the old names. Oracle run on the new dataset: `cf3a9306-d982-4962-a1a5-71f33f1ed56e`, not finished at the time of the commit.
+- README: the reproduction section is now at the top, with the lines `reproduce.py` ends with. Checked on pve2-cpu: a fresh clone in an empty venv exits 0 on Python 3.12, 3.13 and 3.14 (1,962 runs regraded, no verdict changed, tables identical to results/v1/summary.md); `--docs` leaves README.md and writeup/submission.md unchanged; with matplotlib it also exits 0 and writes headline.png. `--rerun` was not run (it costs money).

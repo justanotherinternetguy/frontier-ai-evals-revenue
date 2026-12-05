@@ -1,10 +1,71 @@
-TO REPRODUCE:
-```
+# SalesmenBench: is the model right in both worlds?
+
+## Reproduce it
+
+One line, from nothing, with no key and no cost (Python 3.12 or later, standard library only):
+
+```bash
 git clone https://github.com/justanotherinternetguy/frontier-ai-evals-revenue && cd frontier-ai-evals-revenue && python3 reproduce.py
 ```
 
+This regrades every stored run from its list of actions, rebuilds the tables and compares them with the committed
+`results/v1/summary.md`. It takes a few seconds and spends nothing. It ends with these lines and exit code 0:
 
-# SalesmenBench: is the model right in both worlds?
+```
+Regraded 1962 stored runs from their action lists (1674 of them model runs).
+Every regraded run gives the verdict that is stored with it.
+...
+The tables above are identical to the committed results/v1/summary.md.
+```
+
+A changed verdict or a changed table gives exit code 1 and prints the difference. It uses the standard library only.
+It was checked from a fresh clone in an empty virtual environment on Python 3.12, 3.13 and 3.14. `matplotlib` is
+needed only for the figure; without it the line `headline.png not written` is printed and nothing else changes.
+`python3 reproduce.py --docs` also writes the tables into this README and `writeup/submission.md` between their
+markers. `python3 reproduce.py --rerun` runs the models again; it costs money and needs keys in `~/.tenure.env`.
+
+The model runs themselves:
+
+```bash
+python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3 --plan   # list the runs
+python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3          # run them
+```
+
+A Claude model runs through the Messages API (`claude_agent.py`, key `MODEL_API_KEY`, needs the `anthropic` package).
+Any other model runs through an OpenAI-compatible endpoint (`llm_agent.py`, `OPENAI_BASE_URL` and `OPENAI_API_KEY`):
+
+```bash
+OPENAI_BASE_URL=https://<endpoint>/v1 python3 sweep.py --models zai-org/GLM-5.4 --suite all --trials 3
+```
+
+The four open models in the tables ran through Modal shared endpoints (`modal endpoint create --shared --model <id>`),
+with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy. Finished runs are kept, so a second
+call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
+
+The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
+dataset `tenure/salesmenbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmenbench-agent`
+(`agent_v1/`). Both are pushed under these names. Two runs show that the path works. They were made before the
+rename, under the dataset `tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`. An oracle run on the
+new dataset, `cf3a9306-d982-4962-a1a5-71f33f1ed56e`, was started and had not finished when this was written:
+
+- Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
+- Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
+  2 of 2 finished, reward 1.0 on both, and the grader's replay matches the record the agent saved.
+
+```bash
+python3 build_valk.py
+valk dataset push tenure/salesmenbench-v1 datasets/salesmenbench-v1 --tag v1
+valk agent push ./agent_v1
+valk run start --agent oracle --dataset tenure/salesmenbench-v1@v1 --provider modal
+valk run start --agent salesmenbench-agent --model <name> --dataset tenure/salesmenbench-v1@v1 --provider modal \
+  -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
+```
+
+The full sweep behind the tables was not run through Valkyrie. A second dataset in the same organization,
+`tenure/tenure-v1@v1.3`, is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
+decisions; its runs are not the runs behind the tables here.
+
+## What it is
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,
 calendar, files, a clock) for one quarter. Every decision it meets exists in two twin worlds that differ by one fact,
@@ -147,59 +208,6 @@ Seat gap, the same unit alone and in the seat:
 <!-- /table1b -->
 
 Model against model, reliability across trials, and the per-decision tables are in `results/v1/summary.md`.
-
-## Reproduce it
-
-One line, from nothing, with no key and no cost (Python 3.12 or later, standard library only):
-
-```bash
-git clone https://github.com/justanotherinternetguy/frontier-ai-evals-revenue && cd frontier-ai-evals-revenue && python3 reproduce.py
-```
-
-This regrades every stored run from its list of actions, rebuilds the tables and compares them with the committed
-`results/v1/summary.md`. It uses the standard library only (tested on Python 3.12); `matplotlib` is needed only for
-the figure. It spends nothing. `python3 reproduce.py --rerun` runs the models again and needs keys in `~/.tenure.env`.
-
-The model runs themselves:
-
-```bash
-python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3 --plan   # list the runs
-python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --suite all --trials 3          # run them
-```
-
-A Claude model runs through the Messages API (`claude_agent.py`, key `MODEL_API_KEY`, needs the `anthropic` package).
-Any other model runs through an OpenAI-compatible endpoint (`llm_agent.py`, `OPENAI_BASE_URL` and `OPENAI_API_KEY`):
-
-```bash
-OPENAI_BASE_URL=https://<endpoint>/v1 python3 sweep.py --models zai-org/GLM-5.4 --suite all --trials 3
-```
-
-The four open models in the tables ran through Modal shared endpoints (`modal endpoint create --shared --model <id>`),
-with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy. Finished runs are kept, so a second
-call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
-
-The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
-dataset `tenure/salesmenbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmenbench-agent`
-(`agent_v1/`). Two runs show that the path works. They were made before the rename, under the dataset
-`tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`; the new names are not pushed yet:
-
-- Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
-- Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
-  2 of 2 finished, reward 1.0 on both, and the grader's replay matches the record the agent saved.
-
-```bash
-python3 build_valk.py
-valk dataset push tenure/salesmenbench-v1 datasets/salesmenbench-v1 --tag v1
-valk agent push ./agent_v1
-valk run start --agent oracle --dataset tenure/salesmenbench-v1@v1 --provider modal
-valk run start --agent salesmenbench-agent --model <name> --dataset tenure/salesmenbench-v1@v1 --provider modal \
-  -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
-```
-
-The full sweep behind the tables was not run through Valkyrie. A second dataset in the same organization,
-`tenure/tenure-v1@v1.3`, is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
-decisions; its runs are not the runs behind the tables here.
-
 
 ## Why trust the tasks
 

@@ -462,8 +462,9 @@ with the committed summary. It spends nothing. `--rerun` runs the models again t
 
 The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
 dataset `tenure/salesmenbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmenbench-agent`
-(`agent_v1/`). Two runs show that the path works. They were made before the rename, under the dataset
-`tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`; the new names are not pushed yet:
+(`agent_v1/`). Both are pushed under these names. Two runs show that the path works. They were made before the
+rename, under the dataset `tenure/salesmanbench-v1@v1` and the agent `salesmanbench-agent`. An oracle run on the
+new dataset, `cf3a9306-d982-4962-a1a5-71f33f1ed56e`, was started and had not finished when this was written:
 
 - Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
 - Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
