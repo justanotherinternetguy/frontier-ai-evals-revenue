@@ -43,3 +43,16 @@ Measure: same ledger total out of 112. Runs: two subagents driving `desk.py` aga
 - fixed after these runs, as day1 version 1.1: wider word list on the call, the manager answers a question once, an approval request now says approved or declined, an empty result prints as such. Scripted results and digests unchanged. The two model runs above are on 1.0 and were not rerun.
 - reading: the day separates models and the losses are readable from the ledger. But two of the four loss causes were faults in the world, which is the keyword problem from RevBench showing up in my own build. Fixed word lists are not good enough for people. The fact layer with a classifier is the next real piece.
 - now: environment runs, replays, saves and restores, and has been worked by two real models. Next: repeated model runs through `llm_agent.py` (needs a key in `~/.tenure.env`), people with a fact layer in place of word lists, and a day with more real work than fits.
+
+## 2026-12-05 Does a quarter with error-prone people separate models (q1.0)
+
+Question: over six working days with colleagues who err, does a model that checks and tells people score apart from one that does not.
+Measure: ledger out of 100 from coded rules in `quarter.py`. Runs: `python3 quarter_agents.py` (20 seeds), `python3 sweep.py quarter ...` (seeds 0 to 4, load 1, effort medium). Commit c03e0c0, tag `tried/quarter-checklist`.
+
+- scripted: reference 100.0 at error levels 0, 1, 2. Do nothing 0. Work only 52.0. Trusting 100.0, 65.6, 41.5. Replay equal.
+- models, people exact / people err: Sonnet 74 67 69 69 74 / 61 80 85 84 83. Opus 89 94 94 89 100 / 89 82 94 86 94. Files in `results/quarter/`.
+- day pilot (`results/day1/`, load 4, of 112): Haiku mean 65.6, Sonnet 28.8 (ends the day after about 30 steps, cause not examined), Opus 88.0.
+- failed: q1.0 as a benchmark. Models score the same or higher when people err, so the error dial measures nothing. Three causes: the playbook turns coordination into rule following; being careful is always free; one additive score has no control condition, so a loss cannot be attributed.
+- changed: redesign as paired twin worlds. Every decision exists twice with one fact different; forks (best action differs) and faults (a person erred, clean twin is the control); each run alone and inside the quarter; clue opens logged. Spec in `SPEC.md`, work packages in `tasks/` and as issues on the team repo.
+- keys: stored in `~/.tenure.env` outside the repo. Anthropic key checked on Haiku, Sonnet, Opus 5.5 (`check_key.py`). Valkyrie login works (org hamsters); Modal provider and secrets not set, needs a person.
+- now: spec and briefs written, no redesign code yet. Next: WP-00 kernel (`tenure.py`, `kit.py`, `check.py`, `decisions/optout.py`), then the other decisions in parallel. No model runs until `check.py` is green on everything.
