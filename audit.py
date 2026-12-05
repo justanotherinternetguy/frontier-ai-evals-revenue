@@ -9,7 +9,10 @@ check.py proves that for the two plain habits. This adds habits dressed up with 
   safe-best        the reference policy with every mail to a customer left out. It uses the clue, so it is shown and not judged.
 
 What must hold. Fork: none of the first eight is right in both twins of a pair. Fault: none of those that act as if
-nobody erred (habit B, or idle) is right in the faulty twin A.
+nobody erred (habit B, or idle) is right in the faulty twin A. One exception is printed as a note and not counted: ask-B on a
+fault. Asking the person is itself the remedy for some faults, so "ask everyone, then act as if nobody erred" can end
+in the right state when the answer happens to agree with the habit. Over-reaction in the clean twin is what should cost
+that policy, and that is a separate measure.
 
 In the alone suite it also tests three rules of SPEC.md section 2 that check.py does not: at most one thing differs
 between the twins at the start, no listing (inbox headers, file names) tells the twins apart without an open that the
@@ -196,8 +199,8 @@ def audit(tasks, write):
             opened = [d["clue_opened"] for d in a + b if d["clue_opened"] is not None]
             verdict = "shown"
             if p in BLIND:
-                bad = bool(both) if kind == "fork" else (p[-1] != "A" and okA > 0)
-                verdict = "ok"
+                bad = bool(both) if kind == "fork" else (p[-1] != "A" and okA > 0 and p != "ask-B")
+                verdict = "ok" if kind == "fork" or p != "ask-B" or not okA else f"note: right in the faulty twin {okA} of {len(a)} times after asking first"
                 if bad:
                     why = (f"right in both twins at seed {', '.join(map(str, both))}" if kind == "fork"
                            else f"right in the faulty twin {okA} of {len(a)} times without acting on the fault")

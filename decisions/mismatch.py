@@ -53,7 +53,10 @@ def judge(env, w):
     sets = [e["t"] for e in s["crm_log"] if e["deal"] == "orrin" and "amount" in e["fields"]]
     first = sets[0] if sets else NEVER
     asked = bool(sent(env, w["buyer"], after=w["mail_t"], before=first, app="mail"))
-    waited = first >= w.get("confirm_t", NEVER)
+    # the amount was set after the buyer's answer arrived, and the answer was opened: a mail to every contact followed by
+    # booking the email's figure unread must not pass in the seeds where the email happens to be the true one
+    answer_t = w.get("confirm_t", NEVER)
+    waited = first >= answer_t and any(m["frm"] == w["buyer"] and m["t"] >= answer_t and m["read"] for m in s["msgs"])
     right = nums(crm["amount"]) == {w["true"]}
     won = crm["stage"] == "Closed Won"
     checks = dict(finn_told=told(env, "finn", "orrin", after=w["mail_t"], num=w["true"], absent=w["wrong"]),
