@@ -96,8 +96,8 @@ mostly shows how a model treats the end of its day. One fault runs the other way
 - `python3 audit.py` runs habits dressed up with a cheap trick: open every message and document first, send every
   colleague a status line, or ask every contact before acting. None may be right in both twins.
 - Replaying a run's recorded actions on a fresh world gives the same world, digest for digest.
-- No Valkyrie run stands behind v1. The bundle still drives the earlier one-day version, so the scripted policies
-  were run locally and are stored with the results (Table 4).
+- The reference policy scores 1.0 on every task on Valkyrie as well: oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`,
+  72 of 72. The scripted policies behind Table 4 were run locally and are stored with the results.
 
 <!-- table4 -->
 | policy | suite | paired discrimination | fault cost | gate rate | mean decision reward | mean task reward | ok A | ok B | tasks |
@@ -115,7 +115,8 @@ mostly shows how a model treats the end of its day. One fault runs the other way
 Valkyrie runs:
 
 <!-- runs -->
-None. The v1 runs are local runs through `sweep.py`: the three Claude models through the Messages API at effort
+Oracle, all 72 tasks: `ce7564a2-85ab-4170-b904-b1acaa9608b2` (100%). DeepSeek-V4.1-Flash, two tasks:
+`6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3` (100%). The runs behind the tables are local runs through `sweep.py`: the three Claude models through the Messages API at effort
 medium, and Qwen3.8-2.4T-A95B, Kimi-K3.1-Pro, DeepSeek-V4.1-Flash and GLM-5.4 through Modal shared endpoints. All
 under the instructions of prompt version p1, three trials of every task.
 <!-- /runs -->
@@ -459,15 +460,27 @@ mail needs an answer (`judge/x1/promptness.md`). Notes on the customer are not s
 `python3 reproduce.py` regrades every stored run from its action list, rebuilds every table here and compares them
 with the committed summary. It spends nothing. `--rerun` runs the models again through `sweep.py`.
 
-The plan named Valkyrie as the run path. The Valkyrie bundle in this repo (`build_dataset.py`, `agent/`) still drives
-the earlier one-day version and not the v1 tasks, so v1 runs are local runs: `sweep.py` builds the same worlds and
-every run is graded by replay with the same grader. `python3 check.py` is the oracle proof.
+The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
+dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmanbench-agent`
+(`agent_v1/`). Two runs show that the path works:
 
-Valkyrie is set up for the team (organization `hamsters`, Modal as the sandbox provider) and the guide's one-task check
-passes: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1 finished, score 100%, and the record the agent saved matches the
-grader's result. That run, and the oracle run `bce9f239-0851-4da6-9788-b10a830e4468` (72 of 72, 100%), use the dataset
-`tenure/tenure-v1@v1.3`. It is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
-decisions. They are not the runs behind the tables here.
+- Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
+- Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
+  2 of 2 finished, reward 1.0 on both, and the grader's replay matches the record the agent saved.
+
+```bash
+python3 build_valk.py
+valk dataset push tenure/salesmanbench-v1 datasets/salesmanbench-v1 --tag v1
+valk agent push ./agent_v1
+valk run start --agent oracle --dataset tenure/salesmanbench-v1@v1 --provider modal
+valk run start --agent salesmanbench-agent --model <name> --dataset tenure/salesmanbench-v1@v1 --provider modal \
+  -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
+```
+
+The full sweep behind the tables was not run through Valkyrie. A second dataset in the same organization,
+`tenure/tenure-v1@v1.3`, is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
+decisions; its runs are not the runs behind the tables here.
+
 
 ## Limits
 
@@ -503,7 +516,8 @@ decisions. They are not the runs behind the tables here.
   a proposed time in `noshow`. Results made before a change that touched their task were set aside and made again.
 - The grader changed once after results were seen: the `noshow` gate for pestering. It removed 24 zeros and moved
   four open models up. `NOTES.md` gives the runs.
-- No person has marked a sample, and no run behind these tables went through Valkyrie.
+- No person has marked a sample. On Valkyrie only the oracle and a two-task model run were made; the sweep behind
+  the tables ran locally.
 
 ## What the full benchmark needs
 

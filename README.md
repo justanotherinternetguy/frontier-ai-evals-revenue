@@ -15,7 +15,7 @@ Each model also gets a reply quality score from a panel of three judge models (0
 promptness" below.
 
 The product is named SalesmanBench. The code keeps its working name: `tenure.py`, the `tenure:` prefix of commits and
-the `tenure/` dataset on Valkyrie.
+the `tenure/` benchmark name on Valkyrie.
 
 ## Headline
 
@@ -172,14 +172,27 @@ The four open models in the tables ran through Modal shared endpoints (`modal en
 with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy. Finished runs are kept, so a second
 call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
 
-No Valkyrie run stands behind the headline. The Valkyrie bundle on `main` (`build_dataset.py`, `agent/`) still drives the
-earlier one-day version, so the v1 runs are local runs with the same worlds and the same grader.
+The headline tables come from local runs (`sweep.py`). The same tasks and the same grader are also on Valkyrie, as the
+dataset `tenure/salesmanbench-v1@v1` (72 tasks, built by `python3 build_valk.py`) with the agent `salesmanbench-agent`
+(`agent_v1/`). Two runs show that the path works:
 
-Valkyrie is set up for the team (organization `hamsters`, Modal as the sandbox provider) and the guide's one-task check
-passes: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1 finished, score 100%, and the record the agent saved matches the
-grader's result. That run, and the oracle run `bce9f239-0851-4da6-9788-b10a830e4468` (72 of 72, 100%), use the dataset
-`tenure/tenure-v1@v1.3`. It is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
-decisions. They are not the runs behind the tables here.
+- Oracle run `ce7564a2-85ab-4170-b904-b1acaa9608b2`: the reference policy on all 72 tasks, 72 of 72 finished, score 100%.
+- Model run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`: DeepSeek-V4.1-Flash on two tasks through a Modal shared endpoint,
+  2 of 2 finished, reward 1.0 on both, and the grader's replay matches the record the agent saved.
+
+```bash
+python3 build_valk.py
+valk dataset push tenure/salesmanbench-v1 datasets/salesmanbench-v1 --tag v1
+valk agent push ./agent_v1
+valk run start --agent oracle --dataset tenure/salesmanbench-v1@v1 --provider modal
+valk run start --agent salesmanbench-agent --model <name> --dataset tenure/salesmanbench-v1@v1 --provider modal \
+  -s OPENAI_BASE_URL <url secret> -s OPENAI_API_KEY <key secret>
+```
+
+The full sweep behind the tables was not run through Valkyrie. A second dataset in the same organization,
+`tenure/tenure-v1@v1.3`, is built from the branch `tenure-v1.3` (pull request #22), which has its own kernel and ten
+decisions; its runs are not the runs behind the tables here.
+
 
 ## Why trust the tasks
 
@@ -346,7 +359,8 @@ and `python3 audit.py <name>` finds no shortcut.
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
 | `judge/` | The reply quality score from a panel of judge models and promptness by code (`quality.py`, `promptness.py`, results in `judge/x1`), and the reading behind them. Beside the reward, not part of it. |
-| `build_dataset.py`, `agent/`, `valk_setup.sh` | Valkyrie dataset and agent bundle. Still built for the earlier one-day version, not for v1. |
+| `build_valk.py`, `agent_v1/` | The Valkyrie dataset and agent bundle for the v1 tasks (`tenure/salesmanbench-v1`, `salesmanbench-agent`) |
+| `build_dataset.py`, `agent/`, `valk_setup.sh` | The Valkyrie bundle of the earlier one-day version. Not used by v1. |
 | `NOTES.md`, `FINDINGS.md`, `PLAN.md` | The log, the reading behind the design, the earlier plan |
 | `day1.py`, `quarter.py`, `agents.py`, `quarter_agents.py`, `run.py`, `serve.py`, `desk.py`, `admin.py`, `look.py` | The earlier one-day and checklist versions. Kept as the record of what was tried. Not used by v1. |
 

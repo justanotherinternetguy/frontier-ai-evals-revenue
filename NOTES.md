@@ -146,3 +146,12 @@ Measure: written here before the first headline run so that nothing is chosen af
 - 17:08 ET, decided by the team lead: the judge pass is reported as a reply quality score per model (Table J0 in judge/x1/report.md: the mean share of the five questions the panel answers yes, times 100) and stands beside the reward. Scores: Opus 97.7, Qwen 97.2, Kimi 95.9, DeepSeek 95.5, GLM 94.9, Haiku 94.9, Sonnet 92.7. The evidence behind it is unchanged: planted messages and agreement between judges, no human labels.
 - 17:08 ET: the product is named SalesmanBench in the documents. Code, commits and the Valkyrie dataset keep the working name tenure.
 - 17:05 ET: the Valkyrie guide's one-task check passes (run 05c8d6db-874a-4d38-a885-4345b3aab79e, 1 of 1, 100%, agent record equal to the grader's replay). It uses the dataset built from the branch tenure-v1.3 (pull request #22), not main's tasks.
+
+## 2026-12-05 Do main's v1 tasks run on Valkyrie
+
+- question: the Valkyrie dataset in the organization was built from the branch tenure-v1.3. Do main's frozen tasks and grader run there too?
+- built, 17:22 ET: `build_valk.py` (the builder of tenure-v1.3 pointed at this engine, with the customers package) and `agent_v1/` (one entry point: a Claude model through `claude_agent.py`, any other through `llm_agent.py`). Built on pve2-cpu: 72 task folders; the reference solution of `alone-noshow-A-s0` grades 1.0 through the task's own grade.py.
+- pushed under new names, so nothing of tenure-v1.3 is overwritten: dataset `tenure/salesmanbench-v1@v1`, agent `salesmanbench-agent`.
+- ran: oracle on all 72 tasks, run `ce7564a2-85ab-4170-b904-b1acaa9608b2`, 72 of 72 finished, score 100%. DeepSeek-V4.1-Flash on two tasks through the organization's Modal endpoint secrets, run `6f6bbc9b-a4b2-41d8-bc93-747b3220e9f3`, 2 of 2, reward 1.0, 30 and 26 actions, replay equal to the record.
+- before that, the guide's one-task check on the existing dataset: run `05c8d6db-874a-4d38-a885-4345b3aab79e`, 1 of 1, 100%.
+- not done: the sweep behind the tables did not go through Valkyrie, and no Claude model ran there (no Anthropic key is stored in Valkyrie).
