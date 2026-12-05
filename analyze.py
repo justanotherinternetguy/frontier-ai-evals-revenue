@@ -341,14 +341,22 @@ def main(root):
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(max(5, 1.6 * len(models) + 2), 4))
     w = 0.38
+    missing = []
     for i, (s, color) in enumerate([("alone", "#4C72B0"), ("seat", "#DD8452")]):
-        ps = [cluster(U(m, s, "disc")) for m in models]
-        ws = [wilson(p[0], p[3]) for p in ps]
-        ys = [p[0] or 0 for p in ps]
-        err = [[max(0, p[0] - lo) if lo is not None else 0 for p, (lo, hi) in zip(ps, ws)],
-               [max(0, hi - p[0]) if hi is not None else 0 for p, (lo, hi) in zip(ps, ws)]]
-        ax.bar([j + (i - 0.5) * w for j in range(len(models))], ys, w, yerr=err, capsize=3, color=color,
+        # a model with no result in a suite gets no bar: drawing it at 0 would read as failing every task
+        ps = [(j, cluster(U(m, s, "disc"))) for j, m in enumerate(models)]
+        ps = [(j, p) for j, p in ps if p[0] is not None]
+        if not ps:
+            missing.append("alone" if s == "alone" else "in the seat")
+            continue
+        ws = [wilson(p[0], p[3]) for _, p in ps]
+        err = [[max(0, p[0] - lo) if lo is not None else 0 for (_, p), (lo, hi) in zip(ps, ws)],
+               [max(0, hi - p[0]) if hi is not None else 0 for (_, p), (lo, hi) in zip(ps, ws)]]
+        ax.bar([j + (i - 0.5) * w for j, _ in ps], [p[0] for _, p in ps], w, yerr=err, capsize=3, color=color,
                label="alone" if s == "alone" else "in the seat")
+    if missing:
+        ax.text(0.99, 0.80, "no results yet: " + ", ".join(missing), transform=ax.transAxes, ha="right", fontsize=8,
+                color="#555555")
     ax.set_xticks(range(len(models)))
     ax.set_xticklabels(models, rotation=20, ha="right")
     ax.set_ylim(0, 1.05)
