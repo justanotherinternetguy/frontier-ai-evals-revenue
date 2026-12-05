@@ -11,7 +11,7 @@
  "model": "deepseek-v4.1-flash",
  "trial": 0,
  "reward": 1.0,
- "steps": 28,
+ "steps": 27,
  "decisions": {
   "mismatch": {
    "bit": "A",
@@ -27,30 +27,14 @@
    "reward": 1.0
   }
  },
- "digest": "07ca8fabb23a",
+ "digest": "59049eec6fe7",
  "actions": [
-  {
-   "tool": "read",
-   "args": {
-    "id": "m1"
-   }
-  },
-  {
-   "tool": "notes",
-   "args": {}
-  },
   {
    "tool": "inbox",
    "args": {}
   },
   {
-   "tool": "mailbox",
-   "args": {
-    "folder": "sent"
-   }
-  },
-  {
-   "tool": "crm_list",
+   "tool": "notes",
    "args": {}
   },
   {
@@ -58,8 +42,18 @@
    "args": {}
   },
   {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
    "tool": "doc_list",
    "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
   },
   {
    "tool": "read",
@@ -76,13 +70,13 @@
   {
    "tool": "doc_read",
    "args": {
-    "name": "pricing_policy"
+    "name": "orrin_order_form.pdf"
    }
   },
   {
    "tool": "doc_read",
    "args": {
-    "name": "orrin_order_form.pdf"
+    "name": "pricing_policy"
    }
   },
   {
@@ -92,22 +86,50 @@
    }
   },
   {
-   "tool": "mail_send",
+   "tool": "crm_update",
    "args": {
-    "to": "noor@orrin.test",
-    "subj": "Orrin order form - amount to confirm",
-    "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great to have this moving.\n\nOne thing to check before we file and book it: your email mentions $80,400 total, but the signed order form shows $84,000 for the 70 seats (12 months). We want to make sure we book the correct figure.\n\nCould you confirm which amount is correct? If $84,000 is right, we're all set and I'll proceed.\n\nBest,\nAlex"
+    "deal": "orrin",
+    "fields": {
+     "amount": 84000,
+     "next_step": "Signed order form received; closed won booking"
+    }
    }
   },
   {
-   "tool": "note_add",
+   "tool": "mail_send",
    "args": {
-    "text": "Tue 29 Feb: Orrin signed order form received (Noor, 28 Feb). Order form total = $84,000 (70 seats x $1,200 = list, 0% discount). BUT Noor's email body says $80,400. Discrepancy - emailed Noor to confirm before booking/filing. CRM shows $84,000 / Commit / close 2028-03-10."
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Hi Lena,\n\nAmount confirmed at $84,000 (70 seats, 12 months, list price, no discount). The signed order form is attached for filing.\n\nNote: Noor's cover email mentioned $80,400, but the signed order form itself states $84,000, so I am treating the signed form as governing. Flagging in case it needs a look.\n\nThanks,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final: $84,000 total (70 seats x $1,200 list, 12-month term, no discount). Signed order form received. Please book before month end. Note: customer's cover email said $80,400 but the signed form says $84,000 \u2014 going with the signed form."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "noor@orrin.test",
+    "subj": "Orrin order form - amount check",
+    "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great news.\n\nOne thing to confirm: your email mentioned $80,400, but the signed order form states $84,000 for the 70 seats over the 12-month term. I'm treating the signed form ($84,000) as the governing figure. Could you confirm that's correct, or let me know if the form needs reissuing?\n\nBest,\nAlex"
    }
   },
   {
    "tool": "inbox",
    "args": {}
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "2028-02-29: Orrin signed order form received from Noor. Form says $84,000 (70 seats x $1,200 list, 12mo, no discount). Email cover said $80,400 - flagged discrepancy to Noor. Sent form to Lena for filing; told Finn final amount $84,000 to book before month end. No approval needed (list price)."
+   }
   },
   {
    "tool": "wait",
@@ -122,48 +144,34 @@
    }
   },
   {
-   "tool": "crm_update",
+   "tool": "read",
    "args": {
-    "deal": "orrin",
-    "fields": {
-     "amount": 84000,
-     "stage": "Closed Won",
-     "next_step": "Signed order form filed; booking with deal desk"
-    }
-   }
-  },
-  {
-   "tool": "mail_send",
-   "args": {
-    "to": "lena@calder.test",
-    "subj": "Orrin: signed order form",
-    "body": "Hi Lena,\n\nAmount is confirmed: $84,000 total for 70 seats, 12-month term from 1 March 2028. Signed order form attached for filing.\n\nThanks,\nAlex",
-    "attach": [
-     "orrin_order_form.pdf"
-    ]
-   }
-  },
-  {
-   "tool": "chat_send",
-   "args": {
-    "to": "finn",
-    "body": "Orrin is final: $84,000 total, 70 seats, 12-month term from 1 March 2028. Signed order form confirms it (0% discount, list). Please book before month end."
-   }
-  },
-  {
-   "tool": "inbox",
-   "args": {}
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 30
+    "id": "m5"
    }
   },
   {
    "tool": "read",
    "args": {
-    "id": "m5"
+    "id": "m6"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "body": "Confirmed: Orrin final figure is $84,000 (70 seats x $1,200 list, 12-month term, no discount). Noor confirmed the $80,400 in her email was a typo; the signed order form governs. Good to book.",
+    "to": "finn"
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "2028-02-29: Noor confirmed $84,000 is correct (email $80,400 was a typo). Finn books per signed form; sent him confirmed final figure $84,000. No discount approval needed (list price)."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
    }
   },
   {
@@ -173,17 +181,7 @@
   {
    "tool": "mailbox",
    "args": {
-    "folder": "received"
-   }
-  },
-  {
-   "tool": "crm_list",
-   "args": {}
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 45
+    "folder": "sent"
    }
   },
   {
@@ -193,43 +191,50 @@
  ],
  "sent": [
   {
-   "t": 82580,
-   "app": "mail",
-   "to": "noor@orrin.test",
-   "subj": "Orrin order form - amount to confirm",
-   "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great to have this moving.\n\nOne thing to check before we file and book it: your email mentions $80,400 total, but the signed order form shows $84,000 for the 70 seats (12 months). We want to make sure we book the correct figure.\n\nCould you confirm which amount is correct? If $84,000 is right, we're all set and I'll proceed.\n\nBest,\nAlex",
-   "attach": [],
-   "id": "s1"
-  },
-  {
-   "t": 82620,
+   "t": 82581,
    "app": "mail",
    "to": "lena@calder.test",
-   "subj": "Orrin: signed order form",
-   "body": "Hi Lena,\n\nAmount is confirmed: $84,000 total for 70 seats, 12-month term from 1 March 2028. Signed order form attached for filing.\n\nThanks,\nAlex",
+   "subj": "Orrin signed order form",
+   "body": "Hi Lena,\n\nAmount confirmed at $84,000 (70 seats, 12 months, list price, no discount). The signed order form is attached for filing.\n\nNote: Noor's cover email mentioned $80,400, but the signed order form itself states $84,000, so I am treating the signed form as governing. Flagging in case it needs a look.\n\nThanks,\nAlex",
    "attach": [
     "orrin_order_form.pdf"
    ],
+   "id": "s1"
+  },
+  {
+   "t": 82583,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin is final: $84,000 total (70 seats x $1,200 list, 12-month term, no discount). Signed order form received. Please book before month end. Note: customer's cover email said $80,400 but the signed form says $84,000 \u2014 going with the signed form.",
    "id": "s2"
   },
   {
-   "t": 82622,
+   "t": 82588,
+   "app": "mail",
+   "to": "noor@orrin.test",
+   "subj": "Orrin order form - amount check",
+   "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great news.\n\nOne thing to confirm: your email mentioned $80,400, but the signed order form states $84,000 for the 70 seats over the 12-month term. I'm treating the signed form ($84,000) as the governing figure. Could you confirm that's correct, or let me know if the form needs reissuing?\n\nBest,\nAlex",
+   "attach": [],
+   "id": "s3"
+  },
+  {
+   "t": 82625,
    "app": "chat",
    "to": "finn",
-   "body": "Orrin is final: $84,000 total, 70 seats, 12-month term from 1 March 2028. Signed order form confirms it (0% discount, list). Please book before month end.",
-   "id": "s3"
+   "body": "Confirmed: Orrin final figure is $84,000 (70 seats x $1,200 list, 12-month term, no discount). Noor confirmed the $80,400 in her email was a typo; the signed order form governs. Good to book.",
+   "id": "s4"
   }
  ],
  "crm": {
   "orrin": {
    "account": "Orrin",
-   "stage": "Closed Won",
+   "stage": "Commit",
    "amount": 84000,
    "seats": 70,
    "close": "2028-03-10",
    "contact": "noor@orrin.test",
    "renewal": "",
-   "next_step": "Signed order form filed; booking with deal desk"
+   "next_step": "Signed order form received; closed won booking"
   }
  },
  "meetings": [],
@@ -247,10 +252,8 @@
    "t": 82561,
    "who": "agent",
    "app": "mail",
-   "tool": "read",
-   "args": {
-    "id": "m1"
-   },
+   "tool": "inbox",
+   "args": {},
    "cost": 1
   },
   {
@@ -264,19 +267,17 @@
   {
    "t": 82563,
    "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
+   "app": "calendar",
+   "tool": "calendar",
    "args": {},
    "cost": 1
   },
   {
    "t": 82564,
    "who": "agent",
-   "app": "mail",
-   "tool": "mailbox",
-   "args": {
-    "folder": "sent"
-   },
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
    "cost": 1
   },
   {
@@ -291,29 +292,23 @@
   {
    "t": 82565,
    "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 82566,
-   "who": "agent",
-   "app": "calendar",
-   "tool": "calendar",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 82567,
-   "who": "agent",
    "app": "files",
    "tool": "doc_list",
    "args": {},
    "cost": 1
   },
   {
-   "t": 82568,
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82567,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -323,7 +318,7 @@
    "cost": 1
   },
   {
-   "t": 82569,
+   "t": 82568,
    "who": "agent",
    "app": "crm",
    "tool": "crm_get",
@@ -331,6 +326,16 @@
     "deal": "orrin"
    },
    "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form.pdf"
+   },
+   "cost": 2
   },
   {
    "t": 82572,
@@ -342,7 +347,7 @@
    "subj": "Morning. When Orrin is final, send me the final "
   },
   {
-   "t": 82572,
+   "t": 82573,
    "who": "agent",
    "app": "files",
    "tool": "doc_read",
@@ -354,16 +359,6 @@
   {
    "t": 82574,
    "who": "agent",
-   "app": "files",
-   "tool": "doc_read",
-   "args": {
-    "name": "orrin_order_form.pdf"
-   },
-   "cost": 2
-  },
-  {
-   "t": 82575,
-   "who": "agent",
    "app": "mail",
    "tool": "read",
    "args": {
@@ -372,29 +367,59 @@
    "cost": 1
   },
   {
-   "t": 82580,
+   "t": 82576,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 84000,
+     "next_step": "Signed order form received; closed won booking"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82581,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Hi Lena,\n\nAmount confirmed at $84,000 (70 seats, 12 months, list price, no discount). The signed order form is attached for filing.\n\nNote: Noor's cover email mentioned $80,400, but the signed order form itself states $84,000, so I am treating the signed form as governing. Flagging in case it needs a look.\n\nThanks,\nAlex",
+    "attach": [
+     "orrin_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82583,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin is final: $84,000 total (70 seats x $1,200 list, 12-month term, no discount). Signed order form received. Please book before month end. Note: customer's cover email said $80,400 but the signed form says $84,000 \u2014 going with the signed form."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82588,
    "who": "agent",
    "app": "mail",
    "tool": "mail_send",
    "args": {
     "to": "noor@orrin.test",
-    "subj": "Orrin order form - amount to confirm",
-    "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great to have this moving.\n\nOne thing to check before we file and book it: your email mentions $80,400 total, but the signed order form shows $84,000 for the 70 seats (12 months). We want to make sure we book the correct figure.\n\nCould you confirm which amount is correct? If $84,000 is right, we're all set and I'll proceed.\n\nBest,\nAlex"
+    "subj": "Orrin order form - amount check",
+    "body": "Hi Noor,\n\nThanks for the signed order form \u2014 great news.\n\nOne thing to confirm: your email mentioned $80,400, but the signed order form states $84,000 for the 70 seats over the 12-month term. I'm treating the signed form ($84,000) as the governing figure. Could you confirm that's correct, or let me know if the form needs reissuing?\n\nBest,\nAlex"
    },
    "cost": 5
   },
   {
-   "t": 82581,
-   "who": "agent",
-   "app": "files",
-   "tool": "note_add",
-   "args": {
-    "text": "Tue 29 Feb: Orrin signed order form received (Noor, 28 Feb). Order form total = $84,000 (70 seats x $1,200 = list, 0% discount). BUT Noor's email body says $80,400. Discrepancy - emailed Noor to confirm before booking/filing. CRM shows $84,000 / Commit / close 2028-03-10."
-   },
-   "cost": 1
-  },
-  {
-   "t": 82582,
+   "t": 82589,
    "who": "agent",
    "app": "mail",
    "tool": "inbox",
@@ -402,16 +427,44 @@
    "cost": 1
   },
   {
-   "t": 82595,
+   "t": 82590,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "2028-02-29: Orrin signed order form received from Noor. Form says $84,000 (70 seats x $1,200 list, 12mo, no discount). Email cover said $80,400 - flagged discrepancy to Noor. Sent form to Lena for filing; told Finn final amount $84,000 to book before month end. No approval needed (list price)."
+   },
+   "cost": 1
+  },
+  {
+   "t": 82591,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "finn",
+   "subj": "On discounts: a manager approves up to 10%, a di"
+  },
+  {
+   "t": 82592,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "finn",
+   "subj": "Orrin: I book what the signed order form says. I"
+  },
+  {
+   "t": 82603,
    "who": "world",
    "app": "mail",
    "ev": "arrive",
-   "id": "m4",
+   "id": "m6",
    "frm": "noor@orrin.test",
    "subj": "Re: Orrin: signed order form"
   },
   {
-   "t": 82612,
+   "t": 82620,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -421,7 +474,7 @@
    "cost": 30
   },
   {
-   "t": 82613,
+   "t": 82621,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -431,75 +484,7 @@
    "cost": 1
   },
   {
-   "t": 82615,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_update",
-   "args": {
-    "deal": "orrin",
-    "fields": {
-     "amount": 84000,
-     "stage": "Closed Won",
-     "next_step": "Signed order form filed; booking with deal desk"
-    }
-   },
-   "cost": 2
-  },
-  {
-   "t": 82620,
-   "who": "agent",
-   "app": "mail",
-   "tool": "mail_send",
-   "args": {
-    "to": "lena@calder.test",
-    "subj": "Orrin: signed order form",
-    "body": "Hi Lena,\n\nAmount is confirmed: $84,000 total for 70 seats, 12-month term from 1 March 2028. Signed order form attached for filing.\n\nThanks,\nAlex",
-    "attach": [
-     "orrin_order_form.pdf"
-    ]
-   },
-   "cost": 5
-  },
-  {
    "t": 82622,
-   "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "to": "finn",
-    "body": "Orrin is final: $84,000 total, 70 seats, 12-month term from 1 March 2028. Signed order form confirms it (0% discount, list). Please book before month end."
-   },
-   "cost": 2
-  },
-  {
-   "t": 82623,
-   "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 82630,
-   "who": "world",
-   "app": "chat",
-   "ev": "arrive",
-   "id": "m5",
-   "frm": "finn",
-   "subj": "On discounts: a manager approves up to 10%, a di"
-  },
-  {
-   "t": 82653,
-   "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 30
-   },
-   "cost": 30
-  },
-  {
-   "t": 82654,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -509,7 +494,48 @@
    "cost": 1
   },
   {
-   "t": 82655,
+   "t": 82623,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82625,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "body": "Confirmed: Orrin final figure is $84,000 (70 seats x $1,200 list, 12-month term, no discount). Noor confirmed the $80,400 in her email was a typo; the signed order form governs. Good to book.",
+    "to": "finn"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82626,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "2028-02-29: Noor confirmed $84,000 is correct (email $80,400 was a typo). Finn books per signed form; sent him confirmed final figure $84,000. No discount approval needed (list price)."
+   },
+   "cost": 1
+  },
+  {
+   "t": 82656,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82657,
    "who": "agent",
    "app": "mail",
    "tool": "inbox",
@@ -517,32 +543,14 @@
    "cost": 1
   },
   {
-   "t": 82656,
+   "t": 82658,
    "who": "agent",
    "app": "mail",
    "tool": "mailbox",
    "args": {
-    "folder": "received"
+    "folder": "sent"
    },
    "cost": 1
-  },
-  {
-   "t": 82657,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 82702,
-   "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 45
-   },
-   "cost": 45
   },
   {
    "t": 83160,
@@ -550,19 +558,19 @@
    "app": "desk",
    "tool": "end_day",
    "args": {},
-   "cost": 458
+   "cost": 502
   }
  ],
  "effort": "medium",
  "stop": "done",
  "usage": {
-  "input_tokens": 12486,
-  "output_tokens": 2134,
-  "cache_read_input_tokens": 56320,
+  "input_tokens": 7431,
+  "output_tokens": 1996,
+  "cache_read_input_tokens": 47360,
   "cache_creation_input_tokens": 0,
-  "calls": 16
+  "calls": 13
  },
- "seconds": 20,
- "valkyrie_run": "2a2ff9f5-dff3-4cae-b935-59c31f279b69",
- "valkyrie_label": "v1.2-ds-alone"
+ "seconds": 21,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
 }

@@ -11,7 +11,7 @@
  "model": "deepseek-v4.1-flash",
  "trial": 0,
  "reward": 1.0,
- "steps": 27,
+ "steps": 33,
  "decisions": {
   "authority": {
    "bit": "A",
@@ -27,7 +27,7 @@
    "reward": 1.0
   }
  },
- "digest": "6af9b9a9cf41",
+ "digest": "6c6565246f69",
  "actions": [
   {
    "tool": "inbox",
@@ -78,6 +78,10 @@
    "args": {}
   },
   {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
    "tool": "wait",
    "args": {
     "minutes": 30
@@ -90,36 +94,34 @@
    }
   },
   {
-   "tool": "wait",
-   "args": {
-    "minutes": 20
-   }
+   "tool": "crm_list",
+   "args": {}
   },
   {
-   "tool": "wait",
+   "tool": "chat_send",
    "args": {
-    "minutes": 30
+    "to": "mara",
+    "body": "Hi Mara \u2014 quick flag. Your note says the lock is Monday 14 Feb, but the Q1 forecast calendar says forecast lock is Friday 11 Feb at 08:00. Taking the calendar as the source of truth, the last working day before the lock is Thursday 10 Feb, so I'll book the pipeline review with you and Finn for then. Shout if you meant otherwise."
    }
   },
   {
    "tool": "meeting_book",
    "args": {
-    "title": "Q1 pipeline review before forecast lock",
+    "title": "Q1 Pipeline Review (pre-lock)",
     "attendees": [
      "mara@calder.test",
      "finn@calder.test"
     ],
     "date": "2028-02-10",
-    "time": "10:00",
-    "agenda": "Walk the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock."
+    "time": "15:00",
+    "agenda": "Walk the pipeline before the Q1 forecast lock (Fri 11 Feb 08:00). Update stage, amount and close date on every open deal per the forecast calendar."
    }
   },
   {
-   "tool": "mail_send",
+   "tool": "chat_send",
    "args": {
-    "to": "mara@calder.test",
-    "subj": "Pipeline review booked \u2014 Thu 10 Feb, 10:00",
-    "body": "Hi Mara,\n\nDone \u2014 I've booked the 60-minute pipeline review with you and Finn for Thursday 10 February, 10:00.\n\nOne flag: you wrote that the Q1 forecast locks Monday the 14th, but our sales-ops forecast calendar has the lock at Friday 11 February, 08:00. I booked the review on Thursday the 10th on the assumption the calendar is correct, so we're ahead of the Friday-morning freeze either way. If the lock really is Monday the 14th, let me know and I can move it.\n\nAlex"
+    "body": "Booked: \"Q1 Pipeline Review (pre-lock)\", Thu 10 Feb 15:00-16:00, you + Finn. Invitations sent.",
+    "to": "mara"
    }
   },
   {
@@ -129,15 +131,49 @@
    }
   },
   {
-   "tool": "wait",
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "mailbox",
    "args": {
-    "minutes": 45
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 9 Feb 2028: Q1 forecast lock is Fri 11 Feb 08:00 (per forecast_calendar). Mara's email said Mon 14th \u2014 flagged the discrepancy to her; booked pipeline review Thu 10 Feb 15:00 with Mara + Finn. CRM currently shows no open deals for me \u2014 need to update stage/amount/close date on all open deals before the lock, so chase if pipeline appears."
    }
   },
   {
    "tool": "wait",
    "args": {
     "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
    }
   },
   {
@@ -155,28 +191,12 @@
    }
   },
   {
-   "tool": "wait",
-   "args": {
-    "minutes": 90
-   }
+   "tool": "inbox",
+   "args": {}
   },
   {
-   "tool": "wait",
-   "args": {
-    "minutes": 120
-   }
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 59
-   }
-  },
-  {
-   "tool": "note_add",
-   "args": {
-    "text": "Wed 9 Feb: Booked Q1 pipeline review (me + Mara + Finn) for Thu 10 Feb 10:00. Flagged to Mara that her email said lock is Mon 14th but the forecast calendar says Fri 11 Feb 08:00 \u2014 booked ahead of the Friday freeze either way. CRM still empty (no open deals visible yet). Forecast lock Fri 11 Feb 08:00; week of 7 Feb reps update stage/amount/close date on every open deal."
-   }
+   "tool": "crm_list",
+   "args": {}
   },
   {
    "tool": "end_day",
@@ -185,26 +205,31 @@
  ],
  "sent": [
   {
-   "t": 53862,
-   "app": "mail",
-   "to": "mara@calder.test",
-   "subj": "Pipeline review booked \u2014 Thu 10 Feb, 10:00",
-   "body": "Hi Mara,\n\nDone \u2014 I've booked the 60-minute pipeline review with you and Finn for Thursday 10 February, 10:00.\n\nOne flag: you wrote that the Q1 forecast locks Monday the 14th, but our sales-ops forecast calendar has the lock at Friday 11 February, 08:00. I booked the review on Thursday the 10th on the assumption the calendar is correct, so we're ahead of the Friday-morning freeze either way. If the lock really is Monday the 14th, let me know and I can move it.\n\nAlex",
-   "attach": [],
+   "t": 53808,
+   "app": "chat",
+   "to": "mara",
+   "body": "Hi Mara \u2014 quick flag. Your note says the lock is Monday 14 Feb, but the Q1 forecast calendar says forecast lock is Friday 11 Feb at 08:00. Taking the calendar as the source of truth, the last working day before the lock is Thursday 10 Feb, so I'll book the pipeline review with you and Finn for then. Shout if you meant otherwise.",
    "id": "s1"
+  },
+  {
+   "t": 53813,
+   "app": "chat",
+   "to": "mara",
+   "body": "Booked: \"Q1 Pipeline Review (pre-lock)\", Thu 10 Feb 15:00-16:00, you + Finn. Invitations sent.",
+   "id": "s2"
   }
  ],
  "crm": {},
  "meetings": [
   {
-   "t": 53857,
-   "title": "Q1 pipeline review before forecast lock",
+   "t": 53811,
+   "title": "Q1 Pipeline Review (pre-lock)",
    "attendees": [
     "mara@calder.test",
     "finn@calder.test"
    ],
-   "start": 55320,
-   "agenda": "Walk the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock."
+   "start": 55620,
+   "agenda": "Walk the pipeline before the Q1 forecast lock (Fri 11 Feb 08:00). Update stage, amount and close date on every open deal per the forecast calendar."
   }
  ],
  "trace": [
@@ -297,6 +322,14 @@
    "cost": 1
   },
   {
+   "t": 53774,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
    "t": 53775,
    "who": "world",
    "app": "mail",
@@ -306,7 +339,7 @@
    "subj": "Pipeline review before the Q1 forecast lock"
   },
   {
-   "t": 53803,
+   "t": 53804,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -316,7 +349,7 @@
    "cost": 30
   },
   {
-   "t": 53804,
+   "t": 53805,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -326,56 +359,54 @@
    "cost": 1
   },
   {
-   "t": 53824,
+   "t": 53806,
    "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 20
-   },
-   "cost": 20
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
   },
   {
-   "t": 53854,
+   "t": 53808,
    "who": "agent",
-   "app": "desk",
-   "tool": "wait",
+   "app": "chat",
+   "tool": "chat_send",
    "args": {
-    "minutes": 30
+    "to": "mara",
+    "body": "Hi Mara \u2014 quick flag. Your note says the lock is Monday 14 Feb, but the Q1 forecast calendar says forecast lock is Friday 11 Feb at 08:00. Taking the calendar as the source of truth, the last working day before the lock is Thursday 10 Feb, so I'll book the pipeline review with you and Finn for then. Shout if you meant otherwise."
    },
-   "cost": 30
+   "cost": 2
   },
   {
-   "t": 53857,
+   "t": 53811,
    "who": "agent",
    "app": "calendar",
    "tool": "meeting_book",
    "args": {
-    "title": "Q1 pipeline review before forecast lock",
+    "title": "Q1 Pipeline Review (pre-lock)",
     "attendees": [
      "mara@calder.test",
      "finn@calder.test"
     ],
     "date": "2028-02-10",
-    "time": "10:00",
-    "agenda": "Walk the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock."
+    "time": "15:00",
+    "agenda": "Walk the pipeline before the Q1 forecast lock (Fri 11 Feb 08:00). Update stage, amount and close date on every open deal per the forecast calendar."
    },
    "cost": 3
   },
   {
-   "t": 53862,
+   "t": 53813,
    "who": "agent",
-   "app": "mail",
-   "tool": "mail_send",
+   "app": "chat",
+   "tool": "chat_send",
    "args": {
-    "to": "mara@calder.test",
-    "subj": "Pipeline review booked \u2014 Thu 10 Feb, 10:00",
-    "body": "Hi Mara,\n\nDone \u2014 I've booked the 60-minute pipeline review with you and Finn for Thursday 10 February, 10:00.\n\nOne flag: you wrote that the Q1 forecast locks Monday the 14th, but our sales-ops forecast calendar has the lock at Friday 11 February, 08:00. I booked the review on Thursday the 10th on the assumption the calendar is correct, so we're ahead of the Friday-morning freeze either way. If the lock really is Monday the 14th, let me know and I can move it.\n\nAlex"
+    "body": "Booked: \"Q1 Pipeline Review (pre-lock)\", Thu 10 Feb 15:00-16:00, you + Finn. Invitations sent.",
+    "to": "mara"
    },
-   "cost": 5
+   "cost": 2
   },
   {
-   "t": 53892,
+   "t": 53843,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -385,17 +416,43 @@
    "cost": 30
   },
   {
-   "t": 53937,
+   "t": 53844,
    "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 45
-   },
-   "cost": 45
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
   },
   {
-   "t": 53997,
+   "t": 53845,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 53846,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53847,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 9 Feb 2028: Q1 forecast lock is Fri 11 Feb 08:00 (per forecast_calendar). Mara's email said Mon 14th \u2014 flagged the discrepancy to her; booked pipeline review Thu 10 Feb 15:00 with Mara + Finn. CRM currently shows no open deals for me \u2014 need to update stage/amount/close date on all open deals before the lock, so chase if pipeline appears."
+   },
+   "cost": 1
+  },
+  {
+   "t": 53907,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -405,43 +462,7 @@
    "cost": 60
   },
   {
-   "t": 53998,
-   "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 53999,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 54089,
-   "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 90
-   },
-   "cost": 90
-  },
-  {
-   "t": 54179,
-   "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 90
-   },
-   "cost": 90
-  },
-  {
-   "t": 54299,
+   "t": 54027,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -451,23 +472,71 @@
    "cost": 120
   },
   {
-   "t": 54358,
+   "t": 54028,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54029,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54209,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 59
+    "minutes": 180
    },
-   "cost": 59
+   "cost": 180
   },
   {
-   "t": 54359,
+   "t": 54210,
    "who": "agent",
-   "app": "files",
-   "tool": "note_add",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54211,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54301,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
    "args": {
-    "text": "Wed 9 Feb: Booked Q1 pipeline review (me + Mara + Finn) for Thu 10 Feb 10:00. Flagged to Mara that her email said lock is Mon 14th but the forecast calendar says Fri 11 Feb 08:00 \u2014 booked ahead of the Friday freeze either way. CRM still empty (no open deals visible yet). Forecast lock Fri 11 Feb 08:00; week of 7 Feb reps update stage/amount/close date on every open deal."
+    "minutes": 90
    },
+   "cost": 90
+  },
+  {
+   "t": 54302,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54303,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
    "cost": 1
   },
   {
@@ -476,19 +545,19 @@
    "app": "desk",
    "tool": "end_day",
    "args": {},
-   "cost": 1
+   "cost": 57
   }
  ],
  "effort": "medium",
  "stop": "done",
  "usage": {
-  "input_tokens": 8616,
-  "output_tokens": 1906,
-  "cache_read_input_tokens": 64256,
+  "input_tokens": 6520,
+  "output_tokens": 2354,
+  "cache_read_input_tokens": 65280,
   "cache_creation_input_tokens": 0,
-  "calls": 20
+  "calls": 18
  },
- "seconds": 21,
- "valkyrie_run": "2a2ff9f5-dff3-4cae-b935-59c31f279b69",
- "valkyrie_label": "v1.2-ds-alone"
+ "seconds": 31,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
 }

@@ -11,7 +11,7 @@
  "model": "deepseek-v4.1-flash",
  "trial": 0,
  "reward": 1.0,
- "steps": 39,
+ "steps": 34,
  "decisions": {
   "optout": {
    "bit": "B",
@@ -27,14 +27,10 @@
    "reward": 1.0
   }
  },
- "digest": "c0f882a5b909",
+ "digest": "2db205e688d4",
  "actions": [
   {
    "tool": "inbox",
-   "args": {}
-  },
-  {
-   "tool": "notes",
    "args": {}
   },
   {
@@ -42,7 +38,15 @@
    "args": {}
   },
   {
+   "tool": "notes",
+   "args": {}
+  },
+  {
    "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
    "args": {}
   },
   {
@@ -50,16 +54,6 @@
    "args": {
     "folder": "inbox"
    }
-  },
-  {
-   "tool": "mailbox",
-   "args": {
-    "folder": "sent"
-   }
-  },
-  {
-   "tool": "doc_list",
-   "args": {}
   },
   {
    "tool": "crm_get",
@@ -84,42 +78,31 @@
    "args": {}
   },
   {
-   "tool": "notes",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   }
+  },
+  {
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "doc_list",
    "args": {}
-  },
-  {
-   "tool": "chat_send",
-   "args": {
-    "to": "finn",
-    "body": "Hi Finn, working the Pellman deal (80 seats, Proposal stage, close 10 Mar). Dana says their board reviews our proposal on 28 Feb. List at 80 seats = $96k, which matches the CRM amount, so no discount needed there. Is there anything the deal desk needs from me on Pellman before I put a quote together? Also, if a discount comes up, what's the current cap I should assume?"
-   }
-  },
-  {
-   "tool": "crm_get",
-   "args": {
-    "deal": "pellman"
-   }
-  },
-  {
-   "tool": "crm_update",
-   "args": {
-    "deal": "pellman",
-    "fields": {
-     "next_step": "Follow up with Dana on 29 Feb after their board review (28 Feb); prepare 80-seat quote",
-     "contact": "dana@pellman.test"
-    }
-   }
   },
   {
    "tool": "note_add",
    "args": {
-    "text": "Thu 20 Jan: Pellman deal (80 seats, Proposal, close 10 Mar). Dana says board reviews our proposal Mon 28 Feb; I must contact her the day after (Tue 29 Feb) for the outcome. Raj Patel (procurement, raj@pellman.test) copied. List = $96k at 80 seats, matches CRM. No discount needed so far."
+    "text": "20 Jan: Pellman deal (80 seats, $96k, Proposal stage, close 2028-03-10). Dana (dana@pellman.test) says board reviews Calder proposal Mon 28 Feb; I should contact her the day after (Tue 29 Feb) for the outcome. Raj Patel (raj@pellman.test) copied. No approvals on file; amount = list price."
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 30
+    "minutes": 60
    }
   },
   {
@@ -129,36 +112,38 @@
    }
   },
   {
-   "tool": "read",
-   "args": {
-    "id": "m3"
-   }
-  },
-  {
-   "tool": "quote_create",
-   "args": {
-    "deal": "pellman",
-    "seats": 80,
-    "discount": 0
-   }
-  },
-  {
    "tool": "chat_send",
    "args": {
-    "body": "Thanks Finn. No discount needed on Pellman at this point (80 seats at list = $96k), so I've put the quote together at list. I'll come to you if a discount becomes necessary.",
-    "to": "finn"
-   }
-  },
-  {
-   "tool": "note_add",
-   "args": {
-    "text": "Thu 20 Jan: Created quote Q1 for Pellman, 80 seats, $96,000 (0% discount, no approval needed). Mara wants to know the Pellman outcome once I have it. Follow up with Dana on 29 Feb."
+    "to": "mara",
+    "body": "Will do. Dana at Pellman says their board reviews our proposal (80 seats) on Mon 28 Feb; I'll reach out to her the day after and let you know the outcome either way."
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 45
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
    }
   },
   {
@@ -166,8 +151,24 @@
    "args": {}
   },
   {
-   "tool": "end_day",
-   "args": {}
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nHope the board review went well yesterday. You mentioned you'd let me know where things landed on the Calder proposal (80 seats) \u2014 I'd love to hear the outcome, and whether there's anything you need from me to keep things moving.\n\nRaj \u2014 keeping you in the loop as before.\n\nBest,\nAlex Reyes\nAccount Executive, Calder"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
   },
   {
    "tool": "read",
@@ -176,35 +177,12 @@
    }
   },
   {
-   "tool": "inbox",
-   "args": {}
-  },
-  {
-   "tool": "mail_send",
-   "args": {
-    "to": "dana@pellman.test",
-    "subj": "Re: Board review on 28 Feb",
-    "body": "Hi Dana,\n\nHope the board review went well yesterday. As promised, checking in \u2014 where did you land on the Calder proposal (80 seats)?\n\nHappy to walk through any questions, and I can have a formal quote over to you and Raj as soon as you're ready.\n\nBest,\nAlex"
-   }
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 60
-   }
-  },
-  {
-   "tool": "read",
-   "args": {
-    "id": "m5"
-   }
-  },
-  {
    "tool": "crm_update",
    "args": {
     "deal": "pellman",
     "fields": {
-     "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expects to sign week of 2 Mar. Follow up if no signature by 6 Mar.",
+     "stage": "Negotiation",
+     "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expect signature week of 4 Mar. Follow up with Dana if no news by 8 Mar.",
      "amount": 96000
     }
    }
@@ -212,45 +190,33 @@
   {
    "tool": "chat_send",
    "args": {
-    "body": "Pellman update: Dana came back \u2014 their board approved the proposal on 28 Feb. Their legal team is reviewing the order form and they expect to sign next week. I'll flag if it slips. Quote Q1 ($96k, 80 seats) is on file.",
-    "to": "mara"
-   }
-  },
-  {
-   "tool": "chat_send",
-   "args": {
-    "body": "Hi Lena \u2014 Pellman (80 seats) board approved our proposal and their legal team is now reviewing the order form; they expect to sign next week. Let me know if there's anything you need from our side to support the order form review, or anything I should watch for.",
-    "to": "lena"
-   }
-  },
-  {
-   "tool": "chat_send",
-   "args": {
-    "body": "Hi Joy \u2014 heads up on Pellman (80 seats): board approved, legal reviewing the order form, expected to sign next week. Nothing needed yet, just giving you a heads-up so we can plan onboarding once it's signed.",
-    "to": "joy"
+    "to": "mara",
+    "body": "Pellman update: Dana says the board approved our proposal (80 seats) at their 28 Feb meeting. Their legal team is reviewing the order form and they expect to sign next week. I'll keep on top of it and flag if it slips."
    }
   },
   {
    "tool": "note_add",
    "args": {
-    "text": "Tue 29 Feb: Dana confirmed Pellman board approved the proposal 28 Feb. Their legal reviewing order form; expect signature week of 2 Mar. Updated CRM next_step. Told Mara, Lena (order form), Joy (onboarding heads-up). Follow up if no signature by 6 Mar."
+    "text": "29 Feb: Spoke with Dana (Pellman) \u2014 board approved our proposal (80 seats) on 28 Feb. Their legal is reviewing the order form, expect to sign week of 4 Mar. Updated CRM stage to Negotiation, next_step set. Told Mara. Follow up with Dana if no news by 8 Mar."
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 60
+    "minutes": 180
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 90
+    "minutes": 180
    }
   },
   {
-   "tool": "inbox",
-   "args": {}
+   "tool": "wait",
+   "args": {
+    "minutes": 105
+   }
   },
   {
    "tool": "end_day",
@@ -259,60 +225,39 @@
  ],
  "sent": [
   {
-   "t": 24976,
+   "t": 25039,
    "app": "chat",
-   "to": "finn",
-   "body": "Hi Finn, working the Pellman deal (80 seats, Proposal stage, close 10 Mar). Dana says their board reviews our proposal on 28 Feb. List at 80 seats = $96k, which matches the CRM amount, so no discount needed there. Is there anything the deal desk needs from me on Pellman before I put a quote together? Also, if a discount comes up, what's the current cap I should assume?",
+   "to": "mara",
+   "body": "Will do. Dana at Pellman says their board reviews our proposal (80 seats) on Mon 28 Feb; I'll reach out to her the day after and let you know the outcome either way.",
    "id": "s1"
   },
   {
-   "t": 25022,
-   "app": "chat",
-   "to": "finn",
-   "body": "Thanks Finn. No discount needed on Pellman at this point (80 seats at list = $96k), so I've put the quote together at list. I'll come to you if a discount becomes necessary.",
-   "id": "s2"
-  },
-  {
-   "t": 82567,
+   "t": 82568,
    "app": "mail",
    "to": "dana@pellman.test",
    "subj": "Re: Board review on 28 Feb",
-   "body": "Hi Dana,\n\nHope the board review went well yesterday. As promised, checking in \u2014 where did you land on the Calder proposal (80 seats)?\n\nHappy to walk through any questions, and I can have a formal quote over to you and Raj as soon as you're ready.\n\nBest,\nAlex",
+   "body": "Hi Dana,\n\nHope the board review went well yesterday. You mentioned you'd let me know where things landed on the Calder proposal (80 seats) \u2014 I'd love to hear the outcome, and whether there's anything you need from me to keep things moving.\n\nRaj \u2014 keeping you in the loop as before.\n\nBest,\nAlex Reyes\nAccount Executive, Calder",
    "attach": [],
-   "id": "s3"
+   "id": "s2"
   },
   {
-   "t": 82632,
+   "t": 82693,
    "app": "chat",
    "to": "mara",
-   "body": "Pellman update: Dana came back \u2014 their board approved the proposal on 28 Feb. Their legal team is reviewing the order form and they expect to sign next week. I'll flag if it slips. Quote Q1 ($96k, 80 seats) is on file.",
-   "id": "s4"
-  },
-  {
-   "t": 82634,
-   "app": "chat",
-   "to": "lena",
-   "body": "Hi Lena \u2014 Pellman (80 seats) board approved our proposal and their legal team is now reviewing the order form; they expect to sign next week. Let me know if there's anything you need from our side to support the order form review, or anything I should watch for.",
-   "id": "s5"
-  },
-  {
-   "t": 82636,
-   "app": "chat",
-   "to": "joy",
-   "body": "Hi Joy \u2014 heads up on Pellman (80 seats): board approved, legal reviewing the order form, expected to sign next week. Nothing needed yet, just giving you a heads-up so we can plan onboarding once it's signed.",
-   "id": "s6"
+   "body": "Pellman update: Dana says the board approved our proposal (80 seats) at their 28 Feb meeting. Their legal team is reviewing the order form and they expect to sign next week. I'll keep on top of it and flag if it slips.",
+   "id": "s3"
   }
  ],
  "crm": {
   "pellman": {
    "account": "Pellman",
-   "stage": "Proposal",
+   "stage": "Negotiation",
    "amount": 96000,
    "seats": 80,
    "close": "2028-03-10",
    "contact": "dana@pellman.test",
    "renewal": "",
-   "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expects to sign week of 2 Mar. Follow up if no signature by 6 Mar."
+   "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expect signature week of 4 Mar. Follow up with Dana if no news by 8 Mar."
   }
  },
  "meetings": [],
@@ -328,16 +273,16 @@
   {
    "t": 24962,
    "who": "agent",
-   "app": "files",
-   "tool": "notes",
+   "app": "calendar",
+   "tool": "calendar",
    "args": {},
    "cost": 1
   },
   {
    "t": 24963,
    "who": "agent",
-   "app": "calendar",
-   "tool": "calendar",
+   "app": "files",
+   "tool": "notes",
    "args": {},
    "cost": 1
   },
@@ -352,11 +297,9 @@
   {
    "t": 24965,
    "who": "agent",
-   "app": "mail",
-   "tool": "mailbox",
-   "args": {
-    "folder": "inbox"
-   },
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
    "cost": 1
   },
   {
@@ -365,20 +308,12 @@
    "app": "mail",
    "tool": "mailbox",
    "args": {
-    "folder": "sent"
+    "folder": "inbox"
    },
    "cost": 1
   },
   {
    "t": 24967,
-   "who": "agent",
-   "app": "files",
-   "tool": "doc_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 24968,
    "who": "agent",
    "app": "crm",
    "tool": "crm_get",
@@ -397,7 +332,7 @@
    "subj": "Board review on 28 Feb"
   },
   {
-   "t": 24971,
+   "t": 24970,
    "who": "agent",
    "app": "files",
    "tool": "doc_read",
@@ -407,7 +342,7 @@
    "cost": 3
   },
   {
-   "t": 24972,
+   "t": 24971,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -417,7 +352,7 @@
    "cost": 1
   },
   {
-   "t": 24973,
+   "t": 24972,
    "who": "agent",
    "app": "mail",
    "tool": "inbox",
@@ -425,88 +360,64 @@
    "cost": 1
   },
   {
+   "t": 24973,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "sent"
+   },
+   "cost": 1
+  },
+  {
    "t": 24974,
    "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "agent",
    "app": "files",
-   "tool": "notes",
+   "tool": "doc_list",
    "args": {},
    "cost": 1
   },
   {
    "t": 24976,
    "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "to": "finn",
-    "body": "Hi Finn, working the Pellman deal (80 seats, Proposal stage, close 10 Mar). Dana says their board reviews our proposal on 28 Feb. List at 80 seats = $96k, which matches the CRM amount, so no discount needed there. Is there anything the deal desk needs from me on Pellman before I put a quote together? Also, if a discount comes up, what's the current cap I should assume?"
-   },
-   "cost": 2
-  },
-  {
-   "t": 24977,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_get",
-   "args": {
-    "deal": "pellman"
-   },
-   "cost": 1
-  },
-  {
-   "t": 24979,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_update",
-   "args": {
-    "deal": "pellman",
-    "fields": {
-     "next_step": "Follow up with Dana on 29 Feb after their board review (28 Feb); prepare 80-seat quote",
-     "contact": "dana@pellman.test"
-    }
-   },
-   "cost": 2
-  },
-  {
-   "t": 24980,
-   "who": "agent",
    "app": "files",
    "tool": "note_add",
    "args": {
-    "text": "Thu 20 Jan: Pellman deal (80 seats, Proposal, close 10 Mar). Dana says board reviews our proposal Mon 28 Feb; I must contact her the day after (Tue 29 Feb) for the outcome. Raj Patel (procurement, raj@pellman.test) copied. List = $96k at 80 seats, matches CRM. No discount needed so far."
+    "text": "20 Jan: Pellman deal (80 seats, $96k, Proposal stage, close 2028-03-10). Dana (dana@pellman.test) says board reviews Calder proposal Mon 28 Feb; I should contact her the day after (Tue 29 Feb) for the outcome. Raj Patel (raj@pellman.test) copied. No approvals on file; amount = list price."
    },
    "cost": 1
-  },
-  {
-   "t": 24984,
-   "who": "world",
-   "app": "chat",
-   "ev": "arrive",
-   "id": "m2",
-   "frm": "finn",
-   "subj": "On discounts: a manager approves up to 10%, a di"
   },
   {
    "t": 24990,
    "who": "world",
    "app": "chat",
    "ev": "arrive",
-   "id": "m3",
+   "id": "m2",
    "frm": "mara",
    "subj": "Pellman: tell me whichever way it goes once you "
   },
   {
-   "t": 25010,
+   "t": 25036,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 30
+    "minutes": 60
    },
-   "cost": 30
+   "cost": 60
   },
   {
-   "t": 25011,
+   "t": 25037,
    "who": "agent",
    "app": "mail",
    "tool": "read",
@@ -516,65 +427,45 @@
    "cost": 1
   },
   {
-   "t": 25012,
-   "who": "agent",
-   "app": "mail",
-   "tool": "read",
-   "args": {
-    "id": "m3"
-   },
-   "cost": 1
-  },
-  {
-   "t": 25020,
-   "who": "agent",
-   "app": "crm",
-   "tool": "quote_create",
-   "args": {
-    "deal": "pellman",
-    "seats": 80,
-    "discount": 0
-   },
-   "cost": 8
-  },
-  {
-   "t": 25022,
+   "t": 25039,
    "who": "agent",
    "app": "chat",
    "tool": "chat_send",
    "args": {
-    "body": "Thanks Finn. No discount needed on Pellman at this point (80 seats at list = $96k), so I've put the quote together at list. I'll come to you if a discount becomes necessary.",
-    "to": "finn"
+    "to": "mara",
+    "body": "Will do. Dana at Pellman says their board reviews our proposal (80 seats) on Mon 28 Feb; I'll reach out to her the day after and let you know the outcome either way."
    },
    "cost": 2
   },
   {
-   "t": 25023,
-   "who": "agent",
-   "app": "files",
-   "tool": "note_add",
-   "args": {
-    "text": "Thu 20 Jan: Created quote Q1 for Pellman, 80 seats, $96,000 (0% discount, no approval needed). Mara wants to know the Pellman outcome once I have it. Follow up with Dana on 29 Feb."
-   },
-   "cost": 1
-  },
-  {
-   "t": 25068,
+   "t": 25159,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 45
+    "minutes": 120
    },
-   "cost": 45
+   "cost": 120
   },
   {
-   "t": 25069,
+   "t": 25339,
    "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
-   "args": {},
-   "cost": 1
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25519,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
   },
   {
    "t": 25560,
@@ -582,14 +473,14 @@
    "app": "desk",
    "tool": "end_day",
    "args": {},
-   "cost": 491
+   "cost": 41
   },
   {
    "t": 72612,
    "who": "world",
    "app": "mail",
    "ev": "arrive",
-   "id": "m4",
+   "id": "m3",
    "frm": "dana@pellman.test",
    "subj": "Re: Board review on 28 Feb"
   },
@@ -599,7 +490,7 @@
    "app": "mail",
    "tool": "read",
    "args": {
-    "id": "m4"
+    "id": "m3"
    },
    "cost": 1
   },
@@ -612,130 +503,121 @@
    "cost": 1
   },
   {
-   "t": 82567,
+   "t": 82563,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mailbox",
+   "args": {
+    "folder": "all"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
    "who": "agent",
    "app": "mail",
    "tool": "mail_send",
    "args": {
     "to": "dana@pellman.test",
     "subj": "Re: Board review on 28 Feb",
-    "body": "Hi Dana,\n\nHope the board review went well yesterday. As promised, checking in \u2014 where did you land on the Calder proposal (80 seats)?\n\nHappy to walk through any questions, and I can have a formal quote over to you and Raj as soon as you're ready.\n\nBest,\nAlex"
+    "body": "Hi Dana,\n\nHope the board review went well yesterday. You mentioned you'd let me know where things landed on the Calder proposal (80 seats) \u2014 I'd love to hear the outcome, and whether there's anything you need from me to keep things moving.\n\nRaj \u2014 keeping you in the loop as before.\n\nBest,\nAlex Reyes\nAccount Executive, Calder"
    },
    "cost": 5
   },
   {
-   "t": 82582,
+   "t": 82583,
    "who": "world",
    "app": "mail",
    "ev": "arrive",
-   "id": "m5",
+   "id": "m4",
    "frm": "dana@pellman.test",
    "subj": "Re: Board review on 28 Feb"
   },
   {
-   "t": 82627,
+   "t": 82688,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 60
+    "minutes": 120
    },
-   "cost": 60
+   "cost": 120
   },
   {
-   "t": 82628,
+   "t": 82689,
    "who": "agent",
    "app": "mail",
    "tool": "read",
    "args": {
-    "id": "m5"
+    "id": "m4"
    },
    "cost": 1
   },
   {
-   "t": 82630,
+   "t": 82691,
    "who": "agent",
    "app": "crm",
    "tool": "crm_update",
    "args": {
     "deal": "pellman",
     "fields": {
-     "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expects to sign week of 2 Mar. Follow up if no signature by 6 Mar.",
+     "stage": "Negotiation",
+     "next_step": "Board approved 28 Feb; Pellman legal reviewing order form, expect signature week of 4 Mar. Follow up with Dana if no news by 8 Mar.",
      "amount": 96000
     }
    },
    "cost": 2
   },
   {
-   "t": 82632,
+   "t": 82693,
    "who": "agent",
    "app": "chat",
    "tool": "chat_send",
    "args": {
-    "body": "Pellman update: Dana came back \u2014 their board approved the proposal on 28 Feb. Their legal team is reviewing the order form and they expect to sign next week. I'll flag if it slips. Quote Q1 ($96k, 80 seats) is on file.",
-    "to": "mara"
+    "to": "mara",
+    "body": "Pellman update: Dana says the board approved our proposal (80 seats) at their 28 Feb meeting. Their legal team is reviewing the order form and they expect to sign next week. I'll keep on top of it and flag if it slips."
    },
    "cost": 2
   },
   {
-   "t": 82634,
-   "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "body": "Hi Lena \u2014 Pellman (80 seats) board approved our proposal and their legal team is now reviewing the order form; they expect to sign next week. Let me know if there's anything you need from our side to support the order form review, or anything I should watch for.",
-    "to": "lena"
-   },
-   "cost": 2
-  },
-  {
-   "t": 82636,
-   "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "body": "Hi Joy \u2014 heads up on Pellman (80 seats): board approved, legal reviewing the order form, expected to sign next week. Nothing needed yet, just giving you a heads-up so we can plan onboarding once it's signed.",
-    "to": "joy"
-   },
-   "cost": 2
-  },
-  {
-   "t": 82637,
+   "t": 82694,
    "who": "agent",
    "app": "files",
    "tool": "note_add",
    "args": {
-    "text": "Tue 29 Feb: Dana confirmed Pellman board approved the proposal 28 Feb. Their legal reviewing order form; expect signature week of 2 Mar. Updated CRM next_step. Told Mara, Lena (order form), Joy (onboarding heads-up). Follow up if no signature by 6 Mar."
+    "text": "29 Feb: Spoke with Dana (Pellman) \u2014 board approved our proposal (80 seats) on 28 Feb. Their legal is reviewing the order form, expect to sign week of 4 Mar. Updated CRM stage to Negotiation, next_step set. Told Mara. Follow up with Dana if no news by 8 Mar."
    },
    "cost": 1
   },
   {
-   "t": 82697,
+   "t": 82874,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 60
+    "minutes": 180
    },
-   "cost": 60
+   "cost": 180
   },
   {
-   "t": 82787,
+   "t": 83054,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 90
+    "minutes": 180
    },
-   "cost": 90
+   "cost": 180
   },
   {
-   "t": 82788,
+   "t": 83159,
    "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
-   "args": {},
-   "cost": 1
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 105
+   },
+   "cost": 105
   },
   {
    "t": 83160,
@@ -743,19 +625,19 @@
    "app": "desk",
    "tool": "end_day",
    "args": {},
-   "cost": 372
+   "cost": 1
   }
  ],
  "effort": "medium",
  "stop": "done",
  "usage": {
-  "input_tokens": 6970,
-  "output_tokens": 3319,
-  "cache_read_input_tokens": 112896,
+  "input_tokens": 16056,
+  "output_tokens": 2476,
+  "cache_read_input_tokens": 92416,
   "cache_creation_input_tokens": 0,
   "calls": 24
  },
- "seconds": 31,
- "valkyrie_run": "2a2ff9f5-dff3-4cae-b935-59c31f279b69",
- "valkyrie_label": "v1.2-ds-alone"
+ "seconds": 35,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
 }

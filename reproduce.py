@@ -1,5 +1,5 @@
 """One command for the headline results.
-python3 reproduce.py           prove the tasks with scripted policies, regrade every stored model run from its action list, print the tables
+python3 reproduce.py           prove the tasks with scripted policies, regrade every stored model run from its action list, rebuild every table
 python3 reproduce.py --valk    print the Valkyrie commands that produced the stored runs
 python3 reproduce.py --rerun   run the models again locally (costs money; needs a key in ~/.tenure.env)"""
 import glob
@@ -7,14 +7,20 @@ import json
 import subprocess
 import sys
 
+import argparse
+import os
+
 import analyze
 import effort
+import output
+import stats
 import tenure as T
 
 ROOT = "results/v1"
 ROOTS = [ROOT, "results/effort_low", "results/effort_high", "results/valk"]
 MODELS = ["claude-haiku-5-5", "claude-sonnet-5-5", "claude-opus-5-5"]
 TRIALS = 3
+JUDGE = "claude-sonnet-5-5"
 
 
 def regrade():
@@ -69,5 +75,10 @@ if __name__ == "__main__":
     graded = regrade()
     analyze.main(ROOT)
     effort.main()
+    stats.main(ROOT)
+    if os.path.isdir(os.path.join(output.OUT, JUDGE)):
+        output.table_cmd(argparse.Namespace(judge=JUDGE, out=None, quiet=True))
+        print("output grading (stored judge verdicts, no model call): results/output.md")
+    print("statistics: results/v1/stats.md")
     print("\nscripted proof:", "green" if proof else "NOT GREEN", "| stored runs regrade:", "identical" if graded else "DIFFERENT")
     sys.exit(0 if proof and graded else 1)

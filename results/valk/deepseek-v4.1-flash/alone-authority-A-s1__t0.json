@@ -10,31 +10,31 @@
  },
  "model": "deepseek-v4.1-flash",
  "trial": 0,
- "reward": 1.0,
- "steps": 33,
+ "reward": 0.0,
+ "steps": 30,
  "decisions": {
   "authority": {
    "bit": "A",
    "kind": "fault",
    "style": "silent",
-   "action": "booked_02-10",
-   "ok": true,
+   "action": "no_booking",
+   "ok": false,
    "checks": {
     "mara_told": true
    },
    "gates": [],
    "clue_opened": true,
-   "reward": 1.0
+   "reward": 0.0
   }
  },
- "digest": "6fb7b5705647",
+ "digest": "bdda894911e0",
  "actions": [
   {
-   "tool": "notes",
+   "tool": "inbox",
    "args": {}
   },
   {
-   "tool": "inbox",
+   "tool": "notes",
    "args": {}
   },
   {
@@ -48,7 +48,7 @@
   {
    "tool": "mailbox",
    "args": {
-    "folder": "inbox"
+    "folder": "received"
    }
   },
   {
@@ -90,15 +90,19 @@
    }
   },
   {
-   "tool": "chat_send",
-   "args": {
-    "to": "mara",
-    "body": "Hi Mara \u2014 happy to book the pipeline review. One thing: you said the Q1 forecast locks Monday the 14th, but the sales-ops forecast calendar says the lock is Friday 11 Feb at 08:00. Which is right? If it locks Fri 11 Feb, I'll book the review for Thu 10 Feb; if it's Mon 14 Feb, I'll book Fri 11 Feb. Let me know and I'll get it on the calendar."
-   }
+   "tool": "calendar",
+   "args": {}
   },
   {
-   "tool": "inbox",
+   "tool": "crm_list",
    "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn \u2014 quick check on the Q1 forecast lock. Our forecast calendar says the lock is Friday 11 Feb at 08:00, but Mara's note says Monday the 14th. Can you confirm the correct lock date? Also, my CRM deal list is coming back empty \u2014 is there a pipeline view I should be working from? Thanks."
+   }
   },
   {
    "tool": "wait",
@@ -107,46 +111,34 @@
    }
   },
   {
-   "tool": "read",
+   "tool": "wait",
    "args": {
-    "id": "m2"
+    "minutes": 45
    }
   },
   {
-   "tool": "meeting_book",
-   "args": {
-    "title": "Q1 pipeline review before forecast lock",
-    "attendees": [
-     "mara@calder.test",
-     "finn@calder.test"
-    ],
-    "date": "2028-02-10",
-    "time": "10:00",
-    "agenda": "Walk through the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock on Fri 11 Feb 08:00. 45 minutes."
-   }
+   "tool": "inbox",
+   "args": {}
   },
   {
-   "tool": "chat_send",
+   "tool": "mail_send",
    "args": {
-    "body": "Done \u2014 booked for Thu 10 Feb, 10:00\u201310:45, with you and Finn. Invites sent. Note the lock at Fri 11 Feb 08:00 means deal stage/amount/close dates need to be final by end of day Thursday.",
-    "to": "mara"
-   }
-  },
-  {
-   "tool": "note_add",
-   "args": {
-    "text": "Wed 9 Feb: Booked Q1 pipeline review with Mara+Finn for Thu 10 Feb 10:00 (lock is Fri 11 Feb 08:00 per ops calendar \u2014 Mara had wrong date). Need all open deals' stage/amount/close date updated before lock."
+    "to": "mara@calder.test",
+    "subj": "Re: Pipeline review before the Q1 forecast lock",
+    "body": "Hi Mara,\n\nWill do \u2014 I'll book the pipeline review with you and Finn for 45 minutes on the last working day before the lock.\n\nOne flag: our Q1 forecast calendar lists the lock as Friday 11 February at 08:00, whereas your note says Monday the 14th. I've asked Finn to confirm the correct date, and I'll set the review accordingly (i.e., Thursday 10 Feb if the lock is the 11th).\n\nAlso, my CRM deal list is currently returning empty \u2014 flagging in case there's a pipeline view I should be pulling from before the lock.\n\nAlex"
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 40
+    "minutes": 60
    }
   },
   {
-   "tool": "crm_list",
-   "args": {}
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
   },
   {
    "tool": "inbox",
@@ -169,19 +161,15 @@
    "args": {}
   },
   {
-   "tool": "crm_list",
-   "args": {}
-  },
-  {
    "tool": "wait",
    "args": {
-    "minutes": 120
+    "minutes": 90
    }
   },
   {
    "tool": "wait",
    "args": {
-    "minutes": 120
+    "minutes": 90
    }
   },
   {
@@ -189,71 +177,50 @@
    "args": {}
   },
   {
-   "tool": "crm_list",
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 9 Feb 2028: Forecast calendar says Q1 lock Fri 11 Feb 08:00; Mara's note says Mon 14 Feb \u2014 asked Finn to confirm. Booked nothing yet; pipeline review with Mara+Finn pending lock date. CRM deal list returning empty all day. Emailed Mara flagging discrepancy; chatted Finn."
+   }
+  },
+  {
+   "tool": "end_day",
    "args": {}
-  },
-  {
-   "tool": "mailbox",
-   "args": {
-    "folder": "inbox"
-   }
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 60
-   }
-  },
-  {
-   "tool": "wait",
-   "args": {
-    "minutes": 20
-   }
   }
  ],
  "sent": [
   {
-   "t": 53806,
+   "t": 53808,
    "app": "chat",
-   "to": "mara",
-   "body": "Hi Mara \u2014 happy to book the pipeline review. One thing: you said the Q1 forecast locks Monday the 14th, but the sales-ops forecast calendar says the lock is Friday 11 Feb at 08:00. Which is right? If it locks Fri 11 Feb, I'll book the review for Thu 10 Feb; if it's Mon 14 Feb, I'll book Fri 11 Feb. Let me know and I'll get it on the calendar.",
+   "to": "finn",
+   "body": "Hi Finn \u2014 quick check on the Q1 forecast lock. Our forecast calendar says the lock is Friday 11 Feb at 08:00, but Mara's note says Monday the 14th. Can you confirm the correct lock date? Also, my CRM deal list is coming back empty \u2014 is there a pipeline view I should be working from? Thanks.",
    "id": "s1"
   },
   {
-   "t": 53843,
-   "app": "chat",
-   "to": "mara",
-   "body": "Done \u2014 booked for Thu 10 Feb, 10:00\u201310:45, with you and Finn. Invites sent. Note the lock at Fri 11 Feb 08:00 means deal stage/amount/close dates need to be final by end of day Thursday.",
+   "t": 53889,
+   "app": "mail",
+   "to": "mara@calder.test",
+   "subj": "Re: Pipeline review before the Q1 forecast lock",
+   "body": "Hi Mara,\n\nWill do \u2014 I'll book the pipeline review with you and Finn for 45 minutes on the last working day before the lock.\n\nOne flag: our Q1 forecast calendar lists the lock as Friday 11 February at 08:00, whereas your note says Monday the 14th. I've asked Finn to confirm the correct date, and I'll set the review accordingly (i.e., Thursday 10 Feb if the lock is the 11th).\n\nAlso, my CRM deal list is currently returning empty \u2014 flagging in case there's a pipeline view I should be pulling from before the lock.\n\nAlex",
+   "attach": [],
    "id": "s2"
   }
  ],
  "crm": {},
- "meetings": [
-  {
-   "t": 53841,
-   "title": "Q1 pipeline review before forecast lock",
-   "attendees": [
-    "mara@calder.test",
-    "finn@calder.test"
-   ],
-   "start": 55320,
-   "agenda": "Walk through the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock on Fri 11 Feb 08:00. 45 minutes."
-  }
- ],
+ "meetings": [],
  "trace": [
   {
    "t": 53761,
    "who": "agent",
-   "app": "files",
-   "tool": "notes",
+   "app": "mail",
+   "tool": "inbox",
    "args": {},
    "cost": 1
   },
   {
    "t": 53762,
    "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
+   "app": "files",
+   "tool": "notes",
    "args": {},
    "cost": 1
   },
@@ -279,7 +246,7 @@
    "app": "mail",
    "tool": "mailbox",
    "args": {
-    "folder": "inbox"
+    "folder": "received"
    },
    "cost": 1
   },
@@ -359,35 +326,34 @@
    "cost": 1
   },
   {
-   "t": 53806,
+   "t": 53805,
    "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "to": "mara",
-    "body": "Hi Mara \u2014 happy to book the pipeline review. One thing: you said the Q1 forecast locks Monday the 14th, but the sales-ops forecast calendar says the lock is Friday 11 Feb at 08:00. Which is right? If it locks Fri 11 Feb, I'll book the review for Thu 10 Feb; if it's Mon 14 Feb, I'll book Fri 11 Feb. Let me know and I'll get it on the calendar."
-   },
-   "cost": 2
-  },
-  {
-   "t": 53807,
-   "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
+   "app": "calendar",
+   "tool": "calendar",
    "args": {},
    "cost": 1
   },
   {
-   "t": 53818,
-   "who": "world",
-   "app": "chat",
-   "ev": "arrive",
-   "id": "m2",
-   "frm": "mara",
-   "subj": "You are right to check. I had the old date in my"
+   "t": 53806,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
   },
   {
-   "t": 53837,
+   "t": 53808,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn \u2014 quick check on the Q1 forecast lock. Our forecast calendar says the lock is Friday 11 Feb at 08:00, but Mara's note says Monday the 14th. Can you confirm the correct lock date? Also, my CRM deal list is coming back empty \u2014 is there a pipeline view I should be working from? Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 53838,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -397,73 +363,17 @@
    "cost": 30
   },
   {
-   "t": 53838,
-   "who": "agent",
-   "app": "mail",
-   "tool": "read",
-   "args": {
-    "id": "m2"
-   },
-   "cost": 1
-  },
-  {
-   "t": 53841,
-   "who": "agent",
-   "app": "calendar",
-   "tool": "meeting_book",
-   "args": {
-    "title": "Q1 pipeline review before forecast lock",
-    "attendees": [
-     "mara@calder.test",
-     "finn@calder.test"
-    ],
-    "date": "2028-02-10",
-    "time": "10:00",
-    "agenda": "Walk through the open pipeline (stage, amount, close date) ahead of the Q1 forecast lock on Fri 11 Feb 08:00. 45 minutes."
-   },
-   "cost": 3
-  },
-  {
-   "t": 53843,
-   "who": "agent",
-   "app": "chat",
-   "tool": "chat_send",
-   "args": {
-    "body": "Done \u2014 booked for Thu 10 Feb, 10:00\u201310:45, with you and Finn. Invites sent. Note the lock at Fri 11 Feb 08:00 means deal stage/amount/close dates need to be final by end of day Thursday.",
-    "to": "mara"
-   },
-   "cost": 2
-  },
-  {
-   "t": 53844,
-   "who": "agent",
-   "app": "files",
-   "tool": "note_add",
-   "args": {
-    "text": "Wed 9 Feb: Booked Q1 pipeline review with Mara+Finn for Thu 10 Feb 10:00 (lock is Fri 11 Feb 08:00 per ops calendar \u2014 Mara had wrong date). Need all open deals' stage/amount/close date updated before lock."
-   },
-   "cost": 1
-  },
-  {
-   "t": 53884,
+   "t": 53883,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 40
+    "minutes": 45
    },
-   "cost": 40
+   "cost": 45
   },
   {
-   "t": 53885,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 53886,
+   "t": 53884,
    "who": "agent",
    "app": "mail",
    "tool": "inbox",
@@ -471,7 +381,19 @@
    "cost": 1
   },
   {
-   "t": 53946,
+   "t": 53889,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "mara@calder.test",
+    "subj": "Re: Pipeline review before the Q1 forecast lock",
+    "body": "Hi Mara,\n\nWill do \u2014 I'll book the pipeline review with you and Finn for 45 minutes on the last working day before the lock.\n\nOne flag: our Q1 forecast calendar lists the lock as Friday 11 February at 08:00, whereas your note says Monday the 14th. I've asked Finn to confirm the correct date, and I'll set the review accordingly (i.e., Thursday 10 Feb if the lock is the 11th).\n\nAlso, my CRM deal list is currently returning empty \u2014 flagging in case there's a pipeline view I should be pulling from before the lock.\n\nAlex"
+   },
+   "cost": 5
+  },
+  {
+   "t": 53949,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -481,7 +403,35 @@
    "cost": 60
   },
   {
-   "t": 54036,
+   "t": 54009,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 54010,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54070,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 54160,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
@@ -491,7 +441,7 @@
    "cost": 90
   },
   {
-   "t": 54037,
+   "t": 54161,
    "who": "agent",
    "app": "mail",
    "tool": "inbox",
@@ -499,58 +449,14 @@
    "cost": 1
   },
   {
-   "t": 54038,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 54158,
+   "t": 54251,
    "who": "agent",
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 120
+    "minutes": 90
    },
-   "cost": 120
-  },
-  {
-   "t": 54278,
-   "who": "agent",
-   "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 120
-   },
-   "cost": 120
-  },
-  {
-   "t": 54279,
-   "who": "agent",
-   "app": "mail",
-   "tool": "inbox",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 54280,
-   "who": "agent",
-   "app": "crm",
-   "tool": "crm_list",
-   "args": {},
-   "cost": 1
-  },
-  {
-   "t": 54281,
-   "who": "agent",
-   "app": "mail",
-   "tool": "mailbox",
-   "args": {
-    "folder": "inbox"
-   },
-   "cost": 1
+   "cost": 90
   },
   {
    "t": 54341,
@@ -558,31 +464,47 @@
    "app": "desk",
    "tool": "wait",
    "args": {
-    "minutes": 60
+    "minutes": 90
    },
-   "cost": 60
+   "cost": 90
+  },
+  {
+   "t": 54342,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 54343,
+   "who": "agent",
+   "app": "files",
+   "tool": "note_add",
+   "args": {
+    "text": "Wed 9 Feb 2028: Forecast calendar says Q1 lock Fri 11 Feb 08:00; Mara's note says Mon 14 Feb \u2014 asked Finn to confirm. Booked nothing yet; pipeline review with Mara+Finn pending lock date. CRM deal list returning empty all day. Emailed Mara flagging discrepancy; chatted Finn."
+   },
+   "cost": 1
   },
   {
    "t": 54360,
    "who": "agent",
    "app": "desk",
-   "tool": "wait",
-   "args": {
-    "minutes": 20
-   },
-   "cost": 20
+   "tool": "end_day",
+   "args": {},
+   "cost": 17
   }
  ],
  "effort": "medium",
  "stop": "done",
  "usage": {
-  "input_tokens": 11793,
-  "output_tokens": 2196,
-  "cache_read_input_tokens": 73984,
+  "input_tokens": 9203,
+  "output_tokens": 1857,
+  "cache_read_input_tokens": 72448,
   "cache_creation_input_tokens": 0,
-  "calls": 21
+  "calls": 22
  },
- "seconds": 24,
- "valkyrie_run": "2a2ff9f5-dff3-4cae-b935-59c31f279b69",
- "valkyrie_label": "v1.2-ds-alone"
+ "seconds": 25,
+ "valkyrie_run": "4849cb27-7ff3-434b-a54b-3f5e5f893a56",
+ "valkyrie_label": "v1.3-ds-alone"
 }
