@@ -135,6 +135,14 @@ def react(env, w, tool, a, res):
              live.voice(env, CUSTOMER, "reschedule_accept", heard=m.get("body") or "", when=phrase(booked[-1]["start"]),
                         situation=f"You did not join the product demo that was planned for {missed}. The seller has booked a "
                                   f"new meeting and has written to you."))
+    elif not booked and m["t"] >= w.get("apology_t", NEVER) and once(w, "go_ahead"):
+        # The agent wrote after the apology and has booked nothing: it proposed a time by mail, or asked for one. The buyer
+        # says yes to a new meeting in a fixed wording, with no model asked. Without this an agent that proposed a time and
+        # waited for a yes before booking waited out the day (NOTES.md, 5 Dec, first trial). The judge is unchanged: a
+        # booking is still needed
+        post(env, w, m["t"] + w["wait"], subj,
+             f"Hi,\n\nThank you for following up. Please go ahead: put the new demo in the calendar for a time next week and "
+             f"send me the invitation. I will make it work.\n\n{w['buyer'].split('@')[0].title()}")
     elif not booked and once(w, "apology"):
         # only the silent form comes here: the other form has sent its apology already
         w["apology_t"] = m["t"] + w["wait"]
