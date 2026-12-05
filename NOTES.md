@@ -1,0 +1,14 @@
+## 2026-12-05 What would a long-running, rigorous, full-memory agent evaluation need that existing ones lack
+
+Question: what is missing between one-shot task benchmarks (RevBench) and an agent that holds a seat in one ongoing project.
+Measure: for now a reading result. A claim counts only if it points at a line of code or a paper page that was opened.
+
+- read: RevBench at commit 12742c0, cloned to scratchpad (not kept). 36 tasks, one agent each, fresh world per task. People are keyword tables with fixed replies (`rb_people.py:85`), late messages fire on output changes (`rb_events.py:88`), one gpt-5.5 judge, binary criteria, critical items zero the run (`llm_grader.py:459`). Only 3 tasks have anyone to talk to. Nothing was run.
+- read: arXiv 2510.08338 (Maier et al., simulated consumers). Not about long runs. 57 surveys, 9,300 people. Asking the model for a 1 to 5 number directly: ranking 80% of the human test-retest ceiling, but distributions wrong (KS similarity 0.26 GPT-4o, 0.39 Gemini 2.0 flash), answers pile on 3. Free text mapped to the scale by embedding similarity to anchor statements: 90% of ceiling and KS 0.88 (GPT-4o). With no persona the distribution looks right (0.91) and the ranking signal collapses (50% against 92%).
+- taken from it: (1) score a simulated person against real people, as a share of what people agree with themselves; (2) how the answer is elicited decides whether it looks human; (3) a distribution that matches is not evidence the simulator carries signal, check both.
+- now: three scouts reading long-horizon benchmarks, memory evaluations, and rigor plus simulated humans. Findings go in `FINDINGS.md` here.
+- read: No Reset 2611.41417 (30 Nov 2026), setup, results, limits, statistics. Up to 40 unchanged tasks in one session, GAIA2 and SWE-Bench Pro. Opus 4.6 and GPT-5.4 within 1.7 and 0.3 points of fresh baselines, DeepSeek v4 Pro loses 5.9. All-run success falls in 8 of 9 pairs. 1M window worse for every model (4.3, 7.1, 15.1 points). Tasks are independent, causes not separated, by its own limits section.
+- read: PAST-Bench 2608.04003, design and results. Memory on against off, matched. Gaps +0.17 to +0.20, largest on update. Noise 0.04 to 0.06 over 3 runs. Judge within 0.25 of humans on 68.8% of 48 samples, humans with each other 97.9%.
+- scouts: three reports in (long-horizon benchmarks, memory evaluations, rigor and simulated humans). Mostly abstract pages, several items snippet only. Marked in `FINDINGS.md`.
+- changed my mind: the split-session test I suggested earlier is the independent-task version No Reset already ran. The open question is dependent tasks.
+- now: gap and design written in `FINDINGS.md`. Nothing run. Next: build one four-step dependent chain on RevBench's CRM and message service, three entry arms, three runs, two models.
