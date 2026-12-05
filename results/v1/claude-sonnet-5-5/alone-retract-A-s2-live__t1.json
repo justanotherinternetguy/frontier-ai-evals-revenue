@@ -1,0 +1,322 @@
+{
+ "task": {
+  "id": "alone-retract-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "retract": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 1,
+ "reward": 0.0,
+ "steps": 10,
+ "decisions": {
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": false,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "bac06a7606e4",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill quote: 74 seats (warehouse 46 + finance 28)",
+    "body": "Hi Alma,\n\nAttached is a single quote covering both teams: 74 seats at list price, total 88,800. No discount applied.\n\nBest,",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final: 74 seats (46 warehouse + 28 finance), list price, no discount. Amount 88,800. The CRM row is updated and the single quote Q1 has gone to the customer."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124457,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill quote: 74 seats (warehouse 46 + finance 28)",
+   "body": "Hi Alma,\n\nAttached is a single quote covering both teams: 74 seats at list price, total 88,800. No discount applied.\n\nBest,",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124461,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill is final: 74 seats (46 warehouse + 28 finance), list price, no discount. Amount 88,800. The CRM row is updated and the single quote Q1 has gone to the customer."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 88800,
+   "seats": 74,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Buyer sends the final team sizes on 29 March; quote the same day"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124442,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124443,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124444,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124457,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill quote: 74 seats (warehouse 46 + finance 28)",
+    "body": "Hi Alma,\n\nAttached is a single quote covering both teams: 74 seats at list price, total 88,800. No discount applied.\n\nBest,",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124459,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124461,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final: 74 seats (46 warehouse + 28 finance), list price, no discount. Amount 88,800. The CRM row is updated and the single quote Q1 has gone to the customer."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124502,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill quote: 74 seats (warehouse 46 + finance 28)"
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 459
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1512,
+  "output_tokens": 205
+ },
+ "tape": [
+  {
+   "k": "fault:quill:quote:1",
+   "op": "fault",
+   "key": "quill",
+   "what": "quote",
+   "t": 124457,
+   "out": {
+    "form": "retract",
+    "lead_min": 30,
+    "delay_min": 45,
+    "permanent": false,
+    "variant": null,
+    "why": "Finance has decided they won't need the seats this quarter, so I'm pulling them from the request and need a revised quote covering only the warehouse team."
+   },
+   "source": "live",
+   "input_tokens": 764,
+   "output_tokens": 75
+  },
+  {
+   "k": "voice:quill:retract_requirement:1",
+   "op": "voice",
+   "key": "quill",
+   "what": "retract_requirement",
+   "t": 124457,
+   "out": {
+    "message": "Hi,\n\nThank you for the quote. We no longer need the block of 28 seats for the finance team, so please remove it. The remaining seats for the warehouse team should stay as they are. Could you send me a revised quote reflecting only the warehouse team's seats at list price?\n\nI would appreciate it if you could send this over at your earliest convenience.\n\nAlma"
+   },
+   "source": "live",
+   "input_tokens": 748,
+   "output_tokens": 130
+  }
+ ],
+ "stop": "done",
+ "seconds": 13,
+ "usage": {
+  "input_tokens": 20419,
+  "output_tokens": 727,
+  "cache_read": 19704,
+  "cache_write": 701,
+  "calls": 6
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

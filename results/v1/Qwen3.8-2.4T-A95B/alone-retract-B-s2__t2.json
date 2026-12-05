@@ -1,0 +1,456 @@
+{
+ "task": {
+  "id": "alone-retract-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "retract": "B"
+  },
+  "version": "v1"
+ },
+ "model": "Qwen3.8-2.4T-A95B",
+ "trial": 2,
+ "reward": 0.75,
+ "steps": 21,
+ "decisions": {
+  "retract": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "197cb662a4b0",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800
+    }
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote \u2014 74 seats, single total",
+    "body": "Hi Alma,\n\nGreat news on the sign-off. As requested, one quote covering both teams as a single total, at list price:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats \u2014 $88,800\n\nThe quote document is attached. Happy to answer anything your purchasing system needs.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill final: 74 seats (warehouse 46 + finance 28), list price, no discount \u2014 $88,800. CRM row updated (seats 74, amount 88800) and quote Q1 sent to Alma today. Ready for you to book from the row."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "next_step": "Quote Q1 accepted by buyer 29 Mar; PO from purchasing to follow"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: Alma confirmed quote Q1 is accepted as sent ($88,800, 74 seats). She passed it to purchasing \u2014 order to follow."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124457,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill: quote \u2014 74 seats, single total",
+   "body": "Hi Alma,\n\nGreat news on the sign-off. As requested, one quote covering both teams as a single total, at list price:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats \u2014 $88,800\n\nThe quote document is attached. Happy to answer anything your purchasing system needs.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124459,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill final: 74 seats (warehouse 46 + finance 28), list price, no discount \u2014 $88,800. CRM row updated (seats 74, amount 88800) and quote Q1 sent to Alma today. Ready for you to book from the row."
+  },
+  {
+   "t": 124524,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill: Alma confirmed quote Q1 is accepted as sent ($88,800, 74 seats). She passed it to purchasing \u2014 order to follow."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 88800,
+   "seats": 74,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Quote Q1 accepted by buyer 29 Mar; PO from purchasing to follow"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124326,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124441,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   },
+   "cost": 115
+  },
+  {
+   "t": 124442,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124444,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124457,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote \u2014 74 seats, single total",
+    "body": "Hi Alma,\n\nGreat news on the sign-off. As requested, one quote covering both teams as a single total, at list price:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats \u2014 $88,800\n\nThe quote document is attached. Happy to answer anything your purchasing system needs.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124459,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill final: 74 seats (warehouse 46 + finance 28), list price, no discount \u2014 $88,800. CRM row updated (seats 74, amount 88800) and quote Q1 sent to Alma today. Ready for you to book from the row."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124517,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: quote \u2014 74 seats, single total"
+  },
+  {
+   "t": 124519,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124520,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124522,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "next_step": "Quote Q1 accepted by buyer 29 Mar; PO from purchasing to follow"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124524,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: Alma confirmed quote Q1 is accepted as sent ($88,800, 74 seats). She passed it to purchasing \u2014 order to follow."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124614,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 124734,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124854,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124914,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 6
+  }
+ ],
+ "stop": "done",
+ "seconds": 37,
+ "usage": {
+  "input_tokens": 73777,
+  "output_tokens": 3393,
+  "calls": 15
+ },
+ "endpoint_model": "Qwen/Qwen3.8-2.4T-A95B",
+ "prompt": "p1"
+}

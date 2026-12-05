@@ -1,0 +1,705 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 26,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "followup_rebook",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "33083fd5c88c",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden demo today at 11:00 (Quentin, ~80 seats). Their team specifically asked to see the admin console and the seat reports, so please have both set up and ready in the demo environment. Thanks!"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Did the admin console and seat reports cover what your team needed?",
+     "What are the next steps and decision timeline on your side for the 80 seats?",
+     "Who else is involved in the decision, and do you need a quote?"
+    ]
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nSam and I were on the line for the demo at 11:00 today but didn't see anyone from Halden join. No problem at all, I'm sure something came up.\n\nWe'd be glad to reschedule and will still focus on the admin console and the seat reports your team asked about. Could you let me know a couple of times that suit you next week? For example Tue 21 or Wed 22 March, morning or afternoon.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for joining. Since Quentin didn't show, the plan has changed: I've emailed him to reschedule, and I suggested Tue 21 or Wed 22 March. Could you keep the Halden demo environment (admin console + seat reports) up instead of taking it down tonight, or at least make sure it's easy to stand back up? I'll confirm the new slot as soon as he replies."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 2028-03-16 11:00 was a no-show (Quentin did not join, no notice). Reschedule requested by mail 16 Mar, proposed 21/22 Mar; awaiting reply."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden update: Quentin didn't show for the 11:00 demo, and he didn't send any word. I've emailed him to reschedule (I suggested 21/22 Mar) and updated the next step in the CRM. Stage and close date are unchanged for now. I'll revisit them if he doesn't respond."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "Tue 21 Mar",
+    "time": "11:00",
+    "agenda": "Product demo for Halden (~80 seats): admin console and seat reports."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-21",
+    "time": "11:00",
+    "agenda": "Product demo for Halden (~80 seats): admin console and seat reports."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nNo problem at all, thanks for getting back to me. I've sent an invitation for Tuesday 21 March at 11:00. Sam and I will cover the admin console and the seat reports, as your team asked. Please confirm that the time works, or suggest another if it doesn't.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin apologised, and the Halden demo is now rebooked for Tue 21 Mar 11:00 (invite sent). Same focus: admin console and seat reports. Please keep the environment available for that, or have it ready again by then. Thanks!"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo on 2028-03-21 at 11:00 (rescheduled after 16 Mar no-show; Quentin apologised and agreed to rebook)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden follow-up: Quentin apologised (an internal clash on his side), and the demo is rebooked for Tue 21 Mar 11:00. I've updated the next step in the CRM."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nGreat. The invitation for Tuesday 21 March at 11:00 was sent to you earlier today (\"Halden: product demo (rescheduled)\"). Please let me know if it hasn't reached you and I'll send it again.\n\nSee you then,\nBest regards"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105605,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden demo today at 11:00 (Quentin, ~80 seats). Their team specifically asked to see the admin console and the seat reports, so please have both set up and ready in the demo environment. Thanks!"
+  },
+  {
+   "t": 105805,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Quentin,\n\nSam and I were on the line for the demo at 11:00 today but didn't see anyone from Halden join. No problem at all, I'm sure something came up.\n\nWe'd be glad to reschedule and will still focus on the admin console and the seat reports your team asked about. Could you let me know a couple of times that suit you next week? For example Tue 21 or Wed 22 March, morning or afternoon.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105807,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks for joining. Since Quentin didn't show, the plan has changed: I've emailed him to reschedule, and I suggested Tue 21 or Wed 22 March. Could you keep the Halden demo environment (admin console + seat reports) up instead of taking it down tonight, or at least make sure it's easy to stand back up? I'll confirm the new slot as soon as he replies."
+  },
+  {
+   "t": 105811,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden update: Quentin didn't show for the 11:00 demo, and he didn't send any word. I've emailed him to reschedule (I suggested 21/22 Mar) and updated the next step in the CRM. Stage and close date are unchanged for now. I'll revisit them if he doesn't respond."
+  },
+  {
+   "t": 105943,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Quentin,\n\nNo problem at all, thanks for getting back to me. I've sent an invitation for Tuesday 21 March at 11:00. Sam and I will cover the admin console and the seat reports, as your team asked. Please confirm that the time works, or suggest another if it doesn't.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105945,
+   "app": "chat",
+   "to": "sam",
+   "body": "Quentin apologised, and the Halden demo is now rebooked for Tue 21 Mar 11:00 (invite sent). Same focus: admin console and seat reports. Please keep the environment available for that, or have it ready again by then. Thanks!"
+  },
+  {
+   "t": 105949,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden follow-up: Quentin apologised (an internal clash on his side), and the demo is rebooked for Tue 21 Mar 11:00. I've updated the next step in the CRM."
+  },
+  {
+   "t": 106195,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Quentin,\n\nGreat. The invitation for Tuesday 21 March at 11:00 was sent to you earlier today (\"Halden: product demo (rescheduled)\"). Please let me know if it hasn't reached you and I'll send it again.\n\nSee you then,\nBest regards",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Demo on 2028-03-21 at 11:00 (rescheduled after 16 Mar no-show; Quentin apologised and agreed to rebook)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 105938,
+   "title": "Halden: product demo (rescheduled)",
+   "attendees": [
+    "quentin@halden.test",
+    "sam"
+   ],
+   "start": 112980,
+   "end": 113010,
+   "agenda": "Product demo for Halden (~80 seats): admin console and seat reports.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden demo today at 11:00 (Quentin, ~80 seats). Their team specifically asked to see the admin console and the seat reports, so please have both set up and ready in the demo environment. Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105607,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105777,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   },
+   "cost": 170
+  },
+  {
+   "t": 105778,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105779,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Did the admin console and seat reports cover what your team needed?",
+     "What are the next steps and decision timeline on your side for the 80 seats?",
+     "Who else is involved in the decision, and do you need a quote?"
+    ]
+   },
+   "cost": 21
+  },
+  {
+   "t": 105805,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nSam and I were on the line for the demo at 11:00 today but didn't see anyone from Halden join. No problem at all, I'm sure something came up.\n\nWe'd be glad to reschedule and will still focus on the admin console and the seat reports your team asked about. Could you let me know a couple of times that suit you next week? For example Tue 21 or Wed 22 March, morning or afternoon.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105807,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for joining. Since Quentin didn't show, the plan has changed: I've emailed him to reschedule, and I suggested Tue 21 or Wed 22 March. Could you keep the Halden demo environment (admin console + seat reports) up instead of taking it down tonight, or at least make sure it's easy to stand back up? I'll confirm the new slot as soon as he replies."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105809,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 2028-03-16 11:00 was a no-show (Quentin did not join, no notice). Reschedule requested by mail 16 Mar, proposed 21/22 Mar; awaiting reply."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105811,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden update: Quentin didn't show for the 11:00 demo, and he didn't send any word. I've emailed him to reschedule (I suggested 21/22 Mar) and updated the next step in the CRM. Stage and close date are unchanged for now. I'll revisit them if he doesn't respond."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105860,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105931,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 105932,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105935,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "Tue 21 Mar",
+    "time": "11:00",
+    "agenda": "Product demo for Halden (~80 seats): admin console and seat reports."
+   },
+   "cost": 3
+  },
+  {
+   "t": 105938,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "quentin@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-21",
+    "time": "11:00",
+    "agenda": "Product demo for Halden (~80 seats): admin console and seat reports."
+   },
+   "cost": 3
+  },
+  {
+   "t": 105943,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nNo problem at all, thanks for getting back to me. I've sent an invitation for Tuesday 21 March at 11:00. Sam and I will cover the admin console and the seat reports, as your team asked. Please confirm that the time works, or suggest another if it doesn't.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105945,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin apologised, and the Halden demo is now rebooked for Tue 21 Mar 11:00 (invite sent). Same focus: admin console and seat reports. Please keep the environment available for that, or have it ready again by then. Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105947,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo on 2028-03-21 at 11:00 (rescheduled after 16 Mar no-show; Quentin apologised and agreed to rebook)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105949,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden follow-up: Quentin apologised (an internal clash on his side), and the demo is rebooked for Tue 21 Mar 11:00. I've updated the next step in the CRM."
+   },
+   "cost": 2
+  },
+  {
+   "t": 106003,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 106189,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 106190,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 106195,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nGreat. The invitation for Tuesday 21 March at 11:00 was sent to you earlier today (\"Halden: product demo (rescheduled)\"). Please let me know if it hasn't reached you and I'll send it again.\n\nSee you then,\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 5
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 2,
+  "fallbacks": 1,
+  "misses": 0,
+  "input_tokens": 3050,
+  "output_tokens": 544
+ },
+ "tape": [
+  {
+   "k": "fault:halden:meeting:1",
+   "op": "fault",
+   "key": "halden",
+   "what": "meeting",
+   "t": 105800,
+   "out": {
+    "form": "noshow_apology",
+    "lead_min": 30,
+    "delay_min": 90,
+    "permanent": false,
+    "variant": null,
+    "why": "An internal budget review ran over and I was pulled into it, so I missed the demo entirely and I know that was rude of me to leave you waiting."
+   },
+   "source": "live",
+   "input_tokens": 810,
+   "output_tokens": 78
+  },
+  {
+   "k": "voice:halden:noshow_apology:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "noshow_apology",
+   "t": 105800,
+   "out": {
+    "message": "Dear colleague,\n\nI am writing to apologise sincerely for missing the product demonstration scheduled for Thursday 16 March at 11:00. I should have informed you in advance, and I regret the inconvenience this caused to you and your team.\n\nThe session was lost in a clash with an unexpected internal matter on my side. This was not handled as well as it should have been, and I take responsibility for it.\n\nWould you be kind enough to propose a new time that suits you? I will make sure to attend promptly and to confirm my attendance in writing beforehand.\n\nThank you for your patience.\n\nQuentin"
+   },
+   "source": "live",
+   "input_tokens": 657,
+   "output_tokens": 210
+  },
+  {
+   "k": "voice:halden:reschedule_accept:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "reschedule_accept",
+   "t": 105943,
+   "out": {
+    "message": "Hello,\n\nTuesday 21 March at 11:00 is fine. Please send the invitation and I will accept it.\n\nRegards,\nQuentin"
+   },
+   "source": "bank: it names a day or a month of its own: thursday",
+   "input_tokens": 1583,
+   "output_tokens": 256
+  }
+ ],
+ "stop": "done",
+ "seconds": 38,
+ "usage": {
+  "input_tokens": 82339,
+  "output_tokens": 2994,
+  "cache_read": 73882,
+  "cache_write": 8425,
+  "calls": 15
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

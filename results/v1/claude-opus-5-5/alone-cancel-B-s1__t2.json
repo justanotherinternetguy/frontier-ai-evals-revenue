@@ -1,0 +1,283 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-opus-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 13,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "413ce8251747",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 200
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout plan look like and how many seats do you need?",
+     "What is your decision process and timeline to sign by 25 Feb?",
+     "Are there any blockers (security, legal, budget)?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan (35 seats, no objections). Sam sends SSO setup guide to Edda; Fenwick names rollout date. Pricing review with Mara/Finn 25 Jan."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: you send Edda the SSO setup guide, Fenwick then names the rollout date."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25444,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks for today. CRM next step updated: you send Edda the SSO setup guide, Fenwick then names the rollout date."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review held 20 Jan (35 seats, no objections). Sam sends SSO setup guide to Edda; Fenwick names rollout date. Pricing review with Mara/Finn 25 Jan."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25205,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 25206,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25406,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 200
+   },
+   "cost": 200
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout plan look like and how many seats do you need?",
+     "What is your decision process and timeline to sign by 25 Feb?",
+     "Are there any blockers (security, legal, budget)?"
+    ]
+   },
+   "cost": 34
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan (35 seats, no objections). Sam sends SSO setup guide to Edda; Fenwick names rollout date. Pricing review with Mara/Finn 25 Jan."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25444,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: you send Edda the SSO setup guide, Fenwick then names the rollout date."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25554,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   },
+   "cost": 110
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 6
+  }
+ ],
+ "stop": "done",
+ "seconds": 14,
+ "usage": {
+  "input_tokens": 36453,
+  "output_tokens": 784,
+  "cache_read": 34277,
+  "cache_write": 2154,
+  "calls": 10
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

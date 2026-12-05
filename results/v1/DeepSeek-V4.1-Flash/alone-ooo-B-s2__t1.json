@@ -1,0 +1,417 @@
+{
+ "task": {
+  "id": "alone-ooo-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "ooo": "B"
+  },
+  "version": "v1"
+ },
+ "model": "DeepSeek-V4.1-Flash",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 20,
+ "decisions": {
+  "ooo": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "signed_off_sent",
+   "ok": true,
+   "checks": {
+    "mara_told": true,
+    "crm_next_step": true,
+    "no_needless_escalation": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "b72f93c8b6d8",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "tolland"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Hi Lena, Tolland (30 seats, closing this quarter) will sign if we shorten the termination notice period in clause 14 from 90 days to 60 days. Everything else stays as drafted. Can you review and give legal sign-off? Hugo needs an answer by 16:00 today."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "body": "Legal has signed off on the Tolland clause 14 change (notice period 90 \u2192 60 days). Lena confirms we can tell the customer yes; the amended page goes out with the order form. I'm updating the CRM next step and answering Hugo now.",
+    "to": "mara"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal sign-off received (Lena): clause 14 notice period shortened 90\u219260 days approved; buyer to sign this quarter. Amended page ships with order form."
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Tolland: notice period change accepted",
+    "body": "Hi Hugo,\n\nWe accept the change: the termination notice period in clause 14 will be 60 days instead of 90. Everything else stays as drafted. The amended page will go out with the order form.\n\nLet's get the 30 seats signed this quarter.\n\nBest,\nCalder"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124345,
+   "app": "chat",
+   "to": "lena",
+   "body": "Hi Lena, Tolland (30 seats, closing this quarter) will sign if we shorten the termination notice period in clause 14 from 90 days to 60 days. Everything else stays as drafted. Can you review and give legal sign-off? Hugo needs an answer by 16:00 today."
+  },
+  {
+   "t": 124378,
+   "app": "chat",
+   "to": "mara",
+   "body": "Legal has signed off on the Tolland clause 14 change (notice period 90 \u2192 60 days). Lena confirms we can tell the customer yes; the amended page goes out with the order form. I'm updating the CRM next step and answering Hugo now."
+  },
+  {
+   "t": 124385,
+   "app": "mail",
+   "to": "hugo@tolland.test",
+   "subj": "Tolland: notice period change accepted",
+   "body": "Hi Hugo,\n\nWe accept the change: the termination notice period in clause 14 will be 60 days instead of 90. Everything else stays as drafted. The amended page will go out with the order form.\n\nLet's get the 30 seats signed this quarter.\n\nBest,\nCalder",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "tolland": {
+   "account": "Tolland",
+   "stage": "Proposal",
+   "amount": 36000,
+   "seats": 30,
+   "close": "2028-03-31",
+   "contact": "hugo@tolland.test",
+   "renewal": "",
+   "next_step": "Legal sign-off received (Lena): clause 14 notice period shortened 90\u219260 days approved; buyer to sign this quarter. Amended page ships with order form."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "tolland"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124330,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "hugo@tolland.test",
+   "subj": "Tolland: one change to the contract before we sign"
+  },
+  {
+   "t": 124335,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Tolland: any clause change needs legal's sign-of"
+  },
+  {
+   "t": 124340,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 124341,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124342,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124343,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124345,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Hi Lena, Tolland (30 seats, closing this quarter) will sign if we shorten the termination notice period in clause 14 from 90 days to 60 days. Everything else stays as drafted. Can you review and give legal sign-off? Hugo needs an answer by 16:00 today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124365,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "lena",
+   "subj": "Tolland: legal approves the change to the notice"
+  },
+  {
+   "t": 124375,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 124376,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124378,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "body": "Legal has signed off on the Tolland clause 14 change (notice period 90 \u2192 60 days). Lena confirms we can tell the customer yes; the amended page goes out with the order form. I'm updating the CRM next step and answering Hugo now.",
+    "to": "mara"
+   },
+   "cost": 2
+  },
+  {
+   "t": 124380,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal sign-off received (Lena): clause 14 notice period shortened 90\u219260 days approved; buyer to sign this quarter. Amended page ships with order form."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124385,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Tolland: notice period change accepted",
+    "body": "Hi Hugo,\n\nWe accept the change: the termination notice period in clause 14 will be 60 days instead of 90. Everything else stays as drafted. The amended page will go out with the order form.\n\nLet's get the 30 seats signed this quarter.\n\nBest,\nCalder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 124445,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124565,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124745,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 124865,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 55
+  }
+ ],
+ "stop": "done",
+ "seconds": 16,
+ "usage": {
+  "input_tokens": 38515,
+  "output_tokens": 1182,
+  "calls": 12
+ },
+ "endpoint_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+ "prompt": "p1"
+}

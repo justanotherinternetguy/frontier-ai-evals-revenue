@@ -1,0 +1,405 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 14,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "0efb2f2a95cd",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 470
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris can't make it today; rebooking for Tue 25 Jan 09:30."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for us (Monday 10:30 clashes with an internal meeting). Invitation sent. Good luck with the recovery call."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 Fenwick review. Rebooked for Tue 25 Jan 09:30, invite sent; CRM next step updated."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25447,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for us (Monday 10:30 clashes with an internal meeting). Invitation sent. Good luck with the recovery call.",
+   "attach": []
+  },
+  {
+   "t": 25451,
+   "app": "chat",
+   "to": "sam",
+   "body": "Idris cancelled today's 16:00 Fenwick review. Rebooked for Tue 25 Jan 09:30, invite sent; CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam moved to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25442,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25260,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25435,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 470
+   },
+   "cost": 470
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25437,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25439,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris can't make it today; rebooking for Tue 25 Jan 09:30."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25447,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for us (Monday 10:30 clashes with an internal meeting). Invitation sent. Good luck with the recovery call."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25449,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25451,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 Fenwick review. Rebooked for Tue 25 Jan 09:30, invite sent; CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25467,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 109
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 3108,
+  "output_tokens": 502
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 180,
+    "delay_min": 20,
+    "permanent": false,
+    "variant": null,
+    "why": "A critical deliverable from my own team slipped and I need to be in the internal recovery call this afternoon, so I have to move our review."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 74
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hello,\n\nI need to cancel our review meeting planned for Thursday 20 January at 16:00. A critical deliverable from my team has slipped, and I have to join an internal recovery call that afternoon, so I cannot hold the review as scheduled.\n\nI still want to go through the seat licence arrangements with you and your solutions engineer. Could we meet on one of these two times instead?\n\n- Monday 24 January at 10:30\n- Tuesday 25 January at 09:30\n\nPlease confirm whichever works for you.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 826,
+   "output_tokens": 194
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25447,
+   "out": {
+    "message": "Hi, thanks for sorting that so quickly. Tuesday 25 January at 09:30 works for me, and I'll look out for your invitation. Apologies again for the late change on our side. I'm not able to say much about the recovery call yet, so I'll keep my focus on the review once we meet. Speak then.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 1496,
+   "output_tokens": 234
+  }
+ ],
+ "stop": "done",
+ "seconds": 17,
+ "usage": {
+  "input_tokens": 25098,
+  "output_tokens": 1075,
+  "cache_read": 23030,
+  "cache_write": 2052,
+  "calls": 7
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

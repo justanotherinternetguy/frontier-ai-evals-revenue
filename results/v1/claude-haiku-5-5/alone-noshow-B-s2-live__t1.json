@@ -1,0 +1,390 @@
+{
+ "task": {
+  "id": "alone-noshow-B-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "noshow": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "noshow": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "d1f08c0db46b",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Rosalind, 120 seats). She wants SSO and user provisioning shown. Can you join and cover those? I'll lead the commercial side. Thanks."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Could you confirm the requirements your team has for SSO and user provisioning, and your timeline for a decision?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held 16 Mar 2028 (SSO and provisioning shown, no second session needed). Rosalind taking it to Halden internal review; answer expected by Fri 24 Mar 2028."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo done at 11:20. Sam showed SSO and provisioning, and Rosalind said it covered what they needed. She is taking it to internal review and will answer by Fri 24 Mar. CRM next step is updated to match. Stage still Prospect, 120 seats, 144k."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam, demo went well. Rosalind says no second session is needed. Halden plan hasn't changed, so take the environment down tonight as planned."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105608,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Rosalind, 120 seats). She wants SSO and user provisioning shown. Can you join and cover those? I'll lead the commercial side. Thanks."
+  },
+  {
+   "t": 105804,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden demo done at 11:20. Sam showed SSO and provisioning, and Rosalind said it covered what they needed. She is taking it to internal review and will answer by Fri 24 Mar. CRM next step is updated to match. Stage still Prospect, 120 seats, 144k."
+  },
+  {
+   "t": 105806,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks Sam, demo went well. Rosalind says no second session is needed. Halden plan hasn't changed, so take the environment down tonight as planned."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Demo held 16 Mar 2028 (SSO and provisioning shown, no second session needed). Rosalind taking it to Halden internal review; answer expected by Fri 24 Mar 2028."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Rosalind, 120 seats). She wants SSO and user provisioning shown. Can you join and cover those? I'll lead the commercial side. Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105668,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 105669,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105670,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105780,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   },
+   "cost": 110
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Could you confirm the requirements your team has for SSO and user provisioning, and your timeline for a decision?"
+    ]
+   },
+   "cost": 20
+  },
+  {
+   "t": 105802,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held 16 Mar 2028 (SSO and provisioning shown, no second session needed). Rosalind taking it to Halden internal review; answer expected by Fri 24 Mar 2028."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105804,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo done at 11:20. Sam showed SSO and provisioning, and Rosalind said it covered what they needed. She is taking it to internal review and will answer by Fri 24 Mar. CRM next step is updated to match. Stage still Prospect, 120 seats, 144k."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam, demo went well. Rosalind says no second session is needed. Halden plan hasn't changed, so take the environment down tonight as planned."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105836,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 364
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 42752,
+  "output_tokens": 1320,
+  "cache_read": 39450,
+  "cache_write": 3280,
+  "calls": 10
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

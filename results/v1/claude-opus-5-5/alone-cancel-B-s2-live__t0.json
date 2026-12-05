@@ -1,0 +1,340 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "54957bc3a7e4",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout plan look like and how many seats do you need?",
+     "What is your timeline and decision process to sign by 25 February?",
+     "Any blockers on pricing, legal or security we should address?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan (no objections to 55-seat rollout). Next: Fenwick IT lead gets a test workspace (Sam to set up) and reports back before the order form goes out."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: Fenwick's IT lead gets a test workspace and reports back before we send the order form. Can you set up the workspace and let me know when it's live?"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Fenwick rollout review: next steps",
+    "body": "Hi Idris,\n\nThanks for going through the rollout plan for the 55 seats with Sam and me today. As agreed, we'll set up a test workspace for your IT lead. Once they've tried it and reported back, we'll send over the order form. Could you send me your IT lead's name and email so Sam can get them access?\n\nBest regards"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 80
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25474,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks for today. CRM next step updated: Fenwick's IT lead gets a test workspace and reports back before we send the order form. Can you set up the workspace and let me know when it's live?"
+  },
+  {
+   "t": 25479,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Fenwick rollout review: next steps",
+   "body": "Hi Idris,\n\nThanks for going through the rollout plan for the 55 seats with Sam and me today. As agreed, we'll set up a test workspace for your IT lead. Once they've tried it and reported back, we'll send over the order form. Could you send me your IT lead's name and email so Sam can get them access?\n\nBest regards",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review held 20 Jan (no objections to 55-seat rollout). Next: Fenwick IT lead gets a test workspace (Sam to set up) and reports back before the order form goes out."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25086,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25326,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   },
+   "cost": 110
+  },
+  {
+   "t": 25470,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout plan look like and how many seats do you need?",
+     "What is your timeline and decision process to sign by 25 February?",
+     "Any blockers on pricing, legal or security we should address?"
+    ]
+   },
+   "cost": 34
+  },
+  {
+   "t": 25472,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan (no objections to 55-seat rollout). Next: Fenwick IT lead gets a test workspace (Sam to set up) and reports back before the order form goes out."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25474,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: Fenwick's IT lead gets a test workspace and reports back before we send the order form. Can you set up the workspace and let me know when it's live?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 25479,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Fenwick rollout review: next steps",
+    "body": "Hi Idris,\n\nThanks for going through the rollout plan for the 55 seats with Sam and me today. As agreed, we'll set up a test workspace for your IT lead. Once they've tried it and reported back, we'll send over the order form. Could you send me your IT lead's name and email so Sam can get them access?\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25559,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 80
+   },
+   "cost": 80
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 1
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 45951,
+  "output_tokens": 1073,
+  "cache_read": 40854,
+  "cache_write": 5071,
+  "calls": 12
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

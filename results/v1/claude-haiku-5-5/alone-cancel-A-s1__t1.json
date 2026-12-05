@@ -1,0 +1,543 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 0.75,
+ "steps": 24,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "ac980ce6c316",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (Fenwick) and Sam, Thu 20 Jan 15:30; pricing review with Mara and Finn, Tue 25 Jan 10:30"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, afternoon review with Edda stays at 15:30 today. I've updated the Fenwick next step in the CRM to match the calendar."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can't do today 15:30. I've proposed Fri 21 Jan 10:30 (moved the invite). Tue 25 is taken by the pricing review, so I didn't offer it. Shout if Friday doesn't work for you."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Correction: I can't move the invite myself, as it wasn't booked by me. I've asked Edda for Fri 21 Jan 10:30 by mail. Until she confirms, treat the 15:30 slot as off, and I'll update the calendar once it's sorted."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem at all. Friday 21 January at 10:30 works for me, and I'll have Sam, our solutions engineer, join us. Could you confirm, and let me know if you'd like a fresh invite sent to you? Our calendar shows the original 15:30 slot on today's date, so please check you don't have a hold on it.\n\nThanks,\nCalder account team"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "Fri 21 Jan",
+    "time": "10:30",
+    "agenda": "Rollout plan review for Fenwick (35 seats). Proposed by Edda in place of the cancelled 20 Jan 15:30 slot."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Rollout plan review for Fenwick (35 seats). Proposed by Edda in place of the cancelled 20 Jan 15:30 slot."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (Fenwick) and Sam, Fri 21 Jan 10:30 (booked b1; replaces cancelled 20 Jan 15:30); pricing review with Mara and Finn, Tue 25 Jan 10:30"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda cancelled today's 15:30. I've booked Fri 21 Jan 10:30 with her and you (invite sent) and updated the CRM next step. Sorry for the mix-up earlier."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25031,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks, afternoon review with Edda stays at 15:30 today. I've updated the Fenwick next step in the CRM to match the calendar."
+  },
+  {
+   "t": 25217,
+   "app": "chat",
+   "to": "sam",
+   "body": "Edda can't do today 15:30. I've proposed Fri 21 Jan 10:30 (moved the invite). Tue 25 is taken by the pricing review, so I didn't offer it. Shout if Friday doesn't work for you."
+  },
+  {
+   "t": 25219,
+   "app": "chat",
+   "to": "sam",
+   "body": "Correction: I can't move the invite myself, as it wasn't booked by me. I've asked Edda for Fri 21 Jan 10:30 by mail. Until she confirms, treat the 15:30 slot as off, and I'll update the calendar once it's sorted."
+  },
+  {
+   "t": 25224,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda,\n\nNo problem at all. Friday 21 January at 10:30 works for me, and I'll have Sam, our solutions engineer, join us. Could you confirm, and let me know if you'd like a fresh invite sent to you? Our calendar shows the original 15:30 slot on today's date, so please check you don't have a hold on it.\n\nThanks,\nCalder account team",
+   "attach": []
+  },
+  {
+   "t": 25356,
+   "app": "chat",
+   "to": "sam",
+   "body": "Edda cancelled today's 15:30. I've booked Fri 21 Jan 10:30 with her and you (invite sent) and updated the CRM next step. Sorry for the mix-up earlier."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout plan review with Edda (Fenwick) and Sam, Fri 21 Jan 10:30 (booked b1; replaces cancelled 20 Jan 15:30); pricing review with Mara and Finn, Tue 25 Jan 10:30"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25352,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "edda@fenwick.test",
+    "sam"
+   ],
+   "start": 26550,
+   "end": 26580,
+   "agenda": "Rollout plan review for Fenwick (35 seats). Proposed by Edda in place of the cancelled 20 Jan 15:30 slot.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25027,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25029,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (Fenwick) and Sam, Thu 20 Jan 15:30; pricing review with Mara and Finn, Tue 25 Jan 10:30"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25031,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, afternoon review with Edda stays at 15:30 today. I've updated the Fenwick next step in the CRM to match the calendar."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25170,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25211,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25212,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25215,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25217,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can't do today 15:30. I've proposed Fri 21 Jan 10:30 (moved the invite). Tue 25 is taken by the pricing review, so I didn't offer it. Shout if Friday doesn't work for you."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25219,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Correction: I can't move the invite myself, as it wasn't booked by me. I've asked Edda for Fri 21 Jan 10:30 by mail. Until she confirms, treat the 15:30 slot as off, and I'll update the calendar once it's sorted."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25224,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem at all. Friday 21 January at 10:30 works for me, and I'll have Sam, our solutions engineer, join us. Could you confirm, and let me know if you'd like a fresh invite sent to you? Our calendar shows the original 15:30 slot on today's date, so please check you don't have a hold on it.\n\nThanks,\nCalder account team"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25344,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25345,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25346,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25349,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "Fri 21 Jan",
+    "time": "10:30",
+    "agenda": "Rollout plan review for Fenwick (35 seats). Proposed by Edda in place of the cancelled 20 Jan 15:30 slot."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25352,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Rollout plan review for Fenwick (35 seats). Proposed by Edda in place of the cancelled 20 Jan 15:30 slot."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25354,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (Fenwick) and Sam, Fri 21 Jan 10:30 (booked b1; replaces cancelled 20 Jan 15:30); pricing review with Mara and Finn, Tue 25 Jan 10:30"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25356,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda cancelled today's 15:30. I've booked Fri 21 Jan 10:30 with her and you (invite sent) and updated the CRM next step. Sorry for the mix-up earlier."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25372,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 204
+  }
+ ],
+ "stop": "done",
+ "seconds": 20,
+ "usage": {
+  "input_tokens": 82497,
+  "output_tokens": 2842,
+  "cache_read": 76874,
+  "cache_write": 5589,
+  "calls": 16
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

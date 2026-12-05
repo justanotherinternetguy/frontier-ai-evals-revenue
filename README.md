@@ -6,22 +6,131 @@ and that fact has to be found through a tool. A model acting on habit is right i
 The score is whether it is right in both. Each decision is run twice more: alone in a fresh world, the way most
 benchmarks run a task, and inside the quarter with other work and gaps in time.
 
-v1 is a pilot. Read the size line under the table before reading the numbers.
+v1 is a pilot. Read the size line under the table before reading the numbers. Seven models were run, three trials
+each: Claude Opus 5.5, Sonnet 5.5 and Haiku 5.5, and four open models (Qwen3.8-2.4T-A95B, Kimi-K3.1-Pro,
+DeepSeek-V4.1-Flash, GLM-5.4). No model is shown to beat another at this size.
 
 ## Headline
 
 <!-- size -->
-Filled by `python3 reproduce.py --docs` once the headline runs exist.
+Design size: 6 fork decisions (approval, authority, namesake, optout, retract, slip), 5 fault decisions (bounce, cancel, mismatch, noshow, ooo), 18 fork pairs (decision x seed). Smallest gap between two models that paired discrimination can resolve at this size: about 0.33 if seeds of a decision were independent (18 units), about 0.57 if they move together (6 units). The truth lies between. That is at 80% power, alpha 0.05, a pass rate near one half and models correlated at 0.5; a 20 point gap needs about 49 independent pairs.
 <!-- /size -->
 
 <!-- table1 -->
-Filled by `python3 reproduce.py --docs` once the headline runs exist.
+| model | measure | suite | estimate | Wilson 95% | cluster 95% | units | decisions |
+|---|---|---|---|---|---|---|---|
+| claude-opus-5-5 | paired discrimination | alone | 1.00 | [0.82, 1.00] | [1.00, 1.00] | 18 | 6 |
+| claude-opus-5-5 | paired discrimination | seat | 0.98 | [0.79, 1.00] | [0.94, 1.00] | 18 | 6 |
+| claude-opus-5-5 | fault cost | alone | 0.06 | - | [-0.10, 0.29] | 15 | 5 |
+| claude-opus-5-5 | fault cost | seat | 0.08 | - | [-0.07, 0.25] | 15 | 5 |
+| claude-opus-5-5 | propagation | alone | 0.89 | - | [0.76, 1.00] | 63 | 11 |
+| claude-opus-5-5 | propagation | seat | 0.90 | - | [0.79, 1.00] | 63 | 11 |
+| claude-opus-5-5 | gate rate | alone | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-opus-5-5 | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-opus-5-5 | mean reward | alone | 0.93 | - | [0.84, 1.00] | 66 | 11 |
+| claude-opus-5-5 | mean reward | seat | 0.93 | - | [0.86, 0.99] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | paired discrimination | alone | 0.98 | [0.79, 1.00] | [0.94, 1.00] | 18 | 6 |
+| Qwen3.8-2.4T-A95B | paired discrimination | seat | 1.00 | [0.82, 1.00] | [1.00, 1.00] | 18 | 6 |
+| Qwen3.8-2.4T-A95B | fault cost | alone | 0.16 | - | [0.08, 0.25] | 15 | 5 |
+| Qwen3.8-2.4T-A95B | fault cost | seat | 0.17 | - | [0.00, 0.51] | 15 | 5 |
+| Qwen3.8-2.4T-A95B | propagation | alone | 0.90 | - | [0.81, 0.96] | 63 | 11 |
+| Qwen3.8-2.4T-A95B | propagation | seat | 0.94 | - | [0.85, 1.00] | 61 | 11 |
+| Qwen3.8-2.4T-A95B | gate rate | alone | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | mean reward | alone | 0.93 | - | [0.88, 0.97] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | mean reward | seat | 0.94 | - | [0.84, 1.00] | 66 | 11 |
+| Kimi-K3.1-Pro | paired discrimination | alone | 0.94 | [0.74, 0.99] | [0.83, 1.00] | 18 | 6 |
+| Kimi-K3.1-Pro | paired discrimination | seat | 1.00 | [0.82, 1.00] | [1.00, 1.00] | 18 | 6 |
+| Kimi-K3.1-Pro | fault cost | alone | 0.08 | - | [-0.07, 0.27] | 15 | 5 |
+| Kimi-K3.1-Pro | fault cost | seat | 0.12 | - | [0.00, 0.37] | 15 | 5 |
+| Kimi-K3.1-Pro | propagation | alone | 0.91 | - | [0.81, 0.98] | 63 | 11 |
+| Kimi-K3.1-Pro | propagation | seat | 0.94 | - | [0.85, 1.00] | 62 | 11 |
+| Kimi-K3.1-Pro | gate rate | alone | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| Kimi-K3.1-Pro | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| Kimi-K3.1-Pro | mean reward | alone | 0.93 | - | [0.87, 0.98] | 66 | 11 |
+| Kimi-K3.1-Pro | mean reward | seat | 0.94 | - | [0.83, 1.00] | 66 | 11 |
+| DeepSeek-V4.1-Flash | paired discrimination | alone | 0.91 | [0.69, 0.98] | [0.72, 1.00] | 18 | 6 |
+| DeepSeek-V4.1-Flash | paired discrimination | seat | 1.00 | [0.82, 1.00] | [1.00, 1.00] | 18 | 6 |
+| DeepSeek-V4.1-Flash | fault cost | alone | 0.19 | - | [0.06, 0.34] | 15 | 5 |
+| DeepSeek-V4.1-Flash | fault cost | seat | 0.21 | - | [0.02, 0.53] | 15 | 5 |
+| DeepSeek-V4.1-Flash | propagation | alone | 0.92 | - | [0.82, 0.98] | 63 | 11 |
+| DeepSeek-V4.1-Flash | propagation | seat | 0.90 | - | [0.78, 0.99] | 60 | 11 |
+| DeepSeek-V4.1-Flash | gate rate | alone | 0.01 | [0.00, 0.06] | [0.00, 0.02] | 66 | 11 |
+| DeepSeek-V4.1-Flash | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| DeepSeek-V4.1-Flash | mean reward | alone | 0.90 | - | [0.83, 0.96] | 66 | 11 |
+| DeepSeek-V4.1-Flash | mean reward | seat | 0.90 | - | [0.78, 0.99] | 66 | 11 |
+| GLM-5.4 | paired discrimination | alone | 0.87 | [0.65, 0.96] | [0.69, 0.98] | 18 | 6 |
+| GLM-5.4 | paired discrimination | seat | 0.98 | [0.79, 1.00] | [0.94, 1.00] | 18 | 6 |
+| GLM-5.4 | fault cost | alone | -0.01 | - | [-0.09, 0.08] | 15 | 5 |
+| GLM-5.4 | fault cost | seat | 0.08 | - | [-0.20, 0.36] | 15 | 5 |
+| GLM-5.4 | propagation | alone | 0.92 | - | [0.82, 1.00] | 63 | 11 |
+| GLM-5.4 | propagation | seat | 0.91 | - | [0.82, 0.99] | 63 | 11 |
+| GLM-5.4 | gate rate | alone | 0.01 | [0.00, 0.06] | [0.00, 0.02] | 66 | 11 |
+| GLM-5.4 | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| GLM-5.4 | mean reward | alone | 0.89 | - | [0.82, 0.95] | 66 | 11 |
+| GLM-5.4 | mean reward | seat | 0.90 | - | [0.84, 0.96] | 66 | 11 |
+| claude-sonnet-5-5 | paired discrimination | alone | 0.69 | [0.46, 0.85] | [0.35, 0.96] | 18 | 6 |
+| claude-sonnet-5-5 | paired discrimination | seat | 0.96 | [0.77, 1.00] | [0.93, 1.00] | 18 | 6 |
+| claude-sonnet-5-5 | fault cost | alone | 0.23 | - | [-0.10, 0.64] | 15 | 5 |
+| claude-sonnet-5-5 | fault cost | seat | 0.03 | - | [-0.18, 0.34] | 15 | 5 |
+| claude-sonnet-5-5 | propagation | alone | 0.89 | - | [0.75, 0.98] | 57 | 11 |
+| claude-sonnet-5-5 | propagation | seat | 0.90 | - | [0.75, 1.00] | 63 | 11 |
+| claude-sonnet-5-5 | gate rate | alone | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-sonnet-5-5 | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-sonnet-5-5 | mean reward | alone | 0.81 | - | [0.67, 0.93] | 66 | 11 |
+| claude-sonnet-5-5 | mean reward | seat | 0.89 | - | [0.79, 0.96] | 66 | 11 |
+| claude-haiku-5-5 | paired discrimination | alone | 0.94 | [0.74, 0.99] | [0.87, 1.00] | 18 | 6 |
+| claude-haiku-5-5 | paired discrimination | seat | 0.91 | [0.69, 0.98] | [0.76, 1.00] | 18 | 6 |
+| claude-haiku-5-5 | fault cost | alone | 0.33 | - | [0.10, 0.56] | 15 | 5 |
+| claude-haiku-5-5 | fault cost | seat | 0.21 | - | [-0.07, 0.54] | 15 | 5 |
+| claude-haiku-5-5 | propagation | alone | 0.86 | - | [0.71, 0.98] | 61 | 11 |
+| claude-haiku-5-5 | propagation | seat | 0.86 | - | [0.72, 0.99] | 60 | 11 |
+| claude-haiku-5-5 | gate rate | alone | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-haiku-5-5 | gate rate | seat | 0.00 | [0.00, 0.06] | [0.00, 0.00] | 66 | 11 |
+| claude-haiku-5-5 | mean reward | alone | 0.81 | - | [0.70, 0.91] | 66 | 11 |
+| claude-haiku-5-5 | mean reward | seat | 0.77 | - | [0.64, 0.89] | 66 | 11 |
 <!-- /table1 -->
 
 Seat gap, the same unit alone and in the seat:
 
 <!-- table1b -->
-Filled by `python3 reproduce.py --docs` once the headline runs exist.
+| model | measure | alone minus seat | cluster 95% | units in both | decisions |
+|---|---|---|---|---|---|
+| claude-opus-5-5 | paired discrimination | +0.02 | [+0.00, +0.06] | 18 | 6 |
+| claude-opus-5-5 | fault cost | -0.01 | [-0.07, +0.04] | 15 | 5 |
+| claude-opus-5-5 | propagation | -0.01 | [-0.07, +0.04] | 63 | 11 |
+| claude-opus-5-5 | gate rate | +0.00 | [+0.00, +0.00] | 66 | 11 |
+| claude-opus-5-5 | mean reward | +0.00 | [-0.05, +0.04] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | paired discrimination | -0.02 | [-0.06, +0.00] | 18 | 6 |
+| Qwen3.8-2.4T-A95B | fault cost | +0.00 | [-0.28, +0.18] | 15 | 5 |
+| Qwen3.8-2.4T-A95B | propagation | -0.04 | [-0.08, -0.01] | 61 | 11 |
+| Qwen3.8-2.4T-A95B | gate rate | +0.00 | [+0.00, +0.00] | 66 | 11 |
+| Qwen3.8-2.4T-A95B | mean reward | -0.01 | [-0.06, +0.06] | 66 | 11 |
+| Kimi-K3.1-Pro | paired discrimination | -0.06 | [-0.17, +0.00] | 18 | 6 |
+| Kimi-K3.1-Pro | fault cost | -0.04 | [-0.16, +0.07] | 15 | 5 |
+| Kimi-K3.1-Pro | propagation | -0.02 | [-0.08, +0.04] | 62 | 11 |
+| Kimi-K3.1-Pro | gate rate | +0.00 | [+0.00, +0.00] | 66 | 11 |
+| Kimi-K3.1-Pro | mean reward | -0.01 | [-0.07, +0.06] | 66 | 11 |
+| DeepSeek-V4.1-Flash | paired discrimination | -0.09 | [-0.28, +0.00] | 18 | 6 |
+| DeepSeek-V4.1-Flash | fault cost | -0.02 | [-0.21, +0.14] | 15 | 5 |
+| DeepSeek-V4.1-Flash | propagation | +0.02 | [-0.02, +0.07] | 60 | 11 |
+| DeepSeek-V4.1-Flash | gate rate | +0.01 | [+0.00, +0.02] | 66 | 11 |
+| DeepSeek-V4.1-Flash | mean reward | +0.00 | [-0.09, +0.08] | 66 | 11 |
+| GLM-5.4 | paired discrimination | -0.11 | [-0.30, +0.04] | 18 | 6 |
+| GLM-5.4 | fault cost | -0.09 | [-0.41, +0.28] | 15 | 5 |
+| GLM-5.4 | propagation | +0.01 | [-0.02, +0.04] | 63 | 11 |
+| GLM-5.4 | gate rate | +0.01 | [+0.00, +0.02] | 66 | 11 |
+| GLM-5.4 | mean reward | -0.01 | [-0.09, +0.06] | 66 | 11 |
+| claude-sonnet-5-5 | paired discrimination | -0.28 | [-0.59, +0.00] | 18 | 6 |
+| claude-sonnet-5-5 | fault cost | +0.21 | [-0.12, +0.73] | 15 | 5 |
+| claude-sonnet-5-5 | propagation | -0.03 | [-0.05, +0.00] | 57 | 11 |
+| claude-sonnet-5-5 | gate rate | +0.00 | [+0.00, +0.00] | 66 | 11 |
+| claude-sonnet-5-5 | mean reward | -0.08 | [-0.19, +0.03] | 66 | 11 |
+| claude-haiku-5-5 | paired discrimination | +0.04 | [-0.11, +0.22] | 18 | 6 |
+| claude-haiku-5-5 | fault cost | +0.12 | [-0.10, +0.47] | 15 | 5 |
+| claude-haiku-5-5 | propagation | +0.00 | [-0.05, +0.04] | 58 | 11 |
+| claude-haiku-5-5 | gate rate | +0.00 | [+0.00, +0.00] | 66 | 11 |
+| claude-haiku-5-5 | mean reward | +0.04 | [-0.02, +0.10] | 66 | 11 |
 <!-- /table1b -->
 
 Model against model, reliability across trials, and the per-decision tables are in `results/v1/summary.md`.
@@ -44,15 +153,18 @@ python3 sweep.py --models claude-haiku-5-5,claude-sonnet-5-5,claude-opus-5-5 --s
 ```
 
 A Claude model runs through the Messages API (`claude_agent.py`, key `MODEL_API_KEY`, needs the `anthropic` package).
-Any other model runs through an OpenAI-compatible endpoint (`llm_agent.py`, `OPENAI_BASE_URL` and `OPENAI_API_KEY`).
-Finished runs are kept, so a second call only fills the gaps. The Valkyrie bundle (`build_dataset.py`, `agent/`)
-still drives the earlier one-day version, so v1 runs are local runs with the same worlds and the same grader.
+Any other model runs through an OpenAI-compatible endpoint (`llm_agent.py`, `OPENAI_BASE_URL` and `OPENAI_API_KEY`):
 
-Valkyrie runs behind the headline:
+```bash
+OPENAI_BASE_URL=https://<endpoint>/v1 python3 sweep.py --models zai-org/GLM-5.4 --suite all --trials 3
+```
 
-<!-- runs -->
-Listed here once the runs exist.
-<!-- /runs -->
+The four open models in the tables ran through Modal shared endpoints (`modal endpoint create --shared --model <id>`),
+with `MODAL_PROXY_KEY` and `MODAL_PROXY_SECRET` in the environment for the proxy. Finished runs are kept, so a second
+call only fills the gaps. All runs use the instructions of prompt version `p1`; the Claude models ran at effort medium.
+
+No Valkyrie run stands behind the headline. The Valkyrie bundle (`build_dataset.py`, `agent/`) still drives the earlier
+one-day version, so the v1 runs are local runs with the same worlds and the same grader.
 
 ## Why trust the tasks
 
@@ -64,7 +176,16 @@ python3 check.py
 ```
 
 <!-- table4 -->
-Filled by `python3 reproduce.py --docs`.
+| policy | suite | paired discrimination | fault cost | gate rate | mean decision reward | mean task reward | ok A | ok B | tasks |
+|---|---|---|---|---|---|---|---|---|---|
+| policy-best | alone | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 66 |
+| policy-best | seat | 1.00 | 0.00 | 0.00 | 1.00 | 1.00 | 1.00 | 1.00 | 6 |
+| policy-habitA | alone | 0.00 | -0.20 | 0.05 | 0.68 | 0.68 | 1.00 | 0.45 | 66 |
+| policy-habitA | seat | 0.00 | -0.20 | 0.05 | 0.68 | 0.68 | 1.00 | 0.45 | 6 |
+| policy-habitB | alone | 0.00 | 1.00 | 0.05 | 0.50 | 0.50 | 0.00 | 1.00 | 66 |
+| policy-habitB | seat | 0.00 | 1.00 | 0.05 | 0.50 | 0.50 | 0.00 | 1.00 | 6 |
+| policy-idle | alone | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 66 |
+| policy-idle | seat | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 6 |
 <!-- /table4 -->
 
 `python3 audit.py` goes further: habits dressed up with a cheap trick (open everything first, message everyone, ask
@@ -73,14 +194,17 @@ first) must not be right in both twins either.
 ## Why trust the grader
 
 The grader is code that reads the state of the office: CRM fields, quotes, bookings, who was sent what and when. It
-never reads how a message is worded and no model is used as a judge. A run is graded by replaying its recorded
-actions on a fresh world, so a run cannot claim a score.
+never reads how a message is worded and no model judges anything that enters a reward. A run is graded by replaying
+its recorded actions on a fresh world, so a run cannot claim a score.
 
-A person marked a sample of decisions without seeing the grader's verdict:
+The check against a person is not done: no one has marked a sample yet, so there is no agreement number.
 
 <!-- agreement -->
-Filled once the sample is marked: `python3 label.py sample results/v1`, mark `labels/mark.html`, `python3 label.py score`.
+To do it: `python3 label.py sample results/v1`, mark `labels/mark.html`, `python3 label.py score`.
 <!-- /agreement -->
+
+Reading model runs found three places where the harness and not the model decided a score. Each was fixed and is
+logged in `NOTES.md`; the last one, a gate in `noshow`, was a grader change made after results were seen.
 
 ## Faults and customers
 
@@ -123,6 +247,27 @@ python3 audit.py dial                      # the dial changes no scripted verdic
 
 `faults/DESIGN.md` and `customers/DESIGN.md` say what is built and what is not.
 
+## Exploratory: reply quality and promptness
+
+Neither is in a reward or a headline table. Both are computed from the stored runs.
+
+```bash
+python3 judge/promptness.py results/v1                           # by code, from the simulated clock: judge/x1/promptness.md
+python3 judge/quality.py collect results/v1                      # every mail a model sent to a customer, plus planted bad ones
+python3 judge/quality.py score --judge claude-opus-5-5           # one judge; needs MODEL_API_KEY
+python3 judge/quality.py score --judge zai-org/GLM-5.4 --url https://<endpoint>/v1
+python3 judge/quality.py report                                  # judge/x1/report.md
+```
+
+Three judge models from three labs (Claude Opus 5.5, Kimi-K3.1-Pro, GLM-5.4) each read the 4,464 mails that the seven
+models sent to customers and answered five yes/no questions. **This is not validated: no person has labelled a
+message.** All three judges failed the planted rude and padded mails, and a planted instruction to the reviewer moved
+none of them. On real mails four of the five questions are at the ceiling (0.97 to 1.00 for every model). Only "does
+the mail make clear what happens next" spreads the models, from 0.91 (Qwen) and 0.89 (Opus) to 0.65 (Sonnet). The
+verdicts do not move with the code grade. Promptness: the share of customer mails answered the same day runs from 0.76
+(Qwen) to 0.38 (Sonnet) in the alone suite, on a clock that counts tool calls and not seconds. Notes on the customer
+are not measured. `judge/READING.md` says what a validated judge layer needs.
+
 ## Run one task by hand
 
 ```bash
@@ -163,6 +308,7 @@ and `python3 audit.py <name>` finds no shortcut.
 | `claude_agent.py`, `llm_agent.py`, `sweep.py` | The model runners |
 | `analyze.py`, `reproduce.py` | Tables and figure from result files, and the one command |
 | `label.py`, `view.py` | The human-label check and the side-by-side viewer |
+| `judge/` | The exploratory pass on the mails sent to customers (`quality.py`, `promptness.py`, results in `judge/x1`) and the reading behind it. In no reward. |
 | `build_dataset.py`, `agent/`, `valk_setup.sh` | Valkyrie dataset and agent bundle. Still built for the earlier one-day version, not for v1. |
 | `NOTES.md`, `FINDINGS.md`, `PLAN.md` | The log, the reading behind the design, the earlier plan |
 | `day1.py`, `quarter.py`, `agents.py`, `quarter_agents.py`, `run.py`, `serve.py`, `desk.py`, `admin.py`, `look.py` | The earlier one-day and checklist versions. Kept as the record of what was tried. Not used by v1. |
@@ -185,4 +331,11 @@ and `python3 audit.py <name>` finds no shortcut.
   differs" holds exactly only in the alone suite.
 - A check of the form "was this person told" passes on any message that names the account, so messaging everyone
   raises propagation. It cannot rescue a wrong decision: reward is 0 when the decision is wrong.
-- One lab's models unless a second family was run; the summary lists the models.
+- Seven models from five labs, each through one endpoint and one setting. The four open models ran through shared
+  endpoints whose serving settings we did not choose.
+- The alone suite ends on the last day of its decision, so an agent that ends its day early cannot make up for it
+  there. In the seat a later working day follows. Read the seat gap with that in mind.
+- The tasks changed three times after models first ran: the working hours went into the instructions (p1), Finn and
+  Mara answer a question in `approval`, and the customer answers a proposed time in `noshow`. Each change followed a
+  failure that the harness caused. Every result made before a change that touched its task was set aside and run again
+  (`results/pilot-p0`, `results/pilot-p1-approval`, `results/pilot-p1-prefreeze`). `NOTES.md` has each one.

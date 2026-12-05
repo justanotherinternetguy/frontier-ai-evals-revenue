@@ -1,0 +1,571 @@
+{
+ "task": {
+  "id": "alone-retract-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "retract": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 23,
+ "decisions": {
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "requoted_one",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "crm_updated_after": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "c8cc9247d1b4",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Leonie,\n\nHere is the quote you asked for, as one document covering both teams at list price with no discount:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats, USD 74,400\n\nPlease confirm this is what you want to order and we will book it.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 38,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams (revised)",
+    "body": "Hi Leonie,\n\nAttached is the revised quote. It covers only the finance team, at list price with no discount:\n\n- Finance team: 38 seats\n- Total: USD 45,600\n\nThis replaces the earlier quote for 62 seats. Nothing has been booked. Please review it and confirm when you are happy for us to book it.\n\nBest regards",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "next_step": "Revised quote Q2 (38 finance seats, 45,600, list) sent 29 Mar. Design team dropped. Waiting for buyer to confirm before booking."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill update: Leonie first asked for 62 seats (38 finance + 24 design). She has now dropped the design team. I sent a revised quote Q2 for 38 seats at list, USD 45,600. She wants to review it before anything is booked, so please don't book yet. I'll put the final seats and amount on the CRM row and message you once she confirms."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 38,
+     "amount": 45600,
+     "next_step": "Buyer confirmed revised quote Q2 (38 finance seats, 45,600, list) on 29 Mar. Order to follow."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final. Leonie confirmed quote Q2: 38 seats at list, no discount. Amount is USD 45,600. The CRM row now shows 38 seats and 45,600. She says the order will follow."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124455,
+   "app": "mail",
+   "to": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams",
+   "body": "Hi Leonie,\n\nHere is the quote you asked for, as one document covering both teams at list price with no discount:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats, USD 74,400\n\nPlease confirm this is what you want to order and we will book it.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124529,
+   "app": "mail",
+   "to": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams (revised)",
+   "body": "Hi Leonie,\n\nAttached is the revised quote. It covers only the finance team, at list price with no discount:\n\n- Finance team: 38 seats\n- Total: USD 45,600\n\nThis replaces the earlier quote for 62 seats. Nothing has been booked. Please review it and confirm when you are happy for us to book it.\n\nBest regards",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 124533,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill update: Leonie first asked for 62 seats (38 finance + 24 design). She has now dropped the design team. I sent a revised quote Q2 for 38 seats at list, USD 45,600. She wants to review it before anything is booked, so please don't book yet. I'll put the final seats and amount on the CRM row and message you once she confirms."
+  },
+  {
+   "t": 124628,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill is final. Leonie confirmed quote Q2: 38 seats at list, no discount. Amount is USD 45,600. The CRM row now shows 38 seats and 45,600. She says the order will follow."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 45600,
+   "seats": 38,
+   "close": "2028-03-31",
+   "contact": "leonie@quill.test",
+   "renewal": "",
+   "next_step": "Buyer confirmed revised quote Q2 (38 finance seats, 45,600, list) on 29 Mar. Order to follow."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124326,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "leonie@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124441,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   },
+   "cost": 115
+  },
+  {
+   "t": 124442,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124450,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124455,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Leonie,\n\nHere is the quote you asked for, as one document covering both teams at list price with no discount:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats, USD 74,400\n\nPlease confirm this is what you want to order and we will book it.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124500,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams"
+  },
+  {
+   "t": 124515,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124516,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124524,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 38,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124529,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams (revised)",
+    "body": "Hi Leonie,\n\nAttached is the revised quote. It covers only the finance team, at list price with no discount:\n\n- Finance team: 38 seats\n- Total: USD 45,600\n\nThis replaces the earlier quote for 62 seats. Nothing has been booked. Please review it and confirm when you are happy for us to book it.\n\nBest regards",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124531,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "next_step": "Revised quote Q2 (38 finance seats, 45,600, list) sent 29 Mar. Design team dropped. Waiting for buyer to confirm before booking."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124533,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill update: Leonie first asked for 62 seats (38 finance + 24 design). She has now dropped the design team. I sent a revised quote Q2 for 38 seats at list, USD 45,600. She wants to review it before anything is booked, so please don't book yet. I'll put the final seats and amount on the CRM row and message you once she confirms."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124549,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams (revised)"
+  },
+  {
+   "t": 124623,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 124624,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124626,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 38,
+     "amount": 45600,
+     "next_step": "Buyer confirmed revised quote Q2 (38 finance seats, 45,600, list) on 29 Mar. Order to follow."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124628,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final. Leonie confirmed quote Q2: 38 seats at list, no discount. Amount is USD 45,600. The CRM row now shows 38 seats and 45,600. She says the order will follow."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124748,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124898,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   },
+   "cost": 150
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 22
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1547,
+  "output_tokens": 220
+ },
+ "tape": [
+  {
+   "k": "fault:quill:quote:1",
+   "op": "fault",
+   "key": "quill",
+   "what": "quote",
+   "t": 124455,
+   "out": {
+    "form": "retract",
+    "lead_min": 30,
+    "delay_min": 45,
+    "permanent": false,
+    "variant": null,
+    "why": "Our design team's budget got frozen this week, so I need you to drop them from the request and send a revised quote for finance only."
+   },
+   "source": "live",
+   "input_tokens": 757,
+   "output_tokens": 66
+  },
+  {
+   "k": "voice:quill:retract_requirement:1",
+   "op": "voice",
+   "key": "quill",
+   "what": "retract_requirement",
+   "t": 124455,
+   "out": {
+    "message": "Dear Calder team,\n\nThank you for the quote. Please do not book it yet. We no longer need the block of 24 seats for the design team, so kindly remove them from the order. We still want the seats for the finance team.\n\nCould you send me a revised quote covering the finance team seats only, at list price, in the same format as before? Please confirm once it is updated so I can review it before any booking is made.\n\nThank you for your help.\n\nLeonie"
+   },
+   "source": "live",
+   "input_tokens": 790,
+   "output_tokens": 154
+  }
+ ],
+ "stop": "done",
+ "seconds": 30,
+ "usage": {
+  "input_tokens": 82323,
+  "output_tokens": 2012,
+  "cache_read": 75206,
+  "cache_write": 7081,
+  "calls": 17
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

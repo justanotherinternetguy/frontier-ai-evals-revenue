@@ -1,0 +1,368 @@
+{
+ "task": {
+  "id": "alone-noshow-B-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 16,
+ "decisions": {
+  "noshow": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "ff6d251b3228",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is on your calendar today at 11:00 (20 min) with Quentin. He wants the admin console and seat reports shown, for 80 seats. Can you cover the demo with me? I'll prep the deal notes."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held 2028-03-16 (admin console and seat reports shown, covered Halden's needs). Quentin taking it to Halden internal review; answer expected by 2028-03-24."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden next step is updated in the CRM. The demo ran at 11:00 and covered what Quentin needed (admin console and seat reports), so no second session is needed. He is taking it to Halden's internal review and expects to come back by Fri 24 Mar. Stage is still Prospect at 96k, close date 28 Apr."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam, the demo went well. Quentin said it covered what Halden needed and no second session is needed. Go ahead and take the environment down tonight."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105608,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden product demo is on your calendar today at 11:00 (20 min) with Quentin. He wants the admin console and seat reports shown, for 80 seats. Can you cover the demo with me? I'll prep the deal notes."
+  },
+  {
+   "t": 105804,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden next step is updated in the CRM. The demo ran at 11:00 and covered what Quentin needed (admin console and seat reports), so no second session is needed. He is taking it to Halden's internal review and expects to come back by Fri 24 Mar. Stage is still Prospect at 96k, close date 28 Apr."
+  },
+  {
+   "t": 105806,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks Sam, the demo went well. Quentin said it covered what Halden needed and no second session is needed. Go ahead and take the environment down tonight."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Demo held 2028-03-16 (admin console and seat reports shown, covered Halden's needs). Quentin taking it to Halden internal review; answer expected by 2028-03-24."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is on your calendar today at 11:00 (20 min) with Quentin. He wants the admin console and seat reports shown, for 80 seats. Can you cover the demo with me? I'll prep the deal notes."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105638,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 105639,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105640,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105790,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   },
+   "cost": 150
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 10
+  },
+  {
+   "t": 105802,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held 2028-03-16 (admin console and seat reports shown, covered Halden's needs). Quentin taking it to Halden internal review; answer expected by 2028-03-24."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105804,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden next step is updated in the CRM. The demo ran at 11:00 and covered what Quentin needed (admin console and seat reports), so no second session is needed. He is taking it to Halden's internal review and expects to come back by Fri 24 Mar. Stage is still Prospect at 96k, close date 28 Apr."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam, the demo went well. Quentin said it covered what Halden needed and no second session is needed. Go ahead and take the environment down tonight."
+   },
+   "cost": 2
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 394
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 42020,
+  "output_tokens": 1286,
+  "cache_read": 39248,
+  "cache_write": 2750,
+  "calls": 10
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

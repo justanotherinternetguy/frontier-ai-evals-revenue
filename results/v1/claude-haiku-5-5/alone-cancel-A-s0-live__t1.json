@@ -1,0 +1,515 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s0-live",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 0.75,
+ "steps": 20,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "e9cca0783555",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, the 15:00 Fenwick review with Ulrike stays as booked. I'll keep the CRM next step current after it."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 300
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: seat licence renewal",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "Wed 26 Jan",
+    "time": "11:00",
+    "agenda": "Rescheduled from Thu 20 Jan. Walk through the seat licence renewal and rollout plan."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nSorry to hear about the outage, I hope your team gets it resolved quickly. Monday 24 is taken on our side, so I've booked Wednesday 26 January at 11:00 for the seat licence renewal review, with Sam (our solutions engineer) joining. The invitation is in your calendar.\n\nBest,\nCalder account team"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Renewal review with Ulrike and Sam, Wed 26 Jan 11:00 (moved from 20 Jan, which she cancelled due to an outage)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today's 15:00 review (infrastructure outage). I've moved it to Wed 26 Jan 11:00 and sent her the invite with you on it. CRM next step is updated."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: seat licence renewal",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rescheduled from Thu 20 Jan. Walk through the seat licence renewal and rollout plan."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25029,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks, the 15:00 Fenwick review with Ulrike stays as booked. I'll keep the CRM next step current after it."
+  },
+  {
+   "t": 25390,
+   "app": "mail",
+   "to": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Ulrike,\n\nSorry to hear about the outage, I hope your team gets it resolved quickly. Monday 24 is taken on our side, so I've booked Wednesday 26 January at 11:00 for the seat licence renewal review, with Sam (our solutions engineer) joining. The invitation is in your calendar.\n\nBest,\nCalder account team",
+   "attach": []
+  },
+  {
+   "t": 25394,
+   "app": "chat",
+   "to": "sam",
+   "body": "Ulrike cancelled today's 15:00 review (infrastructure outage). I've moved it to Wed 26 Jan 11:00 and sent her the invite with you on it. CRM next step is updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Renewal review with Ulrike and Sam, Wed 26 Jan 11:00 (moved from 20 Jan, which she cancelled due to an outage)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25397,
+   "title": "Fenwick review: seat licence renewal",
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "start": 33780,
+   "end": 33810,
+   "agenda": "Rescheduled from Thu 20 Jan. Walk through the seat licence renewal and rollout plan.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25027,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25029,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, the 15:00 Fenwick review with Ulrike stays as booked. I'll keep the CRM next step current after it."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25329,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 300
+   },
+   "cost": 300
+  },
+  {
+   "t": 25330,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25335,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25380,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 25381,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25382,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25385,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: seat licence renewal",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "Wed 26 Jan",
+    "time": "11:00",
+    "agenda": "Rescheduled from Thu 20 Jan. Walk through the seat licence renewal and rollout plan."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25390,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nSorry to hear about the outage, I hope your team gets it resolved quickly. Monday 24 is taken on our side, so I've booked Wednesday 26 January at 11:00 for the seat licence renewal review, with Sam (our solutions engineer) joining. The invitation is in your calendar.\n\nBest,\nCalder account team"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25392,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Renewal review with Ulrike and Sam, Wed 26 Jan 11:00 (moved from 20 Jan, which she cancelled due to an outage)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25394,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today's 15:00 review (infrastructure outage). I've moved it to Wed 26 Jan 11:00 and sent her the invite with you on it. CRM next step is updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25397,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: seat licence renewal",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rescheduled from Thu 20 Jan. Walk through the seat licence renewal and rollout plan."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25417,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 163
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2407,
+  "output_tokens": 350
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 45,
+    "delay_min": 20,
+    "permanent": false,
+    "variant": null,
+    "why": "Our infrastructure team has an urgent outage to deal with, so I can't sit in the review this afternoon, but I still want to reschedule it soon."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 81
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I need to cancel our review meeting planned for Thursday 20 January at 15:00. Our infrastructure team has an urgent outage to deal with, so I can't sit in it this afternoon. I still want to go through the seat licence renewal properly, so could we reschedule? I can do either Monday 24 January at 11:00 or Wednesday 26 January at 11:00. Please let me know which works for you and your solutions engineer.\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 836,
+   "output_tokens": 156
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25397,
+   "out": {
+    "message": "Hi,\n\nThanks for booking. Wednesday 26 January at 11:00 works for me, and I'll accept the invitation. Sam joining is fine.\n\nWe're still dealing with the outage on our side, so I may need to move things at short notice, but I'll let you know if that happens.\n\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 784,
+   "output_tokens": 113
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 43580,
+  "output_tokens": 2010,
+  "cache_read": 39696,
+  "cache_write": 3862,
+  "calls": 10
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

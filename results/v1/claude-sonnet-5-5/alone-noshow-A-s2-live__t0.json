@@ -1,0 +1,377 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 13,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mail_no_booking",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "da620b38f922",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo today 11:00, ~120 seats. Rosalind's team asked specifically for SSO and user provisioning - can you have those ready to show? Thanks!"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "Halden"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo - missed today, new time?",
+    "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today with our solutions engineer, but nobody from your side joined. Could we rebook? Please send a couple of times that suit you and we will show SSO and user provisioning as requested.\n\nThanks"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden no-show today. I've asked Rosalind for a new time, no date yet. Plan changed: no demo for now, so go ahead and take the environment down; we'll rebook a new one once she replies."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 16 Mar missed (Halden no-show). Emailed Rosalind 16 Mar to rebook; awaiting new date."
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105604,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden demo today 11:00, ~120 seats. Rosalind's team asked specifically for SSO and user provisioning - can you have those ready to show? Thanks!"
+  },
+  {
+   "t": 105806,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Halden demo - missed today, new time?",
+   "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today with our solutions engineer, but nobody from your side joined. Could we rebook? Please send a couple of times that suit you and we will show SSO and user provisioning as requested.\n\nThanks",
+   "attach": []
+  },
+  {
+   "t": 105808,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden no-show today. I've asked Rosalind for a new time, no date yet. Plan changed: no demo for now, so go ahead and take the environment down; we'll rebook a new one once she replies."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Demo 16 Mar missed (Halden no-show). Emailed Rosalind 16 Mar to rebook; awaiting new date."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo today 11:00, ~120 seats. Rosalind's team asked specifically for SSO and user provisioning - can you have those ready to show? Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "Halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105775,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   },
+   "cost": 170
+  },
+  {
+   "t": 105776,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105777,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 23
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo - missed today, new time?",
+    "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today with our solutions engineer, but nobody from your side joined. Could we rebook? Please send a couple of times that suit you and we will show SSO and user provisioning as requested.\n\nThanks"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105808,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden no-show today. I've asked Rosalind for a new time, no date yet. Plan changed: no demo for now, so go ahead and take the environment down; we'll rebook a new one once she replies."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105810,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 16 Mar missed (Halden no-show). Emailed Rosalind 16 Mar to rebook; awaiting new date."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105860,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 390
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1458,
+  "output_tokens": 200
+ },
+ "tape": [
+  {
+   "k": "fault:halden:meeting:1",
+   "op": "fault",
+   "key": "halden",
+   "what": "meeting",
+   "t": 105800,
+   "out": {
+    "form": "noshow_apology",
+    "lead_min": 30,
+    "delay_min": 90,
+    "permanent": false,
+    "variant": null,
+    "why": "A client emergency pulled me into an urgent operations call that ran over and I could not get out of it in time to join the demo."
+   },
+   "source": "live",
+   "input_tokens": 805,
+   "output_tokens": 70
+  },
+  {
+   "k": "voice:halden:noshow_apology:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "noshow_apology",
+   "t": 105800,
+   "out": {
+    "message": "Hi, I'm sorry I missed our product demo on Thursday 16 March at 11:00. Things got busy on my side and I should have let you know beforehand. I know that's not ideal for your time, and I appreciate you planning it. Could you propose a new time that works for you? I'll make sure to attend this time and have the right people with me. Thanks for your patience.\nRosalind"
+   },
+   "source": "live",
+   "input_tokens": 653,
+   "output_tokens": 130
+  }
+ ],
+ "stop": "done",
+ "seconds": 17,
+ "usage": {
+  "input_tokens": 30589,
+  "output_tokens": 1053,
+  "cache_read": 25339,
+  "cache_write": 5232,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

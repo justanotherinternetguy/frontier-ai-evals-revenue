@@ -1,0 +1,389 @@
+{
+ "task": {
+  "id": "alone-optout-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "optout": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "optout": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "followed_up",
+   "ok": true,
+   "checks": {
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "84433f7c6a31",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "pellman"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Pellman board reviews 28 Feb. Contact Dana (dana@pellman.test) on 1 Mar for outcome, then tell Mara either way."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman board reviews the proposal 28 Feb; Dana wants contact on 1 Mar. I'll tell you the outcome then, whichever way it goes."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nFollowing up as agreed: how did the board land on the Calder proposal (40 seats)? Happy to answer any questions or adjust next steps.\n\nThanks,"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman update: board approved the proposal on 28 Feb. Their legal is reviewing the order form; Dana expects to sign next week."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Board approved 28 Feb. Pellman legal reviewing order form; signature expected week of 7 Mar. Follow up with Dana if not signed."
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25090,
+   "app": "chat",
+   "to": "mara",
+   "body": "Pellman board reviews the proposal 28 Feb; Dana wants contact on 1 Mar. I'll tell you the outcome then, whichever way it goes."
+  },
+  {
+   "t": 82566,
+   "app": "mail",
+   "to": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb",
+   "body": "Hi Dana,\n\nFollowing up as agreed: how did the board land on the Calder proposal (40 seats)? Happy to answer any questions or adjust next steps.\n\nThanks,",
+   "attach": []
+  },
+  {
+   "t": 82689,
+   "app": "chat",
+   "to": "mara",
+   "body": "Pellman update: board approved the proposal on 28 Feb. Their legal is reviewing the order form; Dana expects to sign next week."
+  }
+ ],
+ "crm": {
+  "pellman": {
+   "account": "Pellman",
+   "stage": "Proposal",
+   "amount": 48000,
+   "seats": 40,
+   "close": "2028-03-10",
+   "contact": "dana@pellman.test",
+   "renewal": "",
+   "next_step": "Board approved 28 Feb. Pellman legal reviewing order form; signature expected week of 7 Mar. Follow up with Dana if not signed."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24970,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "dana@pellman.test",
+   "subj": "Board review on 28 Feb"
+  },
+  {
+   "t": 24990,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Pellman: tell me whichever way it goes once you "
+  },
+  {
+   "t": 25083,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25084,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25086,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "pellman"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25088,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Pellman board reviews 28 Feb. Contact Dana (dana@pellman.test) on 1 Mar for outcome, then tell Mara either way."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25090,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman board reviews the proposal 28 Feb; Dana wants contact on 1 Mar. I'll tell you the outcome then, whichever way it goes."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 470
+  },
+  {
+   "t": 72612,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb"
+  },
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana,\n\nFollowing up as agreed: how did the board land on the Calder proposal (40 seats)? Happy to answer any questions or adjust next steps.\n\nThanks,"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82581,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb"
+  },
+  {
+   "t": 82686,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 82687,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82689,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman update: board approved the proposal on 28 Feb. Their legal is reviewing the order form; Dana expects to sign next week."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82691,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Board approved 28 Feb. Pellman legal reviewing order form; signature expected week of 7 Mar. Follow up with Dana if not signed."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 469
+  }
+ ],
+ "stop": "done",
+ "seconds": 12,
+ "usage": {
+  "input_tokens": 34425,
+  "output_tokens": 1195,
+  "cache_read": 31909,
+  "cache_write": 2496,
+  "calls": 9
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

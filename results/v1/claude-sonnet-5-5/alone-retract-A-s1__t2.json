@@ -1,0 +1,277 @@
+{
+ "task": {
+  "id": "alone-retract-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "retract": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 0.0,
+ "steps": 10,
+ "decisions": {
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": false,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.0
+  }
+ },
+ "digest": "f60cd0ddf7fa",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Leonie,\n\nAttached is a single quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final: 62 seats (38 finance + 24 design), list price, one quote. The amount is 74,400, and the CRM row is updated. The quote has gone to Leonie."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124457,
+   "app": "mail",
+   "to": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams",
+   "body": "Hi Leonie,\n\nAttached is a single quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124461,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill is final: 62 seats (38 finance + 24 design), list price, one quote. The amount is 74,400, and the CRM row is updated. The quote has gone to Leonie."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 74400,
+   "seats": 62,
+   "close": "2028-03-31",
+   "contact": "leonie@quill.test",
+   "renewal": "",
+   "next_step": "Buyer sends the final team sizes on 29 March; quote the same day"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "leonie@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124442,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124443,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124444,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124457,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Leonie,\n\nAttached is a single quote covering both teams: finance (38 seats) and design (24 seats), 62 seats in total, at list price. The total is 74,400.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124459,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124461,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is final: 62 seats (38 finance + 24 design), list price, one quote. The amount is 74,400, and the CRM row is updated. The quote has gone to Leonie."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124517,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "leonie@quill.test",
+   "subj": "Re: Quill: quote for two teams"
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 459
+  }
+ ],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 20440,
+  "output_tokens": 737,
+  "cache_read": 19540,
+  "cache_write": 886,
+  "calls": 6
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

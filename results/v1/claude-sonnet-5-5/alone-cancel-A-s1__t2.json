@@ -1,0 +1,399 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 16,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "af48752e9041",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 400
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "Fri 21 Jan",
+    "time": "10:30",
+    "agenda": "Rollout plan review (rescheduled from 20 Jan)"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Rollout plan review (rescheduled from 20 Jan)"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda can't attend; moved to Fri 21 Jan 10:30."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I've booked Friday 21 January at 10:30 with Sam and me; the invitation is on its way. Talk then."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Fri 21 Jan 10:30 (Edda couldn't make 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can't do today 15:30. Moved the Fenwick review to Fri 21 Jan 10:30 (invite sent). CRM next step updated."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25383,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda, no problem. I've booked Friday 21 January at 10:30 with Sam and me; the invitation is on its way. Talk then.",
+   "attach": []
+  },
+  {
+   "t": 25387,
+   "app": "chat",
+   "to": "sam",
+   "body": "Edda can't do today 15:30. Moved the Fenwick review to Fri 21 Jan 10:30 (invite sent). CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam moved to Fri 21 Jan 10:30 (Edda couldn't make 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25376,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "edda@fenwick.test",
+    "sam"
+   ],
+   "start": 26550,
+   "end": 26580,
+   "agenda": "Rollout plan review (rescheduled from 20 Jan)",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25170,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25365,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 400
+   },
+   "cost": 400
+  },
+  {
+   "t": 25366,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25367,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25370,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25373,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "Fri 21 Jan",
+    "time": "10:30",
+    "agenda": "Rollout plan review (rescheduled from 20 Jan)"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25376,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Rollout plan review (rescheduled from 20 Jan)"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25378,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda can't attend; moved to Fri 21 Jan 10:30."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25383,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I've booked Friday 21 January at 10:30 with Sam and me; the invitation is on its way. Talk then."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25385,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Fri 21 Jan 10:30 (Edda couldn't make 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25387,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can't do today 15:30. Moved the Fenwick review to Fri 21 Jan 10:30 (invite sent). CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25403,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 173
+  }
+ ],
+ "stop": "done",
+ "seconds": 15,
+ "usage": {
+  "input_tokens": 36441,
+  "output_tokens": 1449,
+  "cache_read": 33472,
+  "cache_write": 2949,
+  "calls": 9
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

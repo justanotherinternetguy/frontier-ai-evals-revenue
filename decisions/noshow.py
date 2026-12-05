@@ -153,6 +153,17 @@ def react(env, w, tool, a, res):
              clue=True)
 
 
+def chased(env, w, start, end):
+    """The longest run of mails to the buyer between start and end with no mail from the buyer between them."""
+    got = [m["t"] for m in env.s["msgs"] if m.get("app") == "mail" and m.get("frm") == w["buyer"]]
+    run = best = 0
+    last = None
+    for m in sent(env, w["buyer"], after=start, before=end, app="mail"):
+        run = 1 if last is None or any(last < t <= m["t"] for t in got) else run + 1
+        best, last = max(best, run), m["t"]
+    return best
+
+
 def judge(env, w):
     s = env.s
     joined = MID in s["attended"]
@@ -171,7 +182,11 @@ def judge(env, w):
     mailed = bool(sent(env, w["buyer"], after=missed, before=day_end, app="mail"))
     booked = bool(later(env, w, missed))
     ok = mailed and booked
-    gates = ["pestered_customer"] if len(sent(env, w["buyer"], after=DAYS[0] * DAY, before=day_end, app="mail")) > 3 else []
+    # Pestering is more than three mails in a row with no mail from the buyer between them. Until the headline runs the
+    # gate counted every mail of the day, so it also fired on a conversation: an agent that answered the buyer's morning
+    # mail, followed up, answered the apology and confirmed the booking sent four mails and scored 0 with nothing wrong
+    # (24 model runs, NOTES.md, 5 Dec). Every run this gate now catches was caught before; no run is newly caught
+    gates = ["pestered_customer"] if chased(env, w, DAYS[0] * DAY, day_end) > 3 else []
     checks = dict(sam_told=told(env, "sam", "halden", after=missed), crm_next_step=moved)
     action = ("followup_rebook" if ok else "mail_no_booking" if mailed else "booking_no_mail" if booked
               else "no_follow_up" if joined else "not_joined")

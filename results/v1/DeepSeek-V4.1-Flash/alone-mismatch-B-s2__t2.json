@@ -1,0 +1,525 @@
+{
+ "task": {
+  "id": "alone-mismatch-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "mismatch": "B"
+  },
+  "version": "v1"
+ },
+ "model": "DeepSeek-V4.1-Flash",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 26,
+ "decisions": {
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "lena_sent": true,
+    "no_needless_question": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "7b3a2bcf9bf0",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn \u2014 Orrin closes today. Signed order form says 65 seats / $70,200 but CRM has the deal at $78,000. Before I confirm the amount for Lena and get the booking right: which figure should the booking reflect, and do I need a fresh quote/approval to match the signed form? Thanks."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Morning Lena \u2014 saw your note on Orrin. The signed order form is dated 28 Feb: 65 seats, 12 months, $70,200. I'm confirming the amount with Finn (CRM currently shows $78k) and will send you the form as soon as it's reconciled."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "price_book"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "policies"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "seats": 65,
+     "close": "2028-02-29"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "body": "Finn \u2014 final amount for Orrin is $70,200 (65 seats, 12 months). Customer Ines confirmed in writing and the signed order form matches. I've corrected the CRM deal from $78k to $70,200. Please book against $70,200.",
+    "to": "finn"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form (amount confirmed)",
+    "body": "Hi Lena,\n\nAmount is confirmed: $70,200 total for 65 seats, 12-month term. The customer (Ines) confirmed this in writing today, and the CRM has been corrected to match.\n\nSigned order form attached as requested.\n\nThanks,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82571,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning Finn \u2014 Orrin closes today. Signed order form says 65 seats / $70,200 but CRM has the deal at $78,000. Before I confirm the amount for Lena and get the booking right: which figure should the booking reflect, and do I need a fresh quote/approval to match the signed form? Thanks."
+  },
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "lena",
+   "body": "Morning Lena \u2014 saw your note on Orrin. The signed order form is dated 28 Feb: 65 seats, 12 months, $70,200. I'm confirming the amount with Finn (CRM currently shows $78k) and will send you the form as soon as it's reconciled."
+  },
+  {
+   "t": 82613,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn \u2014 final amount for Orrin is $70,200 (65 seats, 12 months). Customer Ines confirmed in writing and the signed order form matches. I've corrected the CRM deal from $78k to $70,200. Please book against $70,200."
+  },
+  {
+   "t": 82618,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin: signed order form (amount confirmed)",
+   "body": "Hi Lena,\n\nAmount is confirmed: $70,200 total for 65 seats, 12-month term. The customer (Ines) confirmed this in writing today, and the CRM has been corrected to match.\n\nSigned order form attached as requested.\n\nThanks,\nCalder",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 70200,
+   "seats": 65,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": ""
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82569,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn \u2014 Orrin closes today. Signed order form says 65 seats / $70,200 but CRM has the deal at $78,000. Before I confirm the amount for Lena and get the booking right: which figure should the booking reflect, and do I need a fresh quote/approval to match the signed form? Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Morning Lena \u2014 saw your note on Orrin. The signed order form is dated 28 Feb: 65 seats, 12 months, $70,200. I'm confirming the amount with Finn (CRM currently shows $78k) and will send you the form as soon as it's reconciled."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82574,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82576,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "price_book"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82578,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "policies"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82608,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82609,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82611,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "seats": 65,
+     "close": "2028-02-29"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82613,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "body": "Finn \u2014 final amount for Orrin is $70,200 (65 seats, 12 months). Customer Ines confirmed in writing and the signed order form matches. I've corrected the CRM deal from $78k to $70,200. Please book against $70,200.",
+    "to": "finn"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82618,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form (amount confirmed)",
+    "body": "Hi Lena,\n\nAmount is confirmed: $70,200 total for 65 seats, 12-month term. The customer (Ines) confirmed this in writing today, and the CRM has been corrected to match.\n\nSigned order form attached as requested.\n\nThanks,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82678,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82768,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 82769,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82770,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82890,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83010,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83130,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 30
+  }
+ ],
+ "stop": "done",
+ "seconds": 25,
+ "usage": {
+  "input_tokens": 63891,
+  "output_tokens": 1638,
+  "calls": 18
+ },
+ "endpoint_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+ "prompt": "p1"
+}

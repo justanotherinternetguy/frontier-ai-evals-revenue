@@ -1,0 +1,270 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 12,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "857f5b547d72",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 415
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets test workspace and reports back before the order form goes out."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Review with Idris done, no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. Can you set up the workspace? CRM next step updated."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25474,
+   "app": "chat",
+   "to": "sam",
+   "body": "Review with Idris done, no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. Can you set up the workspace? CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets test workspace and reports back before the order form goes out."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25441,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 415
+   },
+   "cost": 415
+  },
+  {
+   "t": 25470,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   },
+   "cost": 29
+  },
+  {
+   "t": 25472,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets test workspace and reports back before the order form goes out."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25474,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Review with Idris done, no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. Can you set up the workspace? CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 86
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 10,
+ "usage": {
+  "input_tokens": 28365,
+  "output_tokens": 638,
+  "cache_read": 27556,
+  "cache_write": 791,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

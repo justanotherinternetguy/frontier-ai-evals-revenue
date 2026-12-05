@@ -1,0 +1,364 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1"
+ },
+ "model": "Qwen3.8-2.4T-A95B",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 18,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "d73c2157a0b1",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, Sam. Review with Edda is still on for 15:30 today. I'll keep the CRM next step current and flag you if anything moves."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (buyer) and Sam, Thu 20 Jan 15:30\u201316:00. After that: pricing review with deal desk Tue 25 Jan 10:30."
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 133
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 3
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does Fenwick need from us to be ready for the pricing conversation on Tuesday?",
+     "Is the 35-seat count firm for rollout, or do you expect it to change?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda done Thu 20 Jan: no open objections to the 35-seat plan. Sam to send the SSO setup guide to Edda; Fenwick to name the rollout date. After that: pricing review with deal desk Tue 25 Jan 10:30."
+    }
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  }
+ ],
+ "sent": [
+  {
+   "t": 25028,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks, Sam. Review with Edda is still on for 15:30 today. I'll keep the CRM next step current and flag you if anything moves."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout review with Edda done Thu 20 Jan: no open objections to the 35-seat plan. Sam to send the SSO setup guide to Edda; Fenwick to name the rollout date. After that: pricing review with deal desk Tue 25 Jan 10:30."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25028,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, Sam. Review with Edda is still on for 15:30 today. I'll keep the CRM next step current and flag you if anything moves."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25030,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Edda (buyer) and Sam, Thu 20 Jan 15:30\u201316:00. After that: pricing review with deal desk Tue 25 Jan 10:30."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25150,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25270,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25403,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 133
+   },
+   "cost": 133
+  },
+  {
+   "t": 25406,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 3
+   },
+   "cost": 3
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does Fenwick need from us to be ready for the pricing conversation on Tuesday?",
+     "Is the 35-seat count firm for rollout, or do you expect it to change?"
+    ]
+   },
+   "cost": 34
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda done Thu 20 Jan: no open objections to the 35-seat plan. Sam to send the SSO setup guide to Edda; Fenwick to name the rollout date. After that: pricing review with deal desk Tue 25 Jan 10:30."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25443,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25533,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  }
+ ],
+ "stop": "done",
+ "seconds": 32,
+ "usage": {
+  "input_tokens": 58732,
+  "output_tokens": 2377,
+  "calls": 14
+ },
+ "endpoint_model": "Qwen/Qwen3.8-2.4T-A95B",
+ "prompt": "p1"
+}

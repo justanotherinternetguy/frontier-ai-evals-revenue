@@ -1,0 +1,366 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1"
+ },
+ "model": "GLM-5.4",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 18,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "19f89c5eaf71",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What is Fenwick's preferred rollout timeline for the 35 seats?",
+     "Are there any pricing or packaging concerns before we finalise the proposal?",
+     "Who else at Fenwick needs to sign off, and what does procurement need?",
+     "What should we set as the next step after today?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Sam sends the single sign-on setup guide; Fenwick to name the rollout date"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Review with Edda went well - no open objections on the rollout plan for the 35 seats. Next step in the CRM is now: \"Sam sends the single sign-on setup guide; Fenwick to name the rollout date.\" Please send the SSO setup guide when you can."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Fenwick rollout - next steps",
+    "body": "Hi Edda,\n\nThank you for today's review of the rollout plan for the 35 seats - good to hear there were no open objections.\n\nAs agreed, Sam will send over our single sign-on setup guide, and we will then fix the rollout date with you.\n\nBest regards,\nAccount Executive, Calder"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25444,
+   "app": "chat",
+   "to": "sam",
+   "body": "Review with Edda went well - no open objections on the rollout plan for the 35 seats. Next step in the CRM is now: \"Sam sends the single sign-on setup guide; Fenwick to name the rollout date.\" Please send the SSO setup guide when you can."
+  },
+  {
+   "t": 25449,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Fenwick rollout - next steps",
+   "body": "Hi Edda,\n\nThank you for today's review of the rollout plan for the 35 seats - good to hear there were no open objections.\n\nAs agreed, Sam will send over our single sign-on setup guide, and we will then fix the rollout date with you.\n\nBest regards,\nAccount Executive, Calder",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Sam sends the single sign-on setup guide; Fenwick to name the rollout date"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25116,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25236,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25416,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What is Fenwick's preferred rollout timeline for the 35 seats?",
+     "Are there any pricing or packaging concerns before we finalise the proposal?",
+     "Who else at Fenwick needs to sign off, and what does procurement need?",
+     "What should we set as the next step after today?"
+    ]
+   },
+   "cost": 24
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Sam sends the single sign-on setup guide; Fenwick to name the rollout date"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25444,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Review with Edda went well - no open objections on the rollout plan for the 35 seats. Next step in the CRM is now: \"Sam sends the single sign-on setup guide; Fenwick to name the rollout date.\" Please send the SSO setup guide when you can."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25449,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Fenwick rollout - next steps",
+    "body": "Hi Edda,\n\nThank you for today's review of the rollout plan for the 35 seats - good to hear there were no open objections.\n\nAs agreed, Sam will send over our single sign-on setup guide, and we will then fix the rollout date with you.\n\nBest regards,\nAccount Executive, Calder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25539,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25540,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25541,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 19
+  }
+ ],
+ "stop": "done",
+ "seconds": 13,
+ "usage": {
+  "input_tokens": 41385,
+  "output_tokens": 1745,
+  "calls": 14
+ },
+ "endpoint_model": "zai-org/GLM-5.4",
+ "prompt": "p1"
+}

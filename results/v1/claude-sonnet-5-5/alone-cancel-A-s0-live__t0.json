@@ -1,0 +1,453 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s0-live",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 16,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "e5027d555cb5",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 290
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike's team is offline today; rescheduling to Wed 26 Jan 11:00."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "Wed 26 Jan",
+    "time": "11:00",
+    "agenda": "Rollout plan and seat licence numbers"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nNo problem, I hope the outage is resolved soon. Wednesday 26 January at 11:00 works for me (Monday clashes with an internal pricing review), and Sam, our solutions engineer, will join. The invitation is on its way.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick review today is off (their outage). Moved to Wed 26 Jan 11:00, you're invited. Today's afternoon is free."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with Ulrike and Sam moved to Wed 26 Jan 11:00 (Fenwick outage on 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rollout plan and seat licence numbers"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25387,
+   "app": "mail",
+   "to": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Ulrike,\n\nNo problem, I hope the outage is resolved soon. Wednesday 26 January at 11:00 works for me (Monday clashes with an internal pricing review), and Sam, our solutions engineer, will join. The invitation is on its way.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25389,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick review today is off (their outage). Moved to Wed 26 Jan 11:00, you're invited. Today's afternoon is free."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with Ulrike and Sam moved to Wed 26 Jan 11:00 (Fenwick outage on 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25394,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "start": 33780,
+   "end": 33810,
+   "agenda": "Rollout plan and seat licence numbers",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25086,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25290,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25376,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 290
+   },
+   "cost": 290
+  },
+  {
+   "t": 25377,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25379,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike's team is offline today; rescheduling to Wed 26 Jan 11:00."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25382,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "Wed 26 Jan",
+    "time": "11:00",
+    "agenda": "Rollout plan and seat licence numbers"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25387,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nNo problem, I hope the outage is resolved soon. Wednesday 26 January at 11:00 works for me (Monday clashes with an internal pricing review), and Sam, our solutions engineer, will join. The invitation is on its way.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25389,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick review today is off (their outage). Moved to Wed 26 Jan 11:00, you're invited. Today's afternoon is free."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25391,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with Ulrike and Sam moved to Wed 26 Jan 11:00 (Fenwick outage on 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25394,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rollout plan and seat licence numbers"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25414,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 166
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2365,
+  "output_tokens": 352
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 20,
+    "permanent": false,
+    "variant": null,
+    "why": "A supplier outage on our side has taken my team offline this afternoon, so I need to move the review to another time."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 66
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi,\n\nI have to cancel our review meeting planned for Thursday 20 January at 15:00. A supplier outage on our side has taken my team offline this afternoon, so we cannot hold it.\n\nI still want to go through the seat licence numbers, so could we move it to one of these two times instead:\n\nMonday 24 January at 11:00\nWednesday 26 January at 11:00\n\nPlease confirm which works for you and whether your solutions engineer can join.\n\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 821,
+   "output_tokens": 174
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25394,
+   "out": {
+    "message": "Hi,\n\nThanks for flexing on the time. Wednesday 26 January at 11:00 works for me, and I'm fine with Sam joining as well. Please go ahead and send the invitation. I'll be in a rush on the outage side until then, so apologies in advance if my replies are short.\n\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 757,
+   "output_tokens": 112
+  }
+ ],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 35616,
+  "output_tokens": 1413,
+  "cache_read": 30124,
+  "cache_write": 5472,
+  "calls": 9
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

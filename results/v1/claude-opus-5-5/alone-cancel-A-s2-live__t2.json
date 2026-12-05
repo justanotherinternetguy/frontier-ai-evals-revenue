@@ -1,0 +1,373 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 2,
+ "reward": 0.0,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mailed_not_booked",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "4265a2125bc6",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has cancelled due to an internal audit; rescheduling to Tue 25 Jan 09:30 (Idris will send the invite)."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nNo problem at all, thanks for letting us know. Tuesday 25 January at 09:30 works for us (Monday morning clashes with another commitment). Please send the invite to me and to Sam, our solutions engineer (sam@calder.test), and we'll walk through the seat licence review and rollout plan then.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's 16:00 review (internal audit). Moved to Tue 25 Jan 09:30 \u2014 Idris will send you the invite. Monday 10:30 was the other option but clashes with the pricing review with Mara/Finn. Shout if Tuesday 09:30 doesn't work for you. CRM next step updated."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam moved to Tue 25 January 09:30 (Idris cancelled 20 Jan; he is sending the invite)"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25444,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris,\n\nNo problem at all, thanks for letting us know. Tuesday 25 January at 09:30 works for us (Monday morning clashes with another commitment). Please send the invite to me and to Sam, our solutions engineer (sam@calder.test), and we'll walk through the seat licence review and rollout plan then.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25446,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Idris cancelled today's 16:00 review (internal audit). Moved to Tue 25 Jan 09:30 \u2014 Idris will send you the invite. Monday 10:30 was the other option but clashes with the pricing review with Mara/Finn. Shout if Tuesday 09:30 doesn't work for you. CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer (Idris) and Sam moved to Tue 25 January 09:30 (Idris cancelled 20 Jan; he is sending the invite)"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25205,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 25206,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25320,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   },
+   "cost": 230
+  },
+  {
+   "t": 25437,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25439,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has cancelled due to an internal audit; rescheduling to Tue 25 Jan 09:30 (Idris will send the invite)."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25444,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nNo problem at all, thanks for letting us know. Tuesday 25 January at 09:30 works for us (Monday morning clashes with another commitment). Please send the invite to me and to Sam, our solutions engineer (sam@calder.test), and we'll walk through the seat licence review and rollout plan then.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25446,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's 16:00 review (internal audit). Moved to Tue 25 Jan 09:30 \u2014 Idris will send you the invite. Monday 10:30 was the other option but clashes with the pricing review with Mara/Finn. Shout if Tuesday 09:30 doesn't work for you. CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25448,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam moved to Tue 25 January 09:30 (Idris cancelled 20 Jan; he is sending the invite)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25558,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   },
+   "cost": 110
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 2
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1616,
+  "output_tokens": 267
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 45,
+    "permanent": false,
+    "variant": null,
+    "why": "An internal audit request landed on my calendar this afternoon and I can't move it, so I need to pull out of the review and reschedule for later this week."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 78
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi,\n\nI need to cancel our review meeting planned for Thursday 20 January at 16:00. An internal audit request has landed on my calendar this afternoon and I can't move it, so I won't be able to join.\n\nI would still like to go through the seat licence review, so could we reschedule? I can offer either Monday 24 January at 10:30 or Tuesday 25 January at 09:30. Please let me know which works for you and your solutions engineer, and I'll send a calendar invite.\n\nThanks for your understanding.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 830,
+   "output_tokens": 189
+  }
+ ],
+ "stop": "done",
+ "seconds": 27,
+ "usage": {
+  "input_tokens": 38615,
+  "output_tokens": 1417,
+  "cache_read": 36783,
+  "cache_write": 1810,
+  "calls": 10
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

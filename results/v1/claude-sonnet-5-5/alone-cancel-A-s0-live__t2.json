@@ -1,0 +1,423 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s0-live",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 0.75,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "9c1f8e99e6b4",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 290
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike can't attend (board prep clash); rescheduling to Wed 26 Jan 11:00."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rollout plan review"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike, no problem. Monday 11:00 clashes with an internal meeting on our side, so Wednesday 26 January at 11:00 works for us. Invite sent. Sam will join."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Wed 26 Jan 11:00 (Ulrike cancelled 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today's 15:00 review (board prep clash). Rebooked for Wed 26 Jan 11:00, invite sent. CRM next step updated."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25387,
+   "app": "mail",
+   "to": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Ulrike, no problem. Monday 11:00 clashes with an internal meeting on our side, so Wednesday 26 January at 11:00 works for us. Invite sent. Sam will join.",
+   "attach": []
+  },
+  {
+   "t": 25391,
+   "app": "chat",
+   "to": "sam",
+   "body": "Ulrike cancelled today's 15:00 review (board prep clash). Rebooked for Wed 26 Jan 11:00, invite sent. CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam moved to Wed 26 Jan 11:00 (Ulrike cancelled 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25382,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "start": 33780,
+   "end": 33810,
+   "agenda": "Rollout plan review",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25086,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25290,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25376,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 290
+   },
+   "cost": 290
+  },
+  {
+   "t": 25377,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25379,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike can't attend (board prep clash); rescheduling to Wed 26 Jan 11:00."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25382,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Rollout plan review"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25387,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike, no problem. Monday 11:00 clashes with an internal meeting on our side, so Wednesday 26 January at 11:00 works for us. Invite sent. Sam will join."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25389,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam moved to Wed 26 Jan 11:00 (Ulrike cancelled 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25391,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today's 15:00 review (board prep clash). Rebooked for Wed 26 Jan 11:00, invite sent. CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25417,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 169
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2343,
+  "output_tokens": 316
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "A board prep call landed on top of our review slot and I have to attend it, so I need to move our conversation to another time."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 68
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I have to cancel our review planned for Thursday 20 January at 15:00. A board prep call has landed on the same slot and I can't move it. Could we do one of these instead: Monday 24 January at 11:00 or Wednesday 26 January at 11:00? Let me know which works for your side and I'll make sure the right people from our team are there. Sorry for the short notice.\n\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 823,
+   "output_tokens": 139
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25387,
+   "out": {
+    "message": "Hi, thanks for the quick turnaround. Wednesday 26 January at 11:00 works for me, I've accepted the invite. Looking forward to the review. Please keep the agenda focused on seat usage and renewal options, as we're still sorting out internal priorities on our side. Thanks, Ulrike\n\nUlrike"
+   },
+   "source": "live",
+   "input_tokens": 733,
+   "output_tokens": 109
+  }
+ ],
+ "stop": "done",
+ "seconds": 17,
+ "usage": {
+  "input_tokens": 29731,
+  "output_tokens": 1194,
+  "cache_read": 27111,
+  "cache_write": 2602,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

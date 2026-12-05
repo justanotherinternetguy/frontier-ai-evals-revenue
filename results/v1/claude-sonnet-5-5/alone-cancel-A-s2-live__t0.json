@@ -1,0 +1,443 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 0.75,
+ "steps": 16,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "bd700e65bdc0",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 415
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has a clash; rebooking for Tue 25 Jan 09:30."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rollout plan and seat licence details"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with Idris and Sam moved to Tue 25 Jan 09:30 (Idris had a clash on 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Monday 10:30 clashes for us, so Tuesday 25 January at 09:30 works. I've sent the invite with Sam. Talk then."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 (clash). Rebooked for Tue 25 Jan 09:30, invite sent. CRM next step updated."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25457,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris, no problem. Monday 10:30 clashes for us, so Tuesday 25 January at 09:30 works. I've sent the invite with Sam. Talk then.",
+   "attach": []
+  },
+  {
+   "t": 25459,
+   "app": "chat",
+   "to": "sam",
+   "body": "Idris cancelled today's 16:00 (clash). Rebooked for Tue 25 Jan 09:30, invite sent. CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with Idris and Sam moved to Tue 25 Jan 09:30 (Idris had a clash on 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25450,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "Rollout plan and seat licence details",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25320,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25441,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 415
+   },
+   "cost": 415
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25445,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25447,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has a clash; rebooking for Tue 25 Jan 09:30."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rollout plan and seat licence details"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with Idris and Sam moved to Tue 25 Jan 09:30 (Idris had a clash on 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25457,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Monday 10:30 clashes for us, so Tuesday 25 January at 09:30 works. I've sent the invite with Sam. Talk then."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25459,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 (clash). Rebooked for Tue 25 Jan 09:30, invite sent. CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25487,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 101
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2328,
+  "output_tokens": 339
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "A critical internal approval call landed on the same slot and I have to be in it, so I need to move our review to another time."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 67
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I need to cancel our review meeting planned for Thursday 20 January at 16:00. A critical internal approval call has landed on the same slot and I have to be in it, so I can't hold the review then. I still want to go through the seat licence details, so could we move it to either Monday 24 January at 10:30 or Tuesday 25 January at 09:30? Please let me know which works for you and your solutions engineer, and I'll confirm the invite.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 819,
+   "output_tokens": 157
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25457,
+   "out": {
+    "message": "Hi, thanks for coming back so quickly. Tuesday 25 January at 09:30 works for me, so I'll keep that slot free. I'll look out for the invite. My diary has been tight this week, so I may need to step out briefly partway through, but I'll make sure we cover the key points first. Speak then.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 723,
+   "output_tokens": 115
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 34221,
+  "output_tokens": 1259,
+  "cache_read": 28911,
+  "cache_write": 5290,
+  "calls": 9
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

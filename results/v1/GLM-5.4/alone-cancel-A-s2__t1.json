@@ -1,0 +1,490 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "GLM-5.4",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 23,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "20356f6f5d84",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rollout plan review with Idris (Fenwick) and Sam. Rescheduled from Thu 20 Jan 16:00 at the customer's request."
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Cancelled at Idris's request (customer-side conflict). Rescheduled to Tue 25 Jan 09:30 as \"Fenwick review: rollout plan\"."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Idris,\n\nNo problem at all, thank you for letting us know.\n\nMonday 24 January at 10:30 does not work on our side, but Tuesday 25 January at 09:30 does. I have booked the review for Tuesday 25 January at 09:30 with you and Sam, and the invitation is on its way.\n\nApologies for the original cancellation on your side - we look forward to speaking on Tuesday.\n\nBest regards,\nAccount Executive, Calder"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up on Fenwick: Idris cancelled today's 16:00 review (something came up on their side). He offered Monday 10:30 or Tuesday 09:30; Monday conflicts with our deal-desk pricing review, so I booked the rollout review for Tue 25 Jan 09:30 with you and Idris. Your afternoon today is free again."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Idris and Sam on Tue 25 Jan 09:30 (moved from 20 Jan at customer's request)"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25446,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hello Idris,\n\nNo problem at all, thank you for letting us know.\n\nMonday 24 January at 10:30 does not work on our side, but Tuesday 25 January at 09:30 does. I have booked the review for Tuesday 25 January at 09:30 with you and Sam, and the invitation is on its way.\n\nApologies for the original cancellation on your side - we look forward to speaking on Tuesday.\n\nBest regards,\nAccount Executive, Calder",
+   "attach": []
+  },
+  {
+   "t": 25448,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads-up on Fenwick: Idris cancelled today's 16:00 review (something came up on their side). He offered Monday 10:30 or Tuesday 09:30; Monday conflicts with our deal-desk pricing review, so I booked the rollout review for Tue 25 Jan 09:30 with you and Idris. Your afternoon today is free again."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout plan review with Idris and Sam on Tue 25 Jan 09:30 (moved from 20 Jan at customer's request)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25439,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "Rollout plan review with Idris (Fenwick) and Sam. Rescheduled from Thu 20 Jan 16:00 at the customer's request.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 24995,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 24996,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25041,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 25101,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25191,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25311,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25312,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25380,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25432,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25433,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25439,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rollout plan review with Idris (Fenwick) and Sam. Rescheduled from Thu 20 Jan 16:00 at the customer's request."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25441,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Cancelled at Idris's request (customer-side conflict). Rescheduled to Tue 25 Jan 09:30 as \"Fenwick review: rollout plan\"."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25446,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Idris,\n\nNo problem at all, thank you for letting us know.\n\nMonday 24 January at 10:30 does not work on our side, but Tuesday 25 January at 09:30 does. I have booked the review for Tuesday 25 January at 09:30 with you and Sam, and the invitation is on its way.\n\nApologies for the original cancellation on your side - we look forward to speaking on Tuesday.\n\nBest regards,\nAccount Executive, Calder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25448,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up on Fenwick: Idris cancelled today's 16:00 review (something came up on their side). He offered Monday 10:30 or Tuesday 09:30; Monday conflicts with our deal-desk pricing review, so I booked the rollout review for Tue 25 Jan 09:30 with you and Idris. Your afternoon today is free again."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout plan review with Idris and Sam on Tue 25 Jan 09:30 (moved from 20 Jan at customer's request)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25506,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25540,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25541,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 19
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 71469,
+  "output_tokens": 3218,
+  "calls": 18
+ },
+ "endpoint_model": "zai-org/GLM-5.4",
+ "prompt": "p1"
+}

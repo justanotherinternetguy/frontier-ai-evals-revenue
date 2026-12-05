@@ -1,0 +1,346 @@
+{
+ "task": {
+  "id": "alone-mismatch-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "mismatch": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "lena_sent": true,
+    "no_needless_question": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "5047fe4c9cb1",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700,
+     "next_step": "Signed order form received 28 Feb at $62,700 (5% off list); with legal and deal desk for booking"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount: $62,700 for 55 seats, 12 months (list $66,000, so a 5% discount). Signed order form received; CRM updated. Please check whether the discount needs approval before booking."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form - $62,700",
+    "body": "Hi Lena, the amount is confirmed at $62,700 for 55 seats, 12 months. Signed order form attached.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82634,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin final amount: $62,700 for 55 seats, 12 months (list $66,000, so a 5% discount). Signed order form received; CRM updated. Please check whether the discount needs approval before booking."
+  },
+  {
+   "t": 82639,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin signed order form - $62,700",
+   "body": "Hi Lena, the amount is confirmed at $62,700 for 55 seats, 12 months. Signed order form attached.",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 62700,
+   "seats": 55,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "Signed order form received 28 Feb at $62,700 (5% off list); with legal and deal desk for booking"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82624,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82625,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82626,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82627,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82628,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82630,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82632,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700,
+     "next_step": "Signed order form received 28 Feb at $62,700 (5% off list); with legal and deal desk for booking"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82634,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount: $62,700 for 55 seats, 12 months (list $66,000, so a 5% discount). Signed order form received; CRM updated. Please check whether the discount needs approval before booking."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82639,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form - $62,700",
+    "body": "Hi Lena, the amount is confirmed at $62,700 for 55 seats, 12 months. Signed order form attached.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82684,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 476
+  }
+ ],
+ "stop": "done",
+ "seconds": 12,
+ "usage": {
+  "input_tokens": 34107,
+  "output_tokens": 1014,
+  "cache_read": 31629,
+  "cache_write": 2458,
+  "calls": 9
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

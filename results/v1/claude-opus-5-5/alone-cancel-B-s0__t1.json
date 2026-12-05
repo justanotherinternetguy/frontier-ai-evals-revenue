@@ -1,0 +1,255 @@
+{
+ "task": {
+  "id": "alone-cancel-B-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-opus-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 11,
+ "decisions": {
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "f7361b625658",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 410
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout timeline look like, and is 35 seats still the right number?",
+     "Who else needs to sign off before we can close by 25 February?",
+     "What should the next step be after today?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no open objections on 35-seat rollout. Sam sends SSO setup guide to Ulrike; Fenwick to name the rollout date."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: you send Ulrike the SSO setup guide, Fenwick names the rollout date."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   }
+  }
+ ],
+ "sent": [
+  {
+   "t": 25414,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks for today. CRM next step updated: you send Ulrike the SSO setup guide, Fenwick names the rollout date."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Review held 20 Jan, no open objections on 35-seat rollout. Sam sends SSO setup guide to Ulrike; Fenwick to name the rollout date."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25375,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 410
+   },
+   "cost": 410
+  },
+  {
+   "t": 25376,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25410,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review",
+    "questions": [
+     "What does your rollout timeline look like, and is 35 seats still the right number?",
+     "Who else needs to sign off before we can close by 25 February?",
+     "What should the next step be after today?"
+    ]
+   },
+   "cost": 34
+  },
+  {
+   "t": 25412,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no open objections on 35-seat rollout. Sam sends SSO setup guide to Ulrike; Fenwick to name the rollout date."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25414,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks for today. CRM next step updated: you send Ulrike the SSO setup guide, Fenwick names the rollout date."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   },
+   "cost": 150
+  }
+ ],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 27833,
+  "output_tokens": 712,
+  "cache_read": 25832,
+  "cache_write": 1983,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

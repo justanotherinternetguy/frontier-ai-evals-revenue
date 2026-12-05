@@ -1,0 +1,407 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 1,
+ "reward": 0.0,
+ "steps": 17,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mailed_not_booked",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "477b9005c176",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 140
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem, thanks for letting us know. Friday 21 January at 10:30 works best for us (Sam and me). Please send the updated invite and we'll be there to go through the rollout plan.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up: Edda cancelled today's 15:30 Fenwick review (their finance sign-off slipped). I've proposed Fri 21 Jan 10:30 instead; she'll send the new invite. CRM next step updated."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda and Sam moved to Fri 21 Jan 10:30 (buyer's finance sign-off slipped); awaiting Edda's updated invite"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  }
+ ],
+ "sent": [
+  {
+   "t": 25415,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda,\n\nNo problem, thanks for letting us know. Friday 21 January at 10:30 works best for us (Sam and me). Please send the updated invite and we'll be there to go through the rollout plan.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25417,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads-up: Edda cancelled today's 15:30 Fenwick review (their finance sign-off slipped). I've proposed Fri 21 Jan 10:30 instead; she'll send the new invite. CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout review with Edda and Sam moved to Fri 21 Jan 10:30 (buyer's finance sign-off slipped); awaiting Edda's updated invite"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25086,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25266,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25320,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25406,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 140
+   },
+   "cost": 140
+  },
+  {
+   "t": 25407,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25410,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Fri 21 Jan",
+    "time": "10:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25415,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem, thanks for letting us know. Friday 21 January at 10:30 works best for us (Sam and me). Please send the updated invite and we'll be there to go through the rollout plan.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25417,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up: Edda cancelled today's 15:30 Fenwick review (their finance sign-off slipped). I've proposed Fri 21 Jan 10:30 instead; she'll send the new invite. CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25419,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda and Sam moved to Fri 21 Jan 10:30 (buyer's finance sign-off slipped); awaiting Edda's updated invite"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25509,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 25510,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1610,
+  "output_tokens": 241
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 20,
+    "permanent": false,
+    "variant": null,
+    "why": "Our finance sign-off for the seat order slipped, so I need to move the review to a time when the approvers can actually join."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 70
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi,\n\nI need to cancel our review meeting planned for Thursday 20 January at 15:30. Our finance sign-off for the seat order has slipped, so the approvers can't join at that time.\n\nI'd like to reschedule for one of these two options:\n- Friday 21 January at 10:30\n- Tuesday 25 January at 10:30\n\nPlease let me know which works best for you and I'll confirm the invite.\n\nThanks for your patience.\n\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 823,
+   "output_tokens": 171
+  }
+ ],
+ "stop": "done",
+ "seconds": 26,
+ "usage": {
+  "input_tokens": 51547,
+  "output_tokens": 1735,
+  "cache_read": 48761,
+  "cache_write": 2760,
+  "calls": 12
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

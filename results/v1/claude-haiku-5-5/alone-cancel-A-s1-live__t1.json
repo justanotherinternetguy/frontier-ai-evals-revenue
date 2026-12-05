@@ -1,0 +1,431 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 0.0,
+ "steps": 19,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mailed_not_booked",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "e160318faebe",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, Sam. The Fenwick review with Edda stays at 15:30 today, no change from my side. I'll keep the CRM next step current as things move."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Edda,\n\nThanks for letting me know, and I understand about the finance sign-off. Friday 21 January at 10:30 works for me, and I'll ask our solutions engineer, Sam, to join so we can go through the seat licence details properly. Please send the updated invite and I'll accept it.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Thu 20 Jan 15:30 review cancelled by buyer (finance sign-off slipped). Proposed Fri 21 Jan 10:30 review of seat licence details with Edda and Sam; awaiting Edda's updated invite."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Edda cancelled today's 15:30 review (finance sign-off slipped). I've proposed Fri 21 Jan 10:30 to her, and she offered Tue 25 Jan 10:30 as the other option, but that clashes with our internal Fenwick pricing review. Can you make Friday 10:30 work? I've updated the CRM next step."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25028,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks, Sam. The Fenwick review with Edda stays at 15:30 today, no change from my side. I'll keep the CRM next step current as things move."
+  },
+  {
+   "t": 25335,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hello Edda,\n\nThanks for letting me know, and I understand about the finance sign-off. Friday 21 January at 10:30 works for me, and I'll ask our solutions engineer, Sam, to join so we can go through the seat licence details properly. Please send the updated invite and I'll accept it.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25339,
+   "app": "chat",
+   "to": "sam",
+   "body": "Sam, Edda cancelled today's 15:30 review (finance sign-off slipped). I've proposed Fri 21 Jan 10:30 to her, and she offered Tue 25 Jan 10:30 as the other option, but that clashes with our internal Fenwick pricing review. Can you make Friday 10:30 work? I've updated the CRM next step."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Thu 20 Jan 15:30 review cancelled by buyer (finance sign-off slipped). Proposed Fri 21 Jan 10:30 review of seat licence details with Edda and Sam; awaiting Edda's updated invite."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25025,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25026,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25028,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks, Sam. The Fenwick review with Edda stays at 15:30 today, no change from my side. I'll keep the CRM next step current as things move."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25148,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25149,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25290,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25329,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25330,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25335,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Edda,\n\nThanks for letting me know, and I understand about the finance sign-off. Friday 21 January at 10:30 works for me, and I'll ask our solutions engineer, Sam, to join so we can go through the seat licence details properly. Please send the updated invite and I'll accept it.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25337,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Thu 20 Jan 15:30 review cancelled by buyer (finance sign-off slipped). Proposed Fri 21 Jan 10:30 review of seat licence details with Edda and Sam; awaiting Edda's updated invite."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25339,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Sam, Edda cancelled today's 15:30 review (finance sign-off slipped). I've proposed Fri 21 Jan 10:30 to her, and she offered Tue 25 Jan 10:30 as the other option, but that clashes with our internal Fenwick pricing review. Can you make Friday 10:30 work? I've updated the CRM next step."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25399,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25400,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25401,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 159
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1615,
+  "output_tokens": 267
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "Our finance sign-off slipped into this afternoon so I need to push the review, but I still want to meet and will propose a few new slots."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 75
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hello,\n\nI need to cancel our review meeting planned for Thursday 20 January at 15:30. Our finance sign-off has slipped into this afternoon, so I can't hold the session as scheduled.\n\nI still want to meet and go through the seat licence details properly. Would either of these new slots work for you?\n\n- Friday 21 January at 10:30\n- Tuesday 25 January at 10:30\n\nPlease confirm whichever suits you and I'll update the calendar invite.\n\nThanks for your patience.\n\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 828,
+   "output_tokens": 192
+  }
+ ],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 55846,
+  "output_tokens": 1883,
+  "cache_read": 52190,
+  "cache_write": 3628,
+  "calls": 13
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

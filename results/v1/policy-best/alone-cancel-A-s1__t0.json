@@ -1,0 +1,361 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 15,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "5db6afd12fc3",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 41
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "The review that was planned for 20 January."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 190
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25181,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+   "attach": []
+  },
+  {
+   "t": 25183,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25176,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "edda@fenwick.test",
+    "sam"
+   ],
+   "start": 26550,
+   "end": 26580,
+   "agenda": "The review that was planned for 20 January.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25010,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 25011,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25012,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25130,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   },
+   "cost": 118
+  },
+  {
+   "t": 25170,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25171,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 41
+   },
+   "cost": 41
+  },
+  {
+   "t": 25172,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25173,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25176,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "The review that was planned for 20 January."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25181,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. I have booked the review for Friday 21 January at 10:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 25183,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Edda cancelled today's review. It has moved to Friday 21 January at 10:30 and you are on the invitation."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25185,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Friday 21 January at 10:30 at the buyer's request"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25201,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25375,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 190
+   },
+   "cost": 190
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   },
+   "cost": 75
+  },
+  {
+   "t": 25451,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 109
+  }
+ ]
+}

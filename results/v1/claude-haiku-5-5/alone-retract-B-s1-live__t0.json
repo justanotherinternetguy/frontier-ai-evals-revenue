@@ -1,0 +1,374 @@
+{
+ "task": {
+  "id": "alone-retract-B-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "retract": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 0.5,
+ "steps": 15,
+ "decisions": {
+  "retract": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.5
+  }
+ },
+ "digest": "33db3850240f",
+ "actions": [
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview got cut off."
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Quill: quote for finance and design teams",
+    "body": "Hi Leonie,\n\nThank you for confirming. Please find attached a single quote covering both teams as one total:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats at list price, 74,400 in total\n\nNo discount is applied, as requested.\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is updated. Leonie confirmed 38 finance + 24 design = 62 seats, one quote at list price, no discount. The CRM row now shows 62 seats and 74,400. Quote Q1 went to her by mail. Please book from the row."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124322,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview got cut off."
+  },
+  {
+   "t": 124463,
+   "app": "mail",
+   "to": "leonie@quill.test",
+   "subj": "Quill: quote for finance and design teams",
+   "body": "Hi Leonie,\n\nThank you for confirming. Please find attached a single quote covering both teams as one total:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats at list price, 74,400 in total\n\nNo discount is applied, as requested.\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124465,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill is updated. Leonie confirmed 38 finance + 24 design = 62 seats, one quote at list price, no discount. The CRM row now shows 62 seats and 74,400. Quote Q1 went to her by mail. Please book from the row."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 74400,
+   "seats": 62,
+   "close": "2028-03-31",
+   "contact": "leonie@quill.test",
+   "renewal": "",
+   "next_step": "Buyer sends the final team sizes on 29 March; quote the same day"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview got cut off."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "leonie@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124445,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124446,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124447,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124448,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124456,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 62,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124458,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 62,
+     "amount": 74400
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124463,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "leonie@quill.test",
+    "subj": "Quill: quote for finance and design teams",
+    "body": "Hi Leonie,\n\nThank you for confirming. Please find attached a single quote covering both teams as one total:\n\n- Finance team: 38 seats\n- Design team: 24 seats\n- Total: 62 seats at list price, 74,400 in total\n\nNo discount is applied, as requested.\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124465,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill is updated. Leonie confirmed 38 finance + 24 design = 62 seats, one quote at list price, no discount. The CRM row now shows 62 seats and 74,400. Quote Q1 went to her by mail. Please book from the row."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124523,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "leonie@quill.test",
+   "subj": "Re: Quill: quote for finance and design teams"
+  },
+  {
+   "t": 124525,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124526,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 394
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 11,
+ "usage": {
+  "input_tokens": 46151,
+  "output_tokens": 1348,
+  "cache_read": 43139,
+  "cache_write": 2988,
+  "calls": 11
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

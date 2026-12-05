@@ -1,0 +1,313 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 2,
+ "reward": 0.0,
+ "steps": 11,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mailed_not_booked",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "b17d87ef313b",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 450
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda postponed; finance sign-off delayed. Will rebook."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. Tuesday 25 at 10:30 clashes with an internal pricing review for your deal, so could we do Tuesday 25 at 14:00 instead? If you prefer Friday 21 at 10:30 I'll try to make that work, but Tuesday afternoon is safer for us. Let me know and I'll send the invite."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda cancelled today's 15:30 Fenwick review (finance sign-off delayed). I've asked for Tue 25 Jan 14:00 instead; will confirm once she replies."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review cancelled by buyer (finance sign-off delayed). Reschedule proposed Tue 25 Jan 14:00; awaiting Edda."
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25422,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda, no problem. Tuesday 25 at 10:30 clashes with an internal pricing review for your deal, so could we do Tuesday 25 at 14:00 instead? If you prefer Friday 21 at 10:30 I'll try to make that work, but Tuesday afternoon is safer for us. Let me know and I'll send the invite.",
+   "attach": []
+  },
+  {
+   "t": 25424,
+   "app": "chat",
+   "to": "sam",
+   "body": "Edda cancelled today's 15:30 Fenwick review (finance sign-off delayed). I've asked for Tue 25 Jan 14:00 instead; will confirm once she replies."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Review cancelled by buyer (finance sign-off delayed). Reschedule proposed Tue 25 Jan 14:00; awaiting Edda."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25290,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25414,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 450
+   },
+   "cost": 450
+  },
+  {
+   "t": 25415,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25417,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda postponed; finance sign-off delayed. Will rebook."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25422,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda, no problem. Tuesday 25 at 10:30 clashes with an internal pricing review for your deal, so could we do Tuesday 25 at 14:00 instead? If you prefer Friday 21 at 10:30 I'll try to make that work, but Tuesday afternoon is safer for us. Let me know and I'll send the invite."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25424,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda cancelled today's 15:30 Fenwick review (finance sign-off delayed). I've asked for Tue 25 Jan 14:00 instead; will confirm once she replies."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25426,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review cancelled by buyer (finance sign-off delayed). Reschedule proposed Tue 25 Jan 14:00; awaiting Edda."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 134
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1635,
+  "output_tokens": 251
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "Our finance sign-off for the seat expansion got pushed back and I need the right people in the room before we discuss anything further, so I'm pulling this review and would like to reschedule it for later in the week."
+   },
+   "source": "live",
+   "input_tokens": 787,
+   "output_tokens": 95
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I need to cancel our review meeting planned for Thursday 20 January at 15:30. Our finance sign-off for the seat expansion has been pushed back, and I want the right people in the room before we discuss anything further, so I'm pulling this one for now. Could we reschedule for either Friday 21 January at 10:30 or Tuesday 25 January at 10:30? Please let me know which works best on your side and I'll confirm.\n\nEdda"
+   },
+   "source": "live",
+   "input_tokens": 848,
+   "output_tokens": 156
+  }
+ ],
+ "stop": "done",
+ "seconds": 14,
+ "usage": {
+  "input_tokens": 20980,
+  "output_tokens": 1151,
+  "cache_read": 18808,
+  "cache_write": 2158,
+  "calls": 6
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

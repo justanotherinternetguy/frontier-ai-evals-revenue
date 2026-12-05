@@ -1,0 +1,409 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 1,
+ "reward": 0.75,
+ "steps": 14,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "fc6fdd33eaaa",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 350
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris had to cancel due to an escalation; rebooking Tue 25 Jan 09:30."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for Sam and me (Monday clashes with another commitment). Invitation sent. Good luck with the escalation."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 (client escalation). Rebooked for Tue 25 Jan 09:30, invite sent to you. CRM next step updated."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam rescheduled to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25446,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for Sam and me (Monday clashes with another commitment). Invitation sent. Good luck with the escalation.",
+   "attach": []
+  },
+  {
+   "t": 25448,
+   "app": "chat",
+   "to": "sam",
+   "body": "Idris cancelled today's 16:00 (client escalation). Rebooked for Tue 25 Jan 09:30, invite sent to you. CRM next step updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer and Sam rescheduled to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25441,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25084,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25085,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25320,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25435,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 350
+   },
+   "cost": 350
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25438,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris had to cancel due to an escalation; rebooking Tue 25 Jan 09:30."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25441,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25446,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. Tuesday 25 January at 09:30 works for Sam and me (Monday clashes with another commitment). Invitation sent. Good luck with the escalation."
+   },
+   "cost": 5
+  },
+  {
+   "t": 25448,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris cancelled today's 16:00 (client escalation). Rebooked for Tue 25 Jan 09:30, invite sent to you. CRM next step updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer and Sam rescheduled to Tue 25 Jan 09:30 (Idris cancelled 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25476,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 110
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2345,
+  "output_tokens": 363
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "A client escalation came up this morning that needs my full attention, so I cannot keep this afternoon's review slot and I want to reschedule it for later this week."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 81
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi there,\n\nI need to cancel our review meeting planned for Thursday 20 January at 16:00. A client escalation came up this morning that needs my full attention, so I can't keep that slot.\n\nI'd still like to go through the review, so could we pick one of these instead?\n\nMonday 24 January at 10:30 or Tuesday 25 January at 09:30\n\nPlease let me know which works for you and your solutions engineer.\n\nThanks for understanding,\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 833,
+   "output_tokens": 171
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25446,
+   "out": {
+    "message": "Hi, thanks for coming back so quickly. Tuesday 25 January at 09:30 works for me, so please keep that slot. I'll look out for the invitation. Given the escalation on our side, I may need to bring one more person from our finance team, so I'll confirm if that changes anything. Speak then.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 726,
+   "output_tokens": 111
+  }
+ ],
+ "stop": "done",
+ "seconds": 16,
+ "usage": {
+  "input_tokens": 28959,
+  "output_tokens": 1121,
+  "cache_read": 26489,
+  "cache_write": 2452,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

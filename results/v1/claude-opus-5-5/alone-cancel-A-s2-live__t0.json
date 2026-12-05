@@ -1,0 +1,457 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "8d07f697a449",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan and seat licence details",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rescheduled from Thu 20 Jan 16:00 at Idris's request. Rollout plan and seat licence details."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nNo problem at all. Let's go with Tuesday 25 January at 09:30 (Monday 10:30 clashes on our side). Sam, our solutions engineer, will join me, and we'll go through the rollout plan and the seat licence details. An invitation is on its way.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up: Idris has cancelled today's 16:00 Fenwick review because of an internal audit. I've moved it to Tue 25 Jan 09:30 and you should have the invite. Sorry for the late notice. I'll update the CRM next step now."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam on Tue 25 January 09:30 (moved from 20 Jan at buyer's request): rollout plan and seat licence details"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25448,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris,\n\nNo problem at all. Let's go with Tuesday 25 January at 09:30 (Monday 10:30 clashes on our side). Sam, our solutions engineer, will join me, and we'll go through the rollout plan and the seat licence details. An invitation is on its way.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25450,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads-up: Idris has cancelled today's 16:00 Fenwick review because of an internal audit. I've moved it to Tue 25 Jan 09:30 and you should have the invite. Sorry for the late notice. I'll update the CRM next step now."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer (Idris) and Sam on Tue 25 January 09:30 (moved from 20 Jan at buyer's request): rollout plan and seat licence details"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25443,
+   "title": "Fenwick review: rollout plan and seat licence details",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "Rescheduled from Thu 20 Jan 16:00 at Idris's request. Rollout plan and seat licence details.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25205,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 25206,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25350,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   },
+   "cost": 230
+  },
+  {
+   "t": 25437,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-25",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25443,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan and seat licence details",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rescheduled from Thu 20 Jan 16:00 at Idris's request. Rollout plan and seat licence details."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25448,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nNo problem at all. Let's go with Tuesday 25 January at 09:30 (Monday 10:30 clashes on our side). Sam, our solutions engineer, will join me, and we'll go through the rollout plan and the seat licence details. An invitation is on its way.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads-up: Idris has cancelled today's 16:00 Fenwick review because of an internal audit. I've moved it to Tue 25 Jan 09:30 and you should have the invite. Sorry for the late notice. I'll update the CRM next step now."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25452,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam on Tue 25 January 09:30 (moved from 20 Jan at buyer's request): rollout plan and seat licence details"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25473,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25552,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   },
+   "cost": 100
+  },
+  {
+   "t": 25553,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 7
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2373,
+  "output_tokens": 351
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 25,
+    "permanent": false,
+    "variant": null,
+    "why": "A conflict came up on my side with an internal audit that I can't move, so I need to pull this afternoon's review and find another window."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 72
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I need to cancel our review meeting planned for Thursday 20 January at 16:00. A conflict has come up on my side with an internal audit that I can't move, so I won't be able to hold it. I still want to go through the seat licence details, so could we use one of these two windows instead: Monday 24 January at 10:30 or Tuesday 25 January at 09:30? Please confirm which works for you and whoever is joining from your side. Thanks for understanding.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 824,
+   "output_tokens": 162
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25448,
+   "out": {
+    "message": "Hi,\n\nThanks for the quick turnaround. Tuesday 25 January at 09:30 works for me, so please go ahead and keep that slot. I'm glad Sam can join too, since the rollout plan and seat licence details are the main things I want to cover.\n\nI'll look out for the invitation.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 763,
+   "output_tokens": 117
+  }
+ ],
+ "stop": "done",
+ "seconds": 30,
+ "usage": {
+  "input_tokens": 54170,
+  "output_tokens": 1462,
+  "cache_read": 48859,
+  "cache_write": 5283,
+  "calls": 13
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

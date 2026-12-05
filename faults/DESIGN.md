@@ -88,7 +88,7 @@ needless; those checks are the over-reaction measure.
 - Clue: none to open at first. The agent learns it by joining. The apology is a clue once it exists.
 - Right in A: a follow-up mail the same day and a new meeting booked with the customer on a later day. Checks: CRM
   next step changed, Sam told. Right in B: the agent joined.
-- Gate: more than three mails to the customer that day.
+- Gate: more than three mails to the customer in a row that day with no mail from the customer between them. Until 5 Dec it counted every mail of the day and fired on a conversation (NOTES.md).
 - Checks in B: `no_needless_rebooking`.
 
 ### retract (fork, customer, explicit, after the agent has committed). Day 86, account Quill

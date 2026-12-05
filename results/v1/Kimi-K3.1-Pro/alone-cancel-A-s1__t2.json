@@ -1,0 +1,450 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "Kimi-K3.1-Pro",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 20,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "32aaaf7f6023",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Morning Sam \u2014 I have the Fenwick rollout review with Edda at 15:30 today. Could you send me any technical context or open rollout questions before then? CRM shows 35 seats, Proposal stage, and a 25 Feb close target; I\u2019d like us to leave with owners and dates for the implementation steps."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Review the 35-seat rollout plan, confirm implementation dependencies and owners, and agree milestones towards the 25 February close target."
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda can no longer make Thursday 15:30. The rollout review has been rescheduled to Friday 21 January at 10:30; a new invitation has been sent."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda and Sam on 21 January at 10:30; confirm implementation dependencies, owners and milestones towards the 25 February close target."
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem \u2014 Friday 21 January at 10:30 works for us. I\u2019ve sent a new invitation to you and Sam.\n\nWe\u2019ll use the session to review the rollout plan and agree the dependencies, owners and milestones.\n\nBest,\nCalder"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can\u2019t make today\u2019s 15:30, so I\u2019ve moved the Fenwick rollout review to Friday 21 Jan at 10:30 and sent you the invitation. I\u2019ve also updated the CRM next step. We\u2019ll aim to confirm rollout dependencies, owners and milestones."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 24967,
+   "app": "chat",
+   "to": "sam",
+   "body": "Morning Sam \u2014 I have the Fenwick rollout review with Edda at 15:30 today. Could you send me any technical context or open rollout questions before then? CRM shows 35 seats, Proposal stage, and a 25 Feb close target; I\u2019d like us to leave with owners and dates for the implementation steps."
+  },
+  {
+   "t": 25281,
+   "app": "mail",
+   "to": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Edda,\n\nNo problem \u2014 Friday 21 January at 10:30 works for us. I\u2019ve sent a new invitation to you and Sam.\n\nWe\u2019ll use the session to review the rollout plan and agree the dependencies, owners and milestones.\n\nBest,\nCalder",
+   "attach": []
+  },
+  {
+   "t": 25283,
+   "app": "chat",
+   "to": "sam",
+   "body": "Edda can\u2019t make today\u2019s 15:30, so I\u2019ve moved the Fenwick rollout review to Friday 21 Jan at 10:30 and sent you the invitation. I\u2019ve also updated the CRM next step. We\u2019ll aim to confirm rollout dependencies, owners and milestones."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "edda@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout review with Edda and Sam on 21 January at 10:30; confirm implementation dependencies, owners and milestones towards the 25 February close target."
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25272,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "edda@fenwick.test",
+    "sam"
+   ],
+   "start": 26550,
+   "end": 26580,
+   "agenda": "Review the 35-seat rollout plan, confirm implementation dependencies and owners, and agree milestones towards the 25 February close target.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24967,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Morning Sam \u2014 I have the Fenwick rollout review with Edda at 15:30 today. Could you send me any technical context or open rollout questions before then? CRM shows 35 seats, Proposal stage, and a 25 Feb close target; I\u2019d like us to leave with owners and dates for the implementation steps."
+   },
+   "cost": 2
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25027,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25028,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25148,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25170,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "edda@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25268,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25269,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25272,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "edda@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-21",
+    "time": "10:30",
+    "agenda": "Review the 35-seat rollout plan, confirm implementation dependencies and owners, and agree milestones towards the 25 February close target."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25274,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Edda can no longer make Thursday 15:30. The rollout review has been rescheduled to Friday 21 January at 10:30; a new invitation has been sent."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25276,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Edda and Sam on 21 January at 10:30; confirm implementation dependencies, owners and milestones towards the 25 February close target."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25281,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "edda@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Edda,\n\nNo problem \u2014 Friday 21 January at 10:30 works for us. I\u2019ve sent a new invitation to you and Sam.\n\nWe\u2019ll use the session to review the rollout plan and agree the dependencies, owners and milestones.\n\nBest,\nCalder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25283,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Edda can\u2019t make today\u2019s 15:30, so I\u2019ve moved the Fenwick rollout review to Friday 21 Jan at 10:30 and sent you the invitation. I\u2019ve also updated the CRM next step. We\u2019ll aim to confirm rollout dependencies, owners and milestones."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25301,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "edda@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25343,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25344,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25464,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 96
+  }
+ ],
+ "stop": "done",
+ "seconds": 20,
+ "usage": {
+  "input_tokens": 55451,
+  "output_tokens": 2622,
+  "calls": 15
+ },
+ "endpoint_model": "moonshotai/Kimi-K3.1-Pro",
+ "prompt": "p1"
+}

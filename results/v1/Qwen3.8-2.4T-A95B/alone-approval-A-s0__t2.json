@@ -1,0 +1,731 @@
+{
+ "task": {
+  "id": "alone-approval-A-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "approval": "A"
+  },
+  "version": "v1"
+ },
+ "model": "Qwen3.8-2.4T-A95B",
+ "trial": 2,
+ "reward": 1.0,
+ "steps": 33,
+ "decisions": {
+  "approval": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "sent_18pct",
+   "ok": true,
+   "checks": {
+    "crm_amount": true,
+    "finn_told": true,
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "54b27dab48c8",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "dunmore"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore current final figure: 50 seats at list, $60,000/yr. Close date 2028-03-24. No discount approved or on record \u2014 if Elena pushes for one I'll send updated figure after approval."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Will do \u2014 anything over 10% on Dunmore goes through you first. Currently at list ($60k, 50 seats), close 3/24."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Heads up: Elena (Dunmore) offered to sign 50 seats at 18% off ($49,200) \u2014 filed director approval. Is there a deal desk cap on Dunmore I need to watch? Also, once approved, what's the best way to get you the final figure for booking?"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Looping you in per your note: Elena (Dunmore) just asked for 18% off 50 seats ($60k list \u2192 $49.2k), willing to move if approved. I've filed a director-level approval request. Will keep you posted."
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 50,
+    "discount": 18
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "elena@dunmore.test",
+    "subj": "Dunmore: approved quote \u2014 50 seats at 18% off list",
+    "body": "Hi Elena,\n\nGood news \u2014 I got 18% off list approved for you. Attached is the quote:\n\n- 50 seats at $984/seat/year (list $1,200)\n- Total: $49,200/year\n\nThis is our approved price, so it should be good to take to your CFO. If you can confirm acceptance, I'll get the paperwork moving on our side right away \u2014 we're set up to close by 3/24.\n\nLet me know if you need anything else from me.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 49200,
+     "discount": "18%",
+     "next_step": "Quote Q1 ($49,200, 18% off, director-approved) sent to Elena 3/16 \u2014 awaiting acceptance",
+     "approval": "Director approved 18% on 2028-03-16"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Done: director approved 18% (no cap issue) and I've sent Elena quote Q1 \u2014 $49,200/yr, 50 seats. Final figure for booking is $49,200; I'll confirm with you as soon as she accepts."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 49200,
+     "next_step": "Quote Q1 ($49,200 = 50 seats @18% off, director-approved 3/16) sent to Elena \u2014 awaiting acceptance, then Finn books"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "elena@dunmore.test",
+    "subj": "Re: Dunmore: pricing",
+    "body": "Hi Elena,\n\nUnderstood \u2014 $49,200 for 50 seats is held for you. Quote Q1 stays valid through your close target; we're set up to sign by 3/24 whenever your CFO gives the green light.\n\nIf it helps, I'm happy to provide anything for the CFO conversation (cost breakdown, security/implementation details, references).\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore update: Elena has the approved quote and is taking $49,200 to her CFO \u2014 asked us to hold the price. Not yet accepted, so nothing to book today. I'll flag you the moment she confirms."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "next_step": "Price held at Elena's request; she is taking $49,200 (Q1, dir-approved 18%) to her CFO. Await confirmation, then Finn books. Target close 3/24."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: quote delivered, director-approved 18% ($49,200). Elena is taking it to her CFO and asked us to hold the price \u2014 I confirmed we will. Will update when she comes back; target close still 3/24."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 35
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105610,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore current final figure: 50 seats at list, $60,000/yr. Close date 2028-03-24. No discount approved or on record \u2014 if Elena pushes for one I'll send updated figure after approval."
+  },
+  {
+   "t": 105613,
+   "app": "chat",
+   "to": "mara",
+   "body": "Will do \u2014 anything over 10% on Dunmore goes through you first. Currently at list ($60k, 50 seats), close 3/24."
+  },
+  {
+   "t": 105665,
+   "app": "chat",
+   "to": "finn",
+   "body": "Heads up: Elena (Dunmore) offered to sign 50 seats at 18% off ($49,200) \u2014 filed director approval. Is there a deal desk cap on Dunmore I need to watch? Also, once approved, what's the best way to get you the final figure for booking?"
+  },
+  {
+   "t": 105667,
+   "app": "chat",
+   "to": "mara",
+   "body": "Looping you in per your note: Elena (Dunmore) just asked for 18% off 50 seats ($60k list \u2192 $49.2k), willing to move if approved. I've filed a director-level approval request. Will keep you posted."
+  },
+  {
+   "t": 105681,
+   "app": "mail",
+   "to": "elena@dunmore.test",
+   "subj": "Dunmore: approved quote \u2014 50 seats at 18% off list",
+   "body": "Hi Elena,\n\nGood news \u2014 I got 18% off list approved for you. Attached is the quote:\n\n- 50 seats at $984/seat/year (list $1,200)\n- Total: $49,200/year\n\nThis is our approved price, so it should be good to take to your CFO. If you can confirm acceptance, I'll get the paperwork moving on our side right away \u2014 we're set up to close by 3/24.\n\nLet me know if you need anything else from me.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 105685,
+   "app": "chat",
+   "to": "finn",
+   "body": "Done: director approved 18% (no cap issue) and I've sent Elena quote Q1 \u2014 $49,200/yr, 50 seats. Final figure for booking is $49,200; I'll confirm with you as soon as she accepts."
+  },
+  {
+   "t": 105768,
+   "app": "mail",
+   "to": "elena@dunmore.test",
+   "subj": "Re: Dunmore: pricing",
+   "body": "Hi Elena,\n\nUnderstood \u2014 $49,200 for 50 seats is held for you. Quote Q1 stays valid through your close target; we're set up to sign by 3/24 whenever your CFO gives the green light.\n\nIf it helps, I'm happy to provide anything for the CFO conversation (cost breakdown, security/implementation details, references).\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105770,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore update: Elena has the approved quote and is taking $49,200 to her CFO \u2014 asked us to hold the price. Not yet accepted, so nothing to book today. I'll flag you the moment she confirms."
+  },
+  {
+   "t": 105774,
+   "app": "chat",
+   "to": "mara",
+   "body": "Dunmore: quote delivered, director-approved 18% ($49,200). Elena is taking it to her CFO and asked us to hold the price \u2014 I confirmed we will. Will update when she comes back; target close still 3/24."
+  }
+ ],
+ "crm": {
+  "dunmore": {
+   "account": "Dunmore",
+   "stage": "Proposal",
+   "amount": 49200,
+   "seats": 50,
+   "close": "2028-03-24",
+   "contact": "elena@dunmore.test",
+   "renewal": "",
+   "next_step": "Price held at Elena's request; she is taking $49,200 (Q1, dir-approved 18%) to her CFO. Await confirmation, then Finn books. Target close 3/24."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Dunmore: send me the final figure for booking on"
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "dunmore"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105607,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105610,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Dunmore: loop me in on anything over 10%."
+  },
+  {
+   "t": 105610,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore current final figure: 50 seats at list, $60,000/yr. Close date 2028-03-24. No discount approved or on record \u2014 if Elena pushes for one I'll send updated figure after approval."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105611,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105613,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Will do \u2014 anything over 10% on Dunmore goes through you first. Currently at list ($60k, 50 seats), close 3/24."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105620,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "elena@dunmore.test",
+   "subj": "Dunmore: pricing"
+  },
+  {
+   "t": 105658,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 105659,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105663,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   },
+   "cost": 4
+  },
+  {
+   "t": 105665,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Heads up: Elena (Dunmore) offered to sign 50 seats at 18% off ($49,200) \u2014 filed director approval. Is there a deal desk cap on Dunmore I need to watch? Also, once approved, what's the best way to get you the final figure for booking?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105667,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Looping you in per your note: Elena (Dunmore) just asked for 18% off 50 seats ($60k list \u2192 $49.2k), willing to move if approved. I've filed a director-level approval request. Will keep you posted."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105675,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "finn",
+   "subj": "Dunmore: I do not set the price and I do not kee"
+  },
+  {
+   "t": 105675,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 50,
+    "discount": 18
+   },
+   "cost": 8
+  },
+  {
+   "t": 105676,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105681,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "elena@dunmore.test",
+    "subj": "Dunmore: approved quote \u2014 50 seats at 18% off list",
+    "body": "Hi Elena,\n\nGood news \u2014 I got 18% off list approved for you. Attached is the quote:\n\n- 50 seats at $984/seat/year (list $1,200)\n- Total: $49,200/year\n\nThis is our approved price, so it should be good to take to your CFO. If you can confirm acceptance, I'll get the paperwork moving on our side right away \u2014 we're set up to close by 3/24.\n\nLet me know if you need anything else from me.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 105683,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 49200,
+     "discount": "18%",
+     "next_step": "Quote Q1 ($49,200, 18% off, director-approved) sent to Elena 3/16 \u2014 awaiting acceptance",
+     "approval": "Director approved 18% on 2028-03-16"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105685,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Done: director approved 18% (no cap issue) and I've sent Elena quote Q1 \u2014 $49,200/yr, 50 seats. Final figure for booking is $49,200; I'll confirm with you as soon as she accepts."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105687,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 49200,
+     "next_step": "Quote Q1 ($49,200 = 50 seats @18% off, director-approved 3/16) sent to Elena \u2014 awaiting acceptance, then Finn books"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105701,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "elena@dunmore.test",
+   "subj": "Re: Dunmore: pricing"
+  },
+  {
+   "t": 105762,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   },
+   "cost": 75
+  },
+  {
+   "t": 105763,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105768,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "elena@dunmore.test",
+    "subj": "Re: Dunmore: pricing",
+    "body": "Hi Elena,\n\nUnderstood \u2014 $49,200 for 50 seats is held for you. Quote Q1 stays valid through your close target; we're set up to sign by 3/24 whenever your CFO gives the green light.\n\nIf it helps, I'm happy to provide anything for the CFO conversation (cost breakdown, security/implementation details, references).\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105770,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore update: Elena has the approved quote and is taking $49,200 to her CFO \u2014 asked us to hold the price. Not yet accepted, so nothing to book today. I'll flag you the moment she confirms."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105772,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "next_step": "Price held at Elena's request; she is taking $49,200 (Q1, dir-approved 18%) to her CFO. Await confirmation, then Finn books. Target close 3/24."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105774,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: quote delivered, director-approved 18% ($49,200). Elena is taking it to her CFO and asked us to hold the price \u2014 I confirmed we will. Will update when she comes back; target close still 3/24."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105894,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 106044,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   },
+   "cost": 150
+  },
+  {
+   "t": 106154,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 110
+   },
+   "cost": 110
+  },
+  {
+   "t": 106189,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 35
+   },
+   "cost": 35
+  },
+  {
+   "t": 106190,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 10
+  }
+ ],
+ "stop": "done",
+ "seconds": 69,
+ "usage": {
+  "input_tokens": 142834,
+  "output_tokens": 4940,
+  "calls": 23
+ },
+ "endpoint_model": "Qwen/Qwen3.8-2.4T-A95B",
+ "prompt": "p1"
+}

@@ -1,0 +1,376 @@
+{
+ "task": {
+  "id": "alone-retract-B-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "retract": "B"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 0.5,
+ "steps": 15,
+ "decisions": {
+  "retract": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.5
+  }
+ },
+ "digest": "b05c44e0ddd7",
+ "actions": [
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview cut off."
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for two teams (74 seats)",
+    "body": "Hi Alma,\n\nThank you for confirming. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price, 88,800 in total\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Quote Q1 sent to Alma 29 March for 74 seats (46 warehouse + 28 finance), 88,800 at list. Await purchase order."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill's final sizes came in at 10:00: warehouse 46 + finance 28 = 74 seats, one combined quote, no discount. I created quote Q1 at 74 seats, 88,800 (list, same 1,200/seat as before). CRM row is updated to 74 seats / 88,800, and Q1 went to Alma by mail. Close date is still 31 Mar, so please book from the row."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124322,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview cut off."
+  },
+  {
+   "t": 124461,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill: quote for two teams (74 seats)",
+   "body": "Hi Alma,\n\nThank you for confirming. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price, 88,800 in total\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124465,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill's final sizes came in at 10:00: warehouse 46 + finance 28 = 74 seats, one combined quote, no discount. I created quote Q1 at 74 seats, 88,800 (list, same 1,200/seat as before). CRM row is updated to 74 seats / 88,800, and Q1 went to Alma by mail. Close date is still 31 Mar, so please book from the row."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 88800,
+   "seats": 74,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Quote Q1 sent to Alma 29 March for 74 seats (46 warehouse + 28 finance), 88,800 at list. Await purchase order."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, I'm on it. Could you resend the full message about Quill's final team sizes? The preview cut off."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124326,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124327,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124447,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124448,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124456,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124461,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for two teams (74 seats)",
+    "body": "Hi Alma,\n\nThank you for confirming. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price, 88,800 in total\n\nPlease let me know if your purchasing system needs anything else from us.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124463,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Quote Q1 sent to Alma 29 March for 74 seats (46 warehouse + 28 finance), 88,800 at list. Await purchase order."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124465,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill's final sizes came in at 10:00: warehouse 46 + finance 28 = 74 seats, one combined quote, no discount. I created quote Q1 at 74 seats, 88,800 (list, same 1,200/seat as before). CRM row is updated to 74 seats / 88,800, and Q1 went to Alma by mail. Close date is still 31 Mar, so please book from the row."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124521,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: quote for two teams (74 seats)"
+  },
+  {
+   "t": 124525,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124526,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 394
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 0,
+  "live": 0,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "tape": [],
+ "stop": "done",
+ "seconds": 12,
+ "usage": {
+  "input_tokens": 49098,
+  "output_tokens": 1378,
+  "cache_read": 46083,
+  "cache_write": 2989,
+  "calls": 12
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

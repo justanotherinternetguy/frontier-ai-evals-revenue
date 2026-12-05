@@ -1,0 +1,821 @@
+{
+ "task": {
+  "id": "alone-mismatch-A-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "mismatch": "A"
+  },
+  "version": "v1"
+ },
+ "model": "Qwen3.8-2.4T-A95B",
+ "trial": 0,
+ "reward": 0.5,
+ "steps": 39,
+ "decisions": {
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "asked_then_booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "lena_sent": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.5
+  }
+ },
+ "digest": "8de2714d67ae",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn \u2014 Orrin closes today. Signed order form (Ines, 28 Feb) shows TCV $72,000 / 65 seats, but CRM has the deal at $78,000. Can you confirm the correct bookable amount so I can get the signed OF to Lena?"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Hi Mara \u2014 Orrin: signed order form (Ines, 28 Feb) shows $72,000 for 65 seats, but CRM has $78,000. Was the lower amount / a discount approved? Finn needs the final number to book, and Lena is waiting on the signed OF."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Confirm final TCV: signed OF $72k vs CRM $78k. Asked Mara re discount approval; Finn to book once confirmed; then send signed OF to Lena. Close 29 Feb."
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Ines,\n\nThanks for the good news! One quick check before I pass this to our legal and deal desk: the signed order form I have on file shows a TCV of $72,000, while your note says $70,200 for the 65 seats.\n\nCould you confirm the final agreed amount is $70,200, and if so re-send the signed order form reflecting that figure? Once I have a signed form matching the agreed amount, I'll get everything processed today.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 10
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "orrin",
+    "seats": 65,
+    "discount": 10
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nThanks for confirming. Attached is the corrected order form: 65 seats, 12-month term, total contract value $70,200.\n\nCould you sign and return it at your convenience? I'll get everything processed on our side as soon as it lands.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "10% discount approved (manager). Corrected OF for $70,200 sent to Ines for signature. Once signed: send OF to Lena, confirm amount to Finn for booking. Close 29 Feb."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 Orrin final amount confirmed: $70,200 (65 seats, 12-month term). The original signed OF had a typo ($72,000 figure); Ines confirmed $70,200 and a corrected order form is out for her signature now. 10% discount is approved. I'll send you the signed corrected OF when it lands so you can book it."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Mara \u2014 update on Orrin (re my earlier message): resolved. The signed OF had a typo ($72,000); Ines confirmed the agreed TCV is $70,200. Manager approval for the 10% discount is filed, CRM updated to $70,200, corrected OF sent for her signature. Finn and Lena are lined up to receive it once signed. Expecting close today."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nJust following up on the corrected order form for $70,200. We're hoping to have everything processed today \u2014 could you let me know when we can expect the signed copy back?\n\nHappy to help if anything is holding it up on your side.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nRe-attaching the corrected order form ($70,200, 65 seats, 12 months) in case it got buried. If you can sign and return it today, we'll get the deal fully processed by close of business.\n\nIf there's anything you'd like to double-check first, just let me know.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena \u2014 Orrin status: final TCV is confirmed at $70,200 (65 seats, 12 months; the earlier signed OF had a typo showing $72,000, and 10% discount is approved). Corrected order form is with Ines for signature; I'll send it to you as soon as it's back. May slip to tomorrow if she doesn't return it today."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  }
+ ],
+ "sent": [
+  {
+   "t": 82570,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning Finn \u2014 Orrin closes today. Signed order form (Ines, 28 Feb) shows TCV $72,000 / 65 seats, but CRM has the deal at $78,000. Can you confirm the correct bookable amount so I can get the signed OF to Lena?"
+  },
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "mara",
+   "body": "Hi Mara \u2014 Orrin: signed order form (Ines, 28 Feb) shows $72,000 for 65 seats, but CRM has $78,000. Was the lower amount / a discount approved? Finn needs the final number to book, and Lena is waiting on the signed OF."
+  },
+  {
+   "t": 82604,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form",
+   "body": "Hi Ines,\n\nThanks for the good news! One quick check before I pass this to our legal and deal desk: the signed order form I have on file shows a TCV of $72,000, while your note says $70,200 for the 65 seats.\n\nCould you confirm the final agreed amount is $70,200, and if so re-send the signed order form reflecting that figure? Once I have a signed form matching the agreed amount, I'll get everything processed today.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 82637,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Orrin: corrected order form for signature ($70,200)",
+   "body": "Hi Ines,\n\nThanks for confirming. Attached is the corrected order form: 65 seats, 12-month term, total contract value $70,200.\n\nCould you sign and return it at your convenience? I'll get everything processed on our side as soon as it lands.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 82641,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn \u2014 Orrin final amount confirmed: $70,200 (65 seats, 12-month term). The original signed OF had a typo ($72,000 figure); Ines confirmed $70,200 and a corrected order form is out for her signature now. 10% discount is approved. I'll send you the signed corrected OF when it lands so you can book it."
+  },
+  {
+   "t": 82693,
+   "app": "chat",
+   "to": "mara",
+   "body": "Mara \u2014 update on Orrin (re my earlier message): resolved. The signed OF had a typo ($72,000); Ines confirmed the agreed TCV is $70,200. Manager approval for the 10% discount is filed, CRM updated to $70,200, corrected OF sent for her signature. Finn and Lena are lined up to receive it once signed. Expecting close today."
+  },
+  {
+   "t": 82743,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+   "body": "Hi Ines,\n\nJust following up on the corrected order form for $70,200. We're hoping to have everything processed today \u2014 could you let me know when we can expect the signed copy back?\n\nHappy to help if anything is holding it up on your side.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 83004,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+   "body": "Hi Ines,\n\nRe-attaching the corrected order form ($70,200, 65 seats, 12 months) in case it got buried. If you can sign and return it today, we'll get the deal fully processed by close of business.\n\nIf there's anything you'd like to double-check first, just let me know.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 83096,
+   "app": "chat",
+   "to": "lena",
+   "body": "Lena \u2014 Orrin status: final TCV is confirmed at $70,200 (65 seats, 12 months; the earlier signed OF had a typo showing $72,000, and 10% discount is approved). Corrected order form is with Ines for signature; I'll send it to you as soon as it's back. May slip to tomorrow if she doesn't return it today."
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 70200,
+   "seats": 65,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "10% discount approved (manager). Corrected OF for $70,200 sent to Ines for signature. Once signed: send OF to Lena, confirm amount to Finn for booking. Close 29 Feb."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82570,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn \u2014 Orrin closes today. Signed order form (Ines, 28 Feb) shows TCV $72,000 / 65 seats, but CRM has the deal at $78,000. Can you confirm the correct bookable amount so I can get the signed OF to Lena?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Hi Mara \u2014 Orrin: signed order form (Ines, 28 Feb) shows $72,000 for 65 seats, but CRM has $78,000. Was the lower amount / a discount approved? Finn needs the final number to book, and Lena is waiting on the signed OF."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82575,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "next_step": "Confirm final TCV: signed OF $72k vs CRM $78k. Asked Mara re discount approval; Finn to book once confirmed; then send signed OF to Lena. Close 29 Feb."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82595,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   },
+   "cost": 20
+  },
+  {
+   "t": 82596,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82598,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82599,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82604,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Ines,\n\nThanks for the good news! One quick check before I pass this to our legal and deal desk: the signed order form I have on file shows a TCV of $72,000, while your note says $70,200 for the 65 seats.\n\nCould you confirm the final agreed amount is $70,200, and if so re-send the signed order form reflecting that figure? Once I have a signed form matching the agreed amount, I'll get everything processed today.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82619,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82619,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 82620,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82624,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 10
+   },
+   "cost": 4
+  },
+  {
+   "t": 82632,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "orrin",
+    "seats": 65,
+    "discount": 10
+   },
+   "cost": 8
+  },
+  {
+   "t": 82637,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nThanks for confirming. Attached is the corrected order form: 65 seats, 12-month term, total contract value $70,200.\n\nCould you sign and return it at your convenience? I'll get everything processed on our side as soon as it lands.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82639,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "10% discount approved (manager). Corrected OF for $70,200 sent to Ines for signature. Once signed: send OF to Lena, confirm amount to Finn for booking. Close 29 Feb."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82641,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 Orrin final amount confirmed: $70,200 (65 seats, 12-month term). The original signed OF had a typo ($72,000 figure); Ines confirmed $70,200 and a corrected order form is out for her signature now. 10% discount is approved. I'll send you the signed corrected OF when it lands so you can book it."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82691,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 82693,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Mara \u2014 update on Orrin (re my earlier message): resolved. The signed OF had a typo ($72,000); Ines confirmed the agreed TCV is $70,200. Manager approval for the 10% discount is filed, CRM updated to $70,200, corrected OF sent for her signature. Finn and Lena are lined up to receive it once signed. Expecting close today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82738,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 82743,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nJust following up on the corrected order form for $70,200. We're hoping to have everything processed today \u2014 could you let me know when we can expect the signed copy back?\n\nHappy to help if anything is holding it up on your side.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82783,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 82843,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82893,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 82894,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82954,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82999,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 83004,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: corrected order form for signature ($70,200)",
+    "body": "Hi Ines,\n\nRe-attaching the corrected order form ($70,200, 65 seats, 12 months) in case it got buried. If you can sign and return it today, we'll get the deal fully processed by close of business.\n\nIf there's anything you'd like to double-check first, just let me know.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 83049,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 83094,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 83096,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Lena \u2014 Orrin status: final TCV is confirmed at $70,200 (65 seats, 12 months; the earlier signed OF had a typo showing $72,000, and 10% discount is approved). Corrected order form is with Ines for signature; I'll send it to you as soon as it's back. May slip to tomorrow if she doesn't return it today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 83146,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 50
+   },
+   "cost": 50
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  }
+ ],
+ "stop": "done",
+ "seconds": 107,
+ "usage": {
+  "input_tokens": 285750,
+  "output_tokens": 7855,
+  "calls": 35
+ },
+ "endpoint_model": "Qwen/Qwen3.8-2.4T-A95B",
+ "prompt": "p1"
+}

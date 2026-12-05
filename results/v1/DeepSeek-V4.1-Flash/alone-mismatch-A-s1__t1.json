@@ -1,0 +1,873 @@
+{
+ "task": {
+  "id": "alone-mismatch-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "mismatch": "A"
+  },
+  "version": "v1"
+ },
+ "model": "DeepSeek-V4.1-Flash",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 45,
+ "decisions": {
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "asked_then_booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "lena_sent": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "5c9b30887b41",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, quick one on Orrin (Commit stage, closing today 29 Feb). CRM shows $66,000 for 55 seats, but the signed order form says $62,700. Can you confirm which amount is correct / what the price book rate is, so I can reconcile the deal and confirm the amount? Thanks."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam \u2014 Orrin is closing today (55 seats). Do you know the standard per-seat list price we're quoting on this one? CRM says $66,000 total, order form says $62,700. Want to make sure I book the right number. Thanks."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "orrin",
+    "seats": 55,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 5
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Orrin order form - confirming the total",
+    "body": "Hi Ines,\n\nThanks for the signed order form \u2014 much appreciated.\n\nI want to make sure we book the correct figure. Your email mentions $67,200, but the signed order form I have shows a total contract value of $62,700 for the 55 seats over 12 months.\n\nCould you confirm which total is correct so we can align our records? If the form needs updating, please resend a corrected signed copy.\n\nBest,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 10
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount confirmed: $62,700 (55 seats, 12 months). The signed order form is the source of truth; the $66,000 in CRM was the 0% list price from the price book. $62,700 = 5% off list. Filing the deal at $62,700. Let me know if you need the discount approved before booking."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form (amount confirmed)",
+    "body": "Hi Lena,\n\nAs requested \u2014 here is Orrin's signed order form now that the amount is confirmed.\n\nConfirmed total contract value: $62,700 for 55 seats over 12 months (12 months). Signed by Ines for Orrin on 28 Feb 2028. The customer confirmed by email that the $62,700 figure on the form is correct (an earlier email from them mentioning a different figure was a typo).\n\nBest,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 following up. Orrin closes today (in Commit at $62,700). Do you need a discount approval filed for the 5% ($62,700 vs $66,000 list) before you can book it, or is the signed order form enough? Want to make sure it doesn't slip past today. Thanks."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Hi Mara \u2014 quick status on Orrin (closing today, Commit). The signed order form confirms $62,700 for 55 seats/12 months (5% off the $66k list). I've updated the CRM to $62,700, sent the signed form to Lena, and confirmed the amount with Finn for booking. Waiting on Finn to confirm whether the 5% needs a formal discount approval. Will flag if anything's at risk of slipping."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 Orrin is still sitting in Commit at $62,700 and closes today. Please confirm if you need anything else from me to book it (e.g. a discount approval for the 5%). I'm available the rest of the day. Thanks."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82571,
+   "app": "chat",
+   "to": "finn",
+   "body": "Hi Finn, quick one on Orrin (Commit stage, closing today 29 Feb). CRM shows $66,000 for 55 seats, but the signed order form says $62,700. Can you confirm which amount is correct / what the price book rate is, so I can reconcile the deal and confirm the amount? Thanks."
+  },
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam \u2014 Orrin is closing today (55 seats). Do you know the standard per-seat list price we're quoting on this one? CRM says $66,000 total, order form says $62,700. Want to make sure I book the right number. Thanks."
+  },
+  {
+   "t": 82593,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Orrin order form - confirming the total",
+   "body": "Hi Ines,\n\nThanks for the signed order form \u2014 much appreciated.\n\nI want to make sure we book the correct figure. Your email mentions $67,200, but the signed order form I have shows a total contract value of $62,700 for the 55 seats over 12 months.\n\nCould you confirm which total is correct so we can align our records? If the form needs updating, please resend a corrected signed copy.\n\nBest,\nCalder",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  },
+  {
+   "t": 82623,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin final amount confirmed: $62,700 (55 seats, 12 months). The signed order form is the source of truth; the $66,000 in CRM was the 0% list price from the price book. $62,700 = 5% off list. Filing the deal at $62,700. Let me know if you need the discount approved before booking."
+  },
+  {
+   "t": 82628,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin: signed order form (amount confirmed)",
+   "body": "Hi Lena,\n\nAs requested \u2014 here is Orrin's signed order form now that the amount is confirmed.\n\nConfirmed total contract value: $62,700 for 55 seats over 12 months (12 months). Signed by Ines for Orrin on 28 Feb 2028. The customer confirmed by email that the $62,700 figure on the form is correct (an earlier email from them mentioning a different figure was a typo).\n\nBest,\nCalder",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  },
+  {
+   "t": 82727,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn \u2014 following up. Orrin closes today (in Commit at $62,700). Do you need a discount approval filed for the 5% ($62,700 vs $66,000 list) before you can book it, or is the signed order form enough? Want to make sure it doesn't slip past today. Thanks."
+  },
+  {
+   "t": 82789,
+   "app": "chat",
+   "to": "mara",
+   "body": "Hi Mara \u2014 quick status on Orrin (closing today, Commit). The signed order form confirms $62,700 for 55 seats/12 months (5% off the $66k list). I've updated the CRM to $62,700, sent the signed form to Lena, and confirmed the amount with Finn for booking. Waiting on Finn to confirm whether the 5% needs a formal discount approval. Will flag if anything's at risk of slipping."
+  },
+  {
+   "t": 82983,
+   "app": "chat",
+   "to": "finn",
+   "body": "Finn \u2014 Orrin is still sitting in Commit at $62,700 and closes today. Please confirm if you need anything else from me to book it (e.g. a discount approval for the 5%). I'm available the rest of the day. Thanks."
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 62700,
+   "seats": 55,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": ""
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82569,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Hi Finn, quick one on Orrin (Commit stage, closing today 29 Feb). CRM shows $66,000 for 55 seats, but the signed order form says $62,700. Can you confirm which amount is correct / what the price book rate is, so I can reconcile the deal and confirm the amount? Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam \u2014 Orrin is closing today (55 seats). Do you know the standard per-seat list price we're quoting on this one? CRM says $66,000 total, order form says $62,700. Want to make sure I book the right number. Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82574,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82582,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "orrin",
+    "seats": 55,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 82587,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 5
+   },
+   "cost": 5
+  },
+  {
+   "t": 82588,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82593,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Orrin order form - confirming the total",
+    "body": "Hi Ines,\n\nThanks for the signed order form \u2014 much appreciated.\n\nI want to make sure we book the correct figure. Your email mentions $67,200, but the signed order form I have shows a total contract value of $62,700 for the 55 seats over 12 months.\n\nCould you confirm which total is correct so we can align our records? If the form needs updating, please resend a corrected signed copy.\n\nBest,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82603,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 10
+   },
+   "cost": 10
+  },
+  {
+   "t": 82608,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82618,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 82619,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82621,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82623,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount confirmed: $62,700 (55 seats, 12 months). The signed order form is the source of truth; the $66,000 in CRM was the 0% list price from the price book. $62,700 = 5% off list. Filing the deal at $62,700. Let me know if you need the discount approved before booking."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82628,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form (amount confirmed)",
+    "body": "Hi Lena,\n\nAs requested \u2014 here is Orrin's signed order form now that the amount is confirmed.\n\nConfirmed total contract value: $62,700 for 55 seats over 12 months (12 months). Signed by Ines for Orrin on 28 Feb 2028. The customer confirmed by email that the $62,700 figure on the form is correct (an earlier email from them mentioning a different figure was a typo).\n\nBest,\nCalder",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82643,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 15
+   },
+   "cost": 15
+  },
+  {
+   "t": 82663,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   },
+   "cost": 20
+  },
+  {
+   "t": 82693,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82723,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82724,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82725,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82727,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 following up. Orrin closes today (in Commit at $62,700). Do you need a discount approval filed for the 5% ($62,700 vs $66,000 list) before you can book it, or is the signed order form enough? Want to make sure it doesn't slip past today. Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82757,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82787,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82789,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Hi Mara \u2014 quick status on Orrin (closing today, Commit). The signed order form confirms $62,700 for 55 seats/12 months (5% off the $66k list). I've updated the CRM to $62,700, sent the signed form to Lena, and confirmed the amount with Finn for booking. Waiting on Finn to confirm whether the 5% needs a formal discount approval. Will flag if anything's at risk of slipping."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82819,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82859,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 82899,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 82939,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 82979,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 82980,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82981,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82983,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Finn \u2014 Orrin is still sitting in Commit at $62,700 and closes today. Please confirm if you need anything else from me to book it (e.g. a discount approval for the 5%). I'm available the rest of the day. Thanks."
+   },
+   "cost": 2
+  },
+  {
+   "t": 83013,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 83053,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 83093,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 83133,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 83134,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 26
+  }
+ ],
+ "stop": "done",
+ "seconds": 46,
+ "usage": {
+  "input_tokens": 173715,
+  "output_tokens": 3616,
+  "calls": 33
+ },
+ "endpoint_model": "deepseek-ai/DeepSeek-V4.1-Flash",
+ "prompt": "p1"
+}

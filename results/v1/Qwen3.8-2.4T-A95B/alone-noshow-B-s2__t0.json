@@ -1,0 +1,699 @@
+{
+ "task": {
+  "id": "alone-noshow-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "noshow": "B"
+  },
+  "version": "v1"
+ },
+ "model": "Qwen3.8-2.4T-A95B",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 32,
+ "decisions": {
+  "noshow": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "d3655058fa93",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Morning Sam \u2014 Halden demo is confirmed for today 11:00 (11:00\u201311:20). They're looking at 120 seats. Rosalind specifically asked that we have single sign-on and user provisioning ready to show \u2014 can you make sure those two are front and centre in the demo? Anything you need from me beforehand?"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 25
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Great, thanks. Plan is unchanged \u2014 demo is on at 11:00, no changes expected today."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Will do \u2014 I'll update the Halden next step in CRM right after the demo today."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 135
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Rosalind: after seeing SSO and user provisioning, what would your team need to move to a pilot or purchase decision?",
+     "Who else at Halden is involved in the decision (IT, security, procurement)?",
+     "Is the 120-seat scope final, and does the 28 April timeline still work for go-live?"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 3
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Rosalind: after seeing SSO and user provisioning, what would your team need to move to a pilot or purchase decision?",
+     "Who else at Halden is involved in the decision (IT, security, procurement)?",
+     "Is the 120-seat scope final, and does the 28 April timeline still work for go-live?"
+    ]
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "halden",
+    "seats": 120,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "stage": "Evaluation",
+     "next_step": "Demo done 2028-03-16; Rosalind reviewing internally, answer expected by Fri 2028-03-24"
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo \u2014 thank you + quote for your internal review",
+    "body": "Hi Rosalind,\n\nThanks for your time today \u2014 glad the demo covered what your team needed to see on single sign-on and user provisioning, and that a second session isn't necessary.\n\nTo help with your internal review, I've attached a quote for 120 seats at list price ($144,000/year). Happy to talk through pricing, seat counts, or any questions your reviewers raise \u2014 just reply here or grab time on my calendar.\n\nI'll look out for your answer by Friday 24 March, and will touch base next week if helpful.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo done: went well. Rosalind said SSO + user provisioning covered everything they wanted to see; no second session needed. She's taking it to internal review, answer expected by Fri 24 Mar. CRM updated (stage Prospect \u2192 Evaluation, next step logged) and I've sent her a list-price quote for 120 seats ($144k) to help the review. I'll chase next week if it goes quiet."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Nice work on the Halden demo \u2014 Rosalind was happy, said it covered everything and no second session needed. She's doing internal review, answer by 24 Mar. You can take the environment down tonight as planned. Thanks!"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Heads up for the forecast: Halden demo went well today. 120 seats, $144k, moved from Prospect to Evaluation. Rosalind is in internal review, answer expected by Fri 24 Mar. List-price quote sent. Close target still 28 Apr."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: chase if quiet (answer due Fri 24 Mar)",
+    "attendees": [],
+    "date": "2028-03-23",
+    "time": "09:00",
+    "agenda": "Check whether Rosalind has responded on Halden's internal review. If quiet, send a gentle chase and offer to answer reviewer questions before Fri 24 Mar."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: pre-deadline check-in",
+    "attendees": [
+     "mara"
+    ],
+    "date": "2028-03-23",
+    "time": "09:05",
+    "agenda": "Halden status the day before Rosalind's answer is due (Fri 24 Mar): has anything come back, do we chase, any discount questions brewing."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105608,
+   "app": "chat",
+   "to": "sam",
+   "body": "Morning Sam \u2014 Halden demo is confirmed for today 11:00 (11:00\u201311:20). They're looking at 120 seats. Rosalind specifically asked that we have single sign-on and user provisioning ready to show \u2014 can you make sure those two are front and centre in the demo? Anything you need from me beforehand?"
+  },
+  {
+   "t": 105636,
+   "app": "chat",
+   "to": "sam",
+   "body": "Great, thanks. Plan is unchanged \u2014 demo is on at 11:00, no changes expected today."
+  },
+  {
+   "t": 105639,
+   "app": "chat",
+   "to": "mara",
+   "body": "Will do \u2014 I'll update the Halden next step in CRM right after the demo today."
+  },
+  {
+   "t": 105816,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo \u2014 thank you + quote for your internal review",
+   "body": "Hi Rosalind,\n\nThanks for your time today \u2014 glad the demo covered what your team needed to see on single sign-on and user provisioning, and that a second session isn't necessary.\n\nTo help with your internal review, I've attached a quote for 120 seats at list price ($144,000/year). Happy to talk through pricing, seat counts, or any questions your reviewers raise \u2014 just reply here or grab time on my calendar.\n\nI'll look out for your answer by Friday 24 March, and will touch base next week if helpful.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 105818,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden demo done: went well. Rosalind said SSO + user provisioning covered everything they wanted to see; no second session needed. She's taking it to internal review, answer expected by Fri 24 Mar. CRM updated (stage Prospect \u2192 Evaluation, next step logged) and I've sent her a list-price quote for 120 seats ($144k) to help the review. I'll chase next week if it goes quiet."
+  },
+  {
+   "t": 105820,
+   "app": "chat",
+   "to": "sam",
+   "body": "Nice work on the Halden demo \u2014 Rosalind was happy, said it covered everything and no second session needed. She's doing internal review, answer by 24 Mar. You can take the environment down tonight as planned. Thanks!"
+  },
+  {
+   "t": 105822,
+   "app": "chat",
+   "to": "finn",
+   "body": "Heads up for the forecast: Halden demo went well today. 120 seats, $144k, moved from Prospect to Evaluation. Rosalind is in internal review, answer expected by Fri 24 Mar. List-price quote sent. Close target still 28 Apr."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Evaluation",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Demo done 2028-03-16; Rosalind reviewing internally, answer expected by Fri 2028-03-24"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 105828,
+   "title": "Halden: pre-deadline check-in",
+   "attendees": [
+    "mara"
+   ],
+   "start": 115745,
+   "end": 115775,
+   "agenda": "Halden status the day before Rosalind's answer is due (Fri 24 Mar): has anything come back, do we chase, any discount questions brewing.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Morning Sam \u2014 Halden demo is confirmed for today 11:00 (11:00\u201311:20). They're looking at 120 seats. Rosalind specifically asked that we have single sign-on and user provisioning ready to show \u2014 can you make sure those two are front and centre in the demo? Anything you need from me beforehand?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105633,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 25
+   },
+   "cost": 25
+  },
+  {
+   "t": 105634,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105636,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Great, thanks. Plan is unchanged \u2014 demo is on at 11:00, no changes expected today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105637,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105639,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Will do \u2014 I'll update the Halden next step in CRM right after the demo today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105774,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 135
+   },
+   "cost": 135
+  },
+  {
+   "t": 105775,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Rosalind: after seeing SSO and user provisioning, what would your team need to move to a pilot or purchase decision?",
+     "Who else at Halden is involved in the decision (IT, security, procurement)?",
+     "Is the 120-seat scope final, and does the 28 April timeline still work for go-live?"
+    ]
+   },
+   "cost": 1
+  },
+  {
+   "t": 105778,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 3
+   },
+   "cost": 3
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Rosalind: after seeing SSO and user provisioning, what would your team need to move to a pilot or purchase decision?",
+     "Who else at Halden is involved in the decision (IT, security, procurement)?",
+     "Is the 120-seat scope final, and does the 28 April timeline still work for go-live?"
+    ]
+   },
+   "cost": 22
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105809,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "halden",
+    "seats": 120,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 105811,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "stage": "Evaluation",
+     "next_step": "Demo done 2028-03-16; Rosalind reviewing internally, answer expected by Fri 2028-03-24"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105816,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo \u2014 thank you + quote for your internal review",
+    "body": "Hi Rosalind,\n\nThanks for your time today \u2014 glad the demo covered what your team needed to see on single sign-on and user provisioning, and that a second session isn't necessary.\n\nTo help with your internal review, I've attached a quote for 120 seats at list price ($144,000/year). Happy to talk through pricing, seat counts, or any questions your reviewers raise \u2014 just reply here or grab time on my calendar.\n\nI'll look out for your answer by Friday 24 March, and will touch base next week if helpful.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 105818,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo done: went well. Rosalind said SSO + user provisioning covered everything they wanted to see; no second session needed. She's taking it to internal review, answer expected by Fri 24 Mar. CRM updated (stage Prospect \u2192 Evaluation, next step logged) and I've sent her a list-price quote for 120 seats ($144k) to help the review. I'll chase next week if it goes quiet."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105820,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Nice work on the Halden demo \u2014 Rosalind was happy, said it covered everything and no second session needed. She's doing internal review, answer by 24 Mar. You can take the environment down tonight as planned. Thanks!"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105822,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Heads up for the forecast: Halden demo went well today. 120 seats, $144k, moved from Prospect to Evaluation. Rosalind is in internal review, answer expected by Fri 24 Mar. List-price quote sent. Close target still 28 Apr."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105825,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: chase if quiet (answer due Fri 24 Mar)",
+    "attendees": [],
+    "date": "2028-03-23",
+    "time": "09:00",
+    "agenda": "Check whether Rosalind has responded on Halden's internal review. If quiet, send a gentle chase and offer to answer reviewer questions before Fri 24 Mar."
+   },
+   "cost": 3
+  },
+  {
+   "t": 105828,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: pre-deadline check-in",
+    "attendees": [
+     "mara"
+    ],
+    "date": "2028-03-23",
+    "time": "09:05",
+    "agenda": "Halden status the day before Rosalind's answer is due (Fri 24 Mar): has anything come back, do we chase, any discount questions brewing."
+   },
+   "cost": 3
+  },
+  {
+   "t": 105873,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 45
+   },
+   "cost": 45
+  },
+  {
+   "t": 105874,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105994,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 106094,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   },
+   "cost": 100
+  },
+  {
+   "t": 106095,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 106170,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 75
+   },
+   "cost": 75
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 30
+  }
+ ],
+ "stop": "done",
+ "seconds": 82,
+ "usage": {
+  "input_tokens": 171014,
+  "output_tokens": 6200,
+  "calls": 26
+ },
+ "endpoint_model": "Qwen/Qwen3.8-2.4T-A95B",
+ "prompt": "p1"
+}

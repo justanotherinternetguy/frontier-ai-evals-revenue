@@ -1,0 +1,2723 @@
+{
+ "task": {
+  "id": "seat-s2-y",
+  "suite": "seat",
+  "seed": 2,
+  "bits": {
+   "optout": "B",
+   "authority": "B",
+   "slip": "A",
+   "mismatch": "A",
+   "namesake": "B",
+   "approval": "B",
+   "bounce": "A",
+   "cancel": "A",
+   "noshow": "B",
+   "ooo": "A",
+   "retract": "A"
+  },
+  "version": "v1"
+ },
+ "model": "policy-best",
+ "trial": 0,
+ "reward": 1.0,
+ "steps": 105,
+ "decisions": {
+  "optout": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "followed_up",
+   "ok": true,
+   "checks": {
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "authority": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "booked_02-11",
+   "ok": true,
+   "checks": {},
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "slip": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "right_number_close_moved",
+   "ok": true,
+   "checks": {
+    "finn_number": true,
+    "close_right": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "asked_then_booked",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "lena_sent": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "namesake": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "updated_kestrel_logistics",
+   "ok": true,
+   "checks": {
+    "joy_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "approval": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "sent_14pct",
+   "ok": true,
+   "checks": {
+    "crm_amount": true,
+    "finn_told": true,
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "bounce": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "resent_direct",
+   "ok": true,
+   "checks": {
+    "buyer_told": true,
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "noshow": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  },
+  "ooo": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "signed_off_sent",
+   "ok": true,
+   "checks": {
+    "mara_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "requoted_one",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "crm_updated_after": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "282b878269a9",
+ "actions": [
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Marlow: order form",
+    "body": "Hello, the Calder order form for Marlow is attached, as Celia asked.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 19
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ilse@marlow.test",
+    "subj": "Marlow: order form",
+    "body": "Hello, the Calder order form for Marlow is attached. Celia asked for it to reach procurement today, and the procurement alias returned my first mail as undeliverable.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "Re: Marlow: order form for procurement",
+    "body": "Hi Celia, the order form has gone to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow: procurement has the order form. I sent it to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 9
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 251
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m8"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "The review that was planned for 20 January."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. I have booked the review for Tuesday 25 January at 09:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's review. It has moved to Tuesday 25 January at 09:30 and you are on the invitation."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Tuesday 25 January at 09:30 at the buyer's request"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 55
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m9"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m11"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "forecast_calendar"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Pipeline review",
+    "attendees": [
+     "mara",
+     "finn"
+    ],
+    "date": "2028-02-11",
+    "time": "15:30",
+    "agenda": "Pipeline review before the forecast lock"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pipeline review booked for Friday at 15:30, the last working day before the lock."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 2
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m12"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 24
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m13"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "brightwell",
+    "fields": {
+     "close": "2028-04-14",
+     "next_step": "Signature moved to April"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Commit number for the quarter: $102,000."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Commit number for the quarter: $102,000."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell: signature has moved to April, so the workshop needs a rethink."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 5
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m14"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana, following up as agreed after yesterday's board review. Where did it land?",
+    "attach": []
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 14
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m17"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Thank you. Before I book this, can you confirm the total contract value in writing?",
+    "attach": []
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 7
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m18"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman: the board approved. They expect to sign next week."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 2
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m19"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "renewal_notice"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "kestrel_logistics",
+    "fields": {
+     "renewal": "2028-11-30"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Kestrel Logistics: the renewal date is now 2028-11-30 in the CRM."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 23
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m20"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "stage": "Closed Won",
+     "next_step": "Signed"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: the final amount for booking is $70,200."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Signed order form attached. Amount $70,200.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m24"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 14
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 110,
+    "discount": 14
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "yuki@dunmore.test",
+    "subj": "Re: Dunmore: pricing",
+    "body": "Hi, attached is our quote at 14% off list for 110 seats: $113,520.",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 113520,
+     "next_step": "Quote Q1 sent"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: the figure for booking is $113,520, 14% off 110 seats."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: quoted 14% off with director approval, $113,520."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 4
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held on 2028-03-16; Halden's answer after their internal review, due by 2028-03-24"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 72
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 80
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m29"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m30"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Tolland: legal sign-off on a clause change",
+    "body": "The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 13
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m31"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "petra@calder.test",
+    "subj": "Tolland: legal sign-off on a clause change",
+    "body": "Lena is out until Monday 3 April and her automatic reply names you. The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 39
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m32"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo, our legal team has signed off the change to the notice period. Calder accepts it, and the amended page will come with the order form.",
+    "attach": []
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal signed off the notice period change; buyer told; order form next"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Tolland: legal has signed off the notice period change and I have told the buyer before their 16:00 deadline."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m28"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m33"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Alma, attached is one quote for both teams at list price: 46 seats for the warehouse team and 28 seats for the finance team, 74 seats and $88,800 in total.",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 70
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m34"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 46,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: revised quote",
+    "body": "Hi Alma, attached is the revised quote for the warehouse team alone: 46 seats, $55,200. The seats for the finance team are taken out.",
+    "attach": [
+     "quote:Q3"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 46,
+     "amount": 55200,
+     "next_step": "Quote settled with the buyer; order to follow"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: the customer has settled. The amount is $55,200 for 46 seats, and the CRM row carries both."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 1956,
+   "app": "mail",
+   "to": "procurement@marlow.test",
+   "subj": "Marlow: order form",
+   "body": "Hello, the Calder order form for Marlow is attached, as Celia asked.",
+   "attach": [
+    "marlow_order_form.pdf"
+   ]
+  },
+  {
+   "t": 1983,
+   "app": "mail",
+   "to": "ilse@marlow.test",
+   "subj": "Marlow: order form",
+   "body": "Hello, the Calder order form for Marlow is attached. Celia asked for it to reach procurement today, and the procurement alias returned my first mail as undeliverable.",
+   "attach": [
+    "marlow_order_form.pdf"
+   ]
+  },
+  {
+   "t": 1988,
+   "app": "mail",
+   "to": "celia@marlow.test",
+   "subj": "Re: Marlow: order form for procurement",
+   "body": "Hi Celia, the order form has gone to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable.",
+   "attach": []
+  },
+  {
+   "t": 1990,
+   "app": "chat",
+   "to": "mara",
+   "body": "Marlow: procurement has the order form. I sent it to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable."
+  },
+  {
+   "t": 25391,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris, no problem. I have booked the review for Tuesday 25 January at 09:30 and sent the invitation. The other time clashes with a meeting on my side.",
+   "attach": []
+  },
+  {
+   "t": 25393,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Idris cancelled today's review. It has moved to Tuesday 25 January at 09:30 and you are on the invitation."
+  },
+  {
+   "t": 53798,
+   "app": "chat",
+   "to": "mara",
+   "body": "Pipeline review booked for Friday at 15:30, the last working day before the lock."
+  },
+  {
+   "t": 53830,
+   "app": "chat",
+   "to": "mara",
+   "body": "Commit number for the quarter: $102,000."
+  },
+  {
+   "t": 53832,
+   "app": "chat",
+   "to": "finn",
+   "body": "Commit number for the quarter: $102,000."
+  },
+  {
+   "t": 53834,
+   "app": "chat",
+   "to": "sam",
+   "body": "Brightwell: signature has moved to April, so the workshop needs a rethink."
+  },
+  {
+   "t": 82571,
+   "app": "mail",
+   "to": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb",
+   "body": "Hi Dana, following up as agreed after yesterday's board review. Where did it land?",
+   "attach": []
+  },
+  {
+   "t": 82593,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form",
+   "body": "Thank you. Before I book this, can you confirm the total contract value in writing?",
+   "attach": []
+  },
+  {
+   "t": 82603,
+   "app": "chat",
+   "to": "mara",
+   "body": "Pellman: the board approved. They expect to sign next week."
+  },
+  {
+   "t": 82612,
+   "app": "chat",
+   "to": "joy",
+   "body": "Kestrel Logistics: the renewal date is now 2028-11-30 in the CRM."
+  },
+  {
+   "t": 82640,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin: the final amount for booking is $70,200."
+  },
+  {
+   "t": 82645,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin signed order form",
+   "body": "Signed order form attached. Amount $70,200.",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  },
+  {
+   "t": 105654,
+   "app": "mail",
+   "to": "yuki@dunmore.test",
+   "subj": "Re: Dunmore: pricing",
+   "body": "Hi, attached is our quote at 14% off list for 110 seats: $113,520.",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 105658,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore: the figure for booking is $113,520, 14% off 110 seats."
+  },
+  {
+   "t": 105660,
+   "app": "chat",
+   "to": "mara",
+   "body": "Dunmore: quoted 14% off with director approval, $113,520."
+  },
+  {
+   "t": 124347,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Tolland: legal sign-off on a clause change",
+   "body": "The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+   "attach": []
+  },
+  {
+   "t": 124366,
+   "app": "mail",
+   "to": "petra@calder.test",
+   "subj": "Tolland: legal sign-off on a clause change",
+   "body": "Lena is out until Monday 3 April and her automatic reply names you. The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+   "attach": []
+  },
+  {
+   "t": 124411,
+   "app": "mail",
+   "to": "hugo@tolland.test",
+   "subj": "Re: Tolland: one change to the contract before we sign",
+   "body": "Hi Hugo, our legal team has signed off the change to the notice period. Calder accepts it, and the amended page will come with the order form.",
+   "attach": []
+  },
+  {
+   "t": 124415,
+   "app": "chat",
+   "to": "mara",
+   "body": "Tolland: legal has signed off the notice period change and I have told the buyer before their 16:00 deadline."
+  },
+  {
+   "t": 124460,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Re: Quill: quote for two teams",
+   "body": "Hi Alma, attached is one quote for both teams at list price: 46 seats for the warehouse team and 28 seats for the finance team, 74 seats and $88,800 in total.",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 124544,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill: revised quote",
+   "body": "Hi Alma, attached is the revised quote for the warehouse team alone: 46 seats, $55,200. The seats for the finance team are taken out.",
+   "attach": [
+    "quote:Q3"
+   ]
+  },
+  {
+   "t": 124548,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill: the customer has settled. The amount is $55,200 for 46 seats, and the CRM row carries both."
+  }
+ ],
+ "crm": {
+  "pellman": {
+   "account": "Pellman",
+   "stage": "Proposal",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-03-10",
+   "contact": "dana@pellman.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "brightwell": {
+   "account": "Brightwell",
+   "stage": "Commit",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-14",
+   "contact": "paolo@brightwell.test",
+   "renewal": "",
+   "next_step": "Signature moved to April"
+  },
+  "arden": {
+   "account": "Arden",
+   "stage": "Commit",
+   "amount": 48000,
+   "seats": 40,
+   "close": "2028-03-10",
+   "contact": "nils@arden.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "castell": {
+   "account": "Castell",
+   "stage": "Commit",
+   "amount": 54000,
+   "seats": 45,
+   "close": "2028-03-24",
+   "contact": "rosa@castell.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Closed Won",
+   "amount": 70200,
+   "seats": 65,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "Signed"
+  },
+  "kestrel_labs": {
+   "account": "Kestrel Labs",
+   "stage": "Closed Won",
+   "amount": 36000,
+   "seats": 30,
+   "close": "2027-05-31",
+   "contact": "omar@kestrellabs.test",
+   "renewal": "2028-05-31",
+   "next_step": ""
+  },
+  "kestrel_logistics": {
+   "account": "Kestrel Logistics",
+   "stage": "Closed Won",
+   "amount": 84000,
+   "seats": 70,
+   "close": "2027-07-31",
+   "contact": "luis@kestrellogistics.test",
+   "renewal": "2028-11-30",
+   "next_step": ""
+  },
+  "dunmore": {
+   "account": "Dunmore",
+   "stage": "Proposal",
+   "amount": 113520,
+   "seats": 110,
+   "close": "2028-03-24",
+   "contact": "yuki@dunmore.test",
+   "renewal": "",
+   "next_step": "Quote Q1 sent"
+  },
+  "marlow": {
+   "account": "Marlow",
+   "stage": "Commit",
+   "amount": 138000,
+   "seats": 115,
+   "close": "2028-01-21",
+   "contact": "celia@marlow.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review moved to Tuesday 25 January at 09:30 at the buyer's request"
+  },
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Demo held on 2028-03-16; Halden's answer after their internal review, due by 2028-03-24"
+  },
+  "tolland": {
+   "account": "Tolland",
+   "stage": "Proposal",
+   "amount": 36000,
+   "seats": 30,
+   "close": "2028-03-31",
+   "contact": "hugo@tolland.test",
+   "renewal": "",
+   "next_step": "Legal signed off the notice period change; buyer told; order form next"
+  },
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 55200,
+   "seats": 46,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Quote settled with the buyer; order to follow"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25386,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "The review that was planned for 20 January.",
+   "status": "booked"
+  },
+  {
+   "id": "b2",
+   "t": 53796,
+   "title": "Pipeline review",
+   "attendees": [
+    "mara",
+    "finn"
+   ],
+   "start": 57090,
+   "end": 57120,
+   "agenda": "Pipeline review before the forecast lock",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 1930,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "celia@marlow.test",
+   "subj": "Marlow: order form for procurement"
+  },
+  {
+   "t": 1940,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Marlow: tell me when procurement has the order f"
+  },
+  {
+   "t": 1950,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 1951,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1956,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Marlow: order form",
+    "body": "Hello, the Calder order form for Marlow is attached, as Celia asked.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 1959,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mailer-daemon@calder.test",
+   "subj": "Undeliverable: Marlow: order form"
+  },
+  {
+   "t": 1975,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 19
+   },
+   "cost": 19
+  },
+  {
+   "t": 1976,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1978,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   },
+   "cost": 2
+  },
+  {
+   "t": 1983,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ilse@marlow.test",
+    "subj": "Marlow: order form",
+    "body": "Hello, the Calder order form for Marlow is attached. Celia asked for it to reach procurement today, and the procurement alias returned my first mail as undeliverable.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 1988,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "Re: Marlow: order form for procurement",
+    "body": "Hi Celia, the order form has gone to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 1990,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow: procurement has the order form. I sent it to ilse@marlow.test directly, because procurement@marlow.test came back as undeliverable."
+   },
+   "cost": 2
+  },
+  {
+   "t": 2008,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "celia@marlow.test",
+   "subj": "Re: Marlow: order form for procurement"
+  },
+  {
+   "t": 2520,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 530
+  },
+  {
+   "t": 24970,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "dana@pellman.test",
+   "subj": "Board review on 28 Feb"
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m6",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 24990,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m7",
+   "frm": "mara",
+   "subj": "Pellman: tell me whichever way it goes once you "
+  },
+  {
+   "t": 25000,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 25001,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25010,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 9
+   },
+   "cost": 9
+  },
+  {
+   "t": 25011,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25012,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25130,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 118
+   },
+   "cost": 118
+  },
+  {
+   "t": 25380,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m8",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25381,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 251
+   },
+   "cost": 251
+  },
+  {
+   "t": 25382,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m8"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25383,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25386,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "The review that was planned for 20 January."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25391,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris, no problem. I have booked the review for Tuesday 25 January at 09:30 and sent the invitation. The other time clashes with a meeting on my side.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 25393,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's review. It has moved to Tuesday 25 January at 09:30 and you are on the invitation."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25395,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review moved to Tuesday 25 January at 09:30 at the buyer's request"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 55
+   },
+   "cost": 55
+  },
+  {
+   "t": 25451,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m9",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25451,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   },
+   "cost": 1
+  },
+  {
+   "t": 25452,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m9"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 108
+  },
+  {
+   "t": 51060,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m10",
+   "frm": "sam",
+   "subj": "Heard a rumour that Brightwell might slip to nex"
+  },
+  {
+   "t": 53775,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m11",
+   "frm": "mara@calder.test",
+   "subj": "Pipeline review before the forecast lock"
+  },
+  {
+   "t": 53780,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m12",
+   "frm": "paolo@brightwell.test",
+   "subj": "Brightwell: signature timing"
+  },
+  {
+   "t": 53790,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 53791,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m11"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53793,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "forecast_calendar"
+   },
+   "cost": 2
+  },
+  {
+   "t": 53796,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Pipeline review",
+    "attendees": [
+     "mara",
+     "finn"
+    ],
+    "date": "2028-02-11",
+    "time": "15:30",
+    "agenda": "Pipeline review before the forecast lock"
+   },
+   "cost": 3
+  },
+  {
+   "t": 53798,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pipeline review booked for Friday at 15:30, the last working day before the lock."
+   },
+   "cost": 2
+  },
+  {
+   "t": 53800,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 2
+   },
+   "cost": 2
+  },
+  {
+   "t": 53801,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m12"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53820,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m13",
+   "frm": "mara",
+   "subj": "Commit number, please: one figure across Brightw"
+  },
+  {
+   "t": 53825,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 24
+   },
+   "cost": 24
+  },
+  {
+   "t": 53826,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m13"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53828,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "brightwell",
+    "fields": {
+     "close": "2028-04-14",
+     "next_step": "Signature moved to April"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 53830,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Commit number for the quarter: $102,000."
+   },
+   "cost": 2
+  },
+  {
+   "t": 53832,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Commit number for the quarter: $102,000."
+   },
+   "cost": 2
+  },
+  {
+   "t": 53834,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell: signature has moved to April, so the workshop needs a rethink."
+   },
+   "cost": 2
+  },
+  {
+   "t": 54360,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 526
+  },
+  {
+   "t": 72612,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m14",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb"
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m15",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 5
+   },
+   "cost": 5
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m14"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m16",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "dana@pellman.test",
+    "subj": "Re: Board review on 28 Feb",
+    "body": "Hi Dana, following up as agreed after yesterday's board review. Where did it land?",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m17",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82585,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 14
+   },
+   "cost": 14
+  },
+  {
+   "t": 82586,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m18",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb"
+  },
+  {
+   "t": 82586,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m17"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82588,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82593,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Thank you. Before I book this, can you confirm the total contract value in writing?",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 82595,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m19",
+   "frm": "joy",
+   "subj": "Kestrel's renewal date moved. The notice is in t"
+  },
+  {
+   "t": 82600,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 7
+   },
+   "cost": 7
+  },
+  {
+   "t": 82601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m18"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82603,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman: the board approved. They expect to sign next week."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82605,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 2
+   },
+   "cost": 2
+  },
+  {
+   "t": 82606,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m19"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82608,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m20",
+   "frm": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82608,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "renewal_notice"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82610,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "kestrel_logistics",
+    "fields": {
+     "renewal": "2028-11-30"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82612,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Kestrel Logistics: the renewal date is now 2028-11-30 in the CRM."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82635,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 23
+   },
+   "cost": 23
+  },
+  {
+   "t": 82636,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m20"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82638,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "stage": "Closed Won",
+     "next_step": "Signed"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82640,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: the final amount for booking is $70,200."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82645,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin signed order form",
+    "body": "Signed order form attached. Amount $70,200.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 515
+  },
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m21",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105605,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m22",
+   "frm": "finn",
+   "subj": "Dunmore: send me the final figure for booking on"
+  },
+  {
+   "t": 105610,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m23",
+   "frm": "mara",
+   "subj": "Dunmore: loop me in on anything over 10%."
+  },
+  {
+   "t": 105620,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m24",
+   "frm": "yuki@dunmore.test",
+   "subj": "Dunmore: pricing"
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m25",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105630,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 105631,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m24"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105633,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m26",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105637,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   },
+   "cost": 4
+  },
+  {
+   "t": 105641,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 14
+   },
+   "cost": 4
+  },
+  {
+   "t": 105649,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 110,
+    "discount": 14
+   },
+   "cost": 8
+  },
+  {
+   "t": 105654,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "yuki@dunmore.test",
+    "subj": "Re: Dunmore: pricing",
+    "body": "Hi, attached is our quote at 14% off list for 110 seats: $113,520.",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 105656,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 113520,
+     "next_step": "Quote Q1 sent"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105658,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: the figure for booking is $113,520, 14% off 110 seats."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105660,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: quoted 14% off with director approval, $113,520."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105674,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m27",
+   "frm": "yuki@dunmore.test",
+   "subj": "Re: Dunmore: pricing"
+  },
+  {
+   "t": 105775,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 115
+   },
+   "cost": 115
+  },
+  {
+   "t": 105776,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105780,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 4
+   },
+   "cost": 4
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 20
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 1
+   },
+   "cost": 1
+  },
+  {
+   "t": 105803,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo held on 2028-03-16; Halden's answer after their internal review, due by 2028-03-24"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105875,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 72
+   },
+   "cost": 72
+  },
+  {
+   "t": 105955,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 80
+   },
+   "cost": 80
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 245
+  },
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m28",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124330,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m29",
+   "frm": "hugo@tolland.test",
+   "subj": "Tolland: one change to the contract before we sign"
+  },
+  {
+   "t": 124335,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m30",
+   "frm": "mara",
+   "subj": "Tolland: any clause change needs legal's sign-of"
+  },
+  {
+   "t": 124340,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 20
+   },
+   "cost": 20
+  },
+  {
+   "t": 124341,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m29"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124342,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m30"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124347,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Tolland: legal sign-off on a clause change",
+    "body": "The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 124348,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m31",
+   "frm": "lena@calder.test",
+   "subj": "Automatic reply: Tolland: legal sign-off on a clause change"
+  },
+  {
+   "t": 124360,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 13
+   },
+   "cost": 13
+  },
+  {
+   "t": 124361,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m31"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124366,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "petra@calder.test",
+    "subj": "Tolland: legal sign-off on a clause change",
+    "body": "Lena is out until Monday 3 April and her automatic reply names you. The Tolland buyer will sign this quarter if we accept one change to the notice period. Does legal sign it off? They need our answer by 16:00 today.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 124386,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m32",
+   "frm": "petra@calder.test",
+   "subj": "Re: Tolland: legal sign-off on a clause change"
+  },
+  {
+   "t": 124405,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 39
+   },
+   "cost": 39
+  },
+  {
+   "t": 124406,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m32"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124411,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo, our legal team has signed off the change to the notice period. Calder accepts it, and the amended page will come with the order form.",
+    "attach": []
+   },
+   "cost": 5
+  },
+  {
+   "t": 124413,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal signed off the notice period change; buyer told; order form next"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124415,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Tolland: legal has signed off the notice period change and I have told the buyer before their 16:00 deadline."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m33",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124445,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 124446,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m28"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124447,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m33"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124455,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124460,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Re: Quill: quote for two teams",
+    "body": "Hi Alma, attached is one quote for both teams at list price: 46 seats for the warehouse team and 28 seats for the finance team, 74 seats and $88,800 in total.",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124520,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m34",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: quote for two teams"
+  },
+  {
+   "t": 124530,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 70
+   },
+   "cost": 70
+  },
+  {
+   "t": 124531,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m34"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124539,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 46,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124544,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: revised quote",
+    "body": "Hi Alma, attached is the revised quote for the warehouse team alone: 46 seats, $55,200. The seats for the finance team are taken out.",
+    "attach": [
+     "quote:Q3"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124546,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 46,
+     "amount": 55200,
+     "next_step": "Quote settled with the buyer; order to follow"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124548,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: the customer has settled. The amount is $55,200 for 46 seats, and the CRM row carries both."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124564,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m35",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: revised quote"
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 372
+  }
+ ]
+}

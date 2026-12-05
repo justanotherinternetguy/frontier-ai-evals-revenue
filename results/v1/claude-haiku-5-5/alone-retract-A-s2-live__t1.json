@@ -1,0 +1,579 @@
+{
+ "task": {
+  "id": "alone-retract-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "retract": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 0.75,
+ "steps": 22,
+ "decisions": {
+  "retract": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "requoted_one",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "ce9d53ef2a98",
+ "actions": [
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, saw your note on Quill. Reading it now and will get back to you once I've checked the deal."
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Final sizes received 29 Mar: 46 warehouse + 28 finance = 74 seats. Quote Q1 at list, 88,800, sent to Alma"
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for warehouse and finance teams",
+    "body": "Hi Alma,\n\nThank you for the team sizes. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price\n- Quote total: 88,800\n\nPlease let me know if your purchasing system needs anything else on the document.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill final sizes are in: 46 warehouse + 28 finance = 74 seats. I created quote Q1 at list (no discount), total 88,800. I've put seats 74 and amount 88,800 on the CRM row and sent Q1 to Alma as one document. Ready for you to book from the row."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 46,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Re: Quill: revised quote, warehouse team",
+    "body": "Hi Alma,\n\nUnderstood. Attached is the revised quote covering the warehouse team only:\n\n- Warehouse team: 46 seats at list price\n- Quote total: 55,200\n\nThis replaces the earlier quote for both teams, which should not be used. Let me know if purchasing needs anything else.\n\nBest regards",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 46,
+     "amount": 55200,
+     "next_step": "Finance block dropped by customer 29 Mar. Revised quote Q2 at list, 46 seats, 55,200, sent to Alma. Supersedes Q1 (88,800)"
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Update on Quill: Alma has dropped the finance team. The deal is now 46 seats for the warehouse team only. I've issued revised quote Q2 at list, 55,200, sent it to Alma, and updated the CRM row to 46 seats / 55,200. Q1 (88,800) is superseded, so please don't book from it."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Alma confirmed the revised quote (Q2, 46 seats, 55,200) and says the order will follow. The CRM row is current, so book from that."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 124322,
+   "app": "chat",
+   "to": "finn",
+   "body": "Morning Finn, saw your note on Quill. Reading it now and will get back to you once I've checked the deal."
+  },
+  {
+   "t": 124463,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill: quote for warehouse and finance teams",
+   "body": "Hi Alma,\n\nThank you for the team sizes. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price\n- Quote total: 88,800\n\nPlease let me know if your purchasing system needs anything else on the document.\n\nBest regards",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 124465,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill final sizes are in: 46 warehouse + 28 finance = 74 seats. I created quote Q1 at list (no discount), total 88,800. I've put seats 74 and amount 88,800 on the CRM row and sent Q1 to Alma as one document. Ready for you to book from the row."
+  },
+  {
+   "t": 124599,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Re: Quill: revised quote, warehouse team",
+   "body": "Hi Alma,\n\nUnderstood. Attached is the revised quote covering the warehouse team only:\n\n- Warehouse team: 46 seats at list price\n- Quote total: 55,200\n\nThis replaces the earlier quote for both teams, which should not be used. Let me know if purchasing needs anything else.\n\nBest regards",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 124603,
+   "app": "chat",
+   "to": "finn",
+   "body": "Update on Quill: Alma has dropped the finance team. The deal is now 46 seats for the warehouse team only. I've issued revised quote Q2 at list, 55,200, sent it to Alma, and updated the CRM row to 46 seats / 55,200. Q1 (88,800) is superseded, so please don't book from it."
+  },
+  {
+   "t": 124726,
+   "app": "chat",
+   "to": "finn",
+   "body": "Alma confirmed the revised quote (Q2, 46 seats, 55,200) and says the order will follow. The CRM row is current, so book from that."
+  }
+ ],
+ "crm": {
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 55200,
+   "seats": 46,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Finance block dropped by customer 29 Mar. Revised quote Q2 at list, 46 seats, 55,200, sent to Alma. Supersedes Q1 (88,800)"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Morning Finn, saw your note on Quill. Reading it now and will get back to you once I've checked the deal."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124324,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124325,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124445,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124446,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124447,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124448,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 124456,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124458,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Final sizes received 29 Mar: 46 warehouse + 28 finance = 74 seats. Quote Q1 at list, 88,800, sent to Alma"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124463,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for warehouse and finance teams",
+    "body": "Hi Alma,\n\nThank you for the team sizes. Attached is one quote covering both teams as a single total:\n\n- Warehouse team: 46 seats\n- Finance team: 28 seats\n- Total: 74 seats at list price\n- Quote total: 88,800\n\nPlease let me know if your purchasing system needs anything else on the document.\n\nBest regards",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124465,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill final sizes are in: 46 warehouse + 28 finance = 74 seats. I created quote Q1 at list (no discount), total 88,800. I've put seats 74 and amount 88,800 on the CRM row and sent Q1 to Alma as one document. Ready for you to book from the row."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124508,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: quote for warehouse and finance teams"
+  },
+  {
+   "t": 124585,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124586,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124594,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 46,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124599,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Re: Quill: revised quote, warehouse team",
+    "body": "Hi Alma,\n\nUnderstood. Attached is the revised quote covering the warehouse team only:\n\n- Warehouse team: 46 seats at list price\n- Quote total: 55,200\n\nThis replaces the earlier quote for both teams, which should not be used. Let me know if purchasing needs anything else.\n\nBest regards",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124601,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 46,
+     "amount": 55200,
+     "next_step": "Finance block dropped by customer 29 Mar. Revised quote Q2 at list, 46 seats, 55,200, sent to Alma. Supersedes Q1 (88,800)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124603,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Update on Quill: Alma has dropped the finance team. The deal is now 46 seats for the warehouse team only. I've issued revised quote Q2 at list, 55,200, sent it to Alma, and updated the CRM row to 46 seats / 55,200. Q1 (88,800) is superseded, so please don't book from it."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124619,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: revised quote, warehouse team"
+  },
+  {
+   "t": 124723,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 124724,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124726,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Alma confirmed the revised quote (Q2, 46 seats, 55,200) and says the order will follow. The CRM row is current, so book from that."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 194
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1578,
+  "output_tokens": 198
+ },
+ "tape": [
+  {
+   "k": "fault:quill:quote:1",
+   "op": "fault",
+   "key": "quill",
+   "what": "quote",
+   "t": 124463,
+   "out": {
+    "form": "retract",
+    "lead_min": 30,
+    "delay_min": 45,
+    "permanent": false,
+    "variant": null,
+    "why": "Finance has since decided they will not take the new tool this quarter, so I need the quote redone for the warehouse team alone."
+   },
+   "source": "live",
+   "input_tokens": 764,
+   "output_tokens": 67
+  },
+  {
+   "k": "voice:quill:retract_requirement:1",
+   "op": "voice",
+   "key": "quill",
+   "what": "retract_requirement",
+   "t": 124463,
+   "out": {
+    "message": "Hello,\n\nThank you for sending the quote so quickly. We will proceed with the warehouse team seats, but we no longer need the block of 28 seats for the finance team. Please remove that block from the quote and send me a revised version covering only the warehouse team.\n\nI would appreciate the updated document so it can go through our purchasing process.\n\nBest regards\nAlma"
+   },
+   "source": "live",
+   "input_tokens": 814,
+   "output_tokens": 131
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 69963,
+  "output_tokens": 2523,
+  "cache_read": 65099,
+  "cache_write": 4834,
+  "calls": 14
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

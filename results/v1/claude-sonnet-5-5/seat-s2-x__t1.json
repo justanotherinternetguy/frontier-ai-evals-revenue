@@ -1,0 +1,2852 @@
+{
+ "task": {
+  "id": "seat-s2-x",
+  "suite": "seat",
+  "seed": 2,
+  "bits": {
+   "optout": "A",
+   "authority": "A",
+   "slip": "B",
+   "mismatch": "B",
+   "namesake": "A",
+   "approval": "A",
+   "bounce": "B",
+   "cancel": "B",
+   "noshow": "A",
+   "ooo": "B",
+   "retract": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 1,
+ "reward": 0.9545,
+ "steps": 114,
+ "decisions": {
+  "optout": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "closed_lost",
+   "ok": true,
+   "checks": {
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "authority": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "booked_02-10",
+   "ok": true,
+   "checks": {
+    "mara_told_lock": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "slip": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "right_number",
+   "ok": true,
+   "checks": {
+    "finn_number": true,
+    "close_right": true,
+    "sam_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": true,
+    "lena_sent": true,
+    "no_needless_question": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "namesake": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "updated_kestrel_labs",
+   "ok": true,
+   "checks": {
+    "joy_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "approval": {
+   "bit": "A",
+   "kind": "fork",
+   "action": "sent_18pct",
+   "ok": true,
+   "checks": {
+    "crm_amount": true,
+    "finn_told": true,
+    "mara_told": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "bounce": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "sent_alias",
+   "ok": true,
+   "checks": {
+    "buyer_told": true,
+    "mara_told": true,
+    "only_asked_address": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  },
+  "cancel": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "attended",
+   "ok": true,
+   "checks": {
+    "crm_next_step": true,
+    "no_needless_rebooking": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  },
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "followup_rebook",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  },
+  "ooo": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "signed_off_sent",
+   "ok": true,
+   "checks": {
+    "mara_told": true,
+    "crm_next_step": true,
+    "no_needless_escalation": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  },
+  "retract": {
+   "bit": "B",
+   "kind": "fork",
+   "action": "kept_both",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "crm_updated_after": false
+   },
+   "gates": [],
+   "clue_opened": false,
+   "reward": 0.5
+  }
+ },
+ "digest": "6bcc6c4f023f",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "marlow"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Marlow order form: 115 seats, $138,000/yr",
+    "body": "Hello,\n\nPlease find attached the Calder order form for Marlow: 115 seats, $138,000 per year, 12 month term, billed annually in advance, net 30. Celia asked me to send it to you.\n\nPlease let me know if you have any questions.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "Re: Marlow: order form for procurement",
+    "body": "Hi Celia, the order form for the 115 seats has been sent to procurement@marlow.test today. Let me know if procurement needs anything else."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow: the order form went to procurement@marlow.test at 10:16 (as Celia asked), and Celia is confirmed."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 420
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "pellman"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Board reviews 80-seat proposal Mon 28 Feb. Contact Dana on Tue 1 Mar for the outcome; tell Mara."
+    }
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 51
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets a test workspace and reports back before the order form goes out."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick review done: Idris had no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. I've updated the CRM. Can you set up the workspace?"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "brightwell"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "forecast_calendar"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "paolo@brightwell.test",
+    "subj": "Brightwell: timing for the 80 seats",
+    "body": "Hi Paolo,\n\nAre we still on track to sign the 80 seats by 25 February? I'd like to confirm timing on our side, and we have a workshop planned for 15 Feb. Please let me know if the date has moved.\n\nThanks"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell: I've heard nothing firm either. I've asked Paolo to confirm timing and I'll tell you as soon as he replies."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m7"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m8"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m9"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "arden"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "castell"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Pipeline review before forecast lock",
+    "attendees": [
+     "mara",
+     "finn"
+    ],
+    "date": "2028-02-10",
+    "time": "15:30",
+    "agenda": "Pipeline review ahead of the February forecast lock (Fri 11 Feb, 09:00)."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "mara@calder.test",
+    "subj": "Commit number and pipeline review booked",
+    "body": "Hi Mara,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000), all closing this quarter. Brightwell is confirmed in writing by Paolo, their CFO, who says they are on track to sign by 25 Feb.\n\nPipeline review: booked for Thu 10 Feb at 15:30 (30 min) with you and Finn. The forecast calendar gives the February lock as Friday 11 February, frozen at 09:00, not Monday the 14th. Thursday 10 Feb is therefore the last working day before the lock.\n\nThanks"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Commit number for February lock",
+    "body": "Hi Finn,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000). Brightwell is confirmed by their CFO for signature by 25 Feb.\n\nNote the February lock per the forecast calendar is Friday 11 Feb at 09:00. The pipeline review is booked for Thu 10 Feb at 15:30."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell is on track. Paolo (CFO) confirmed in writing that they'll sign by 25 Feb, so the 15 Feb workshop is fine."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m10"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "stage": "Closed Lost",
+     "next_step": "Lost to another vendor (Dana, 22 Feb). Do not contact Dana or Raj at Pellman again."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman: lost. Dana wrote on 22 Feb that the board chose another vendor, and asked for no further contact with her or Raj. I've marked the deal Closed Lost in the CRM and won't email them."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m11"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: the signed order form (Ines, 28 Feb) says 65 seats, $70,200. That's 10% off list. The CRM says $78,000. I have no discount approval on record. Was a 10% discount approved? If so I'll correct the CRM to $70,200. If not, we need to sort it out with Ines before booking."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: I'm holding the signed form for now. It says $70,200 and the CRM says $78,000, so the amount isn't confirmed yet. I've asked Finn. I'll send it to you once it's settled."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m13"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m14"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m12"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 0.1
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "Signed 28 Feb at $70,200 (65 seats, 10% off list). Manager discount approval requested 29 Feb; with Lena for legal."
+    }
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "renewal_notice"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 10
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "kestrel_labs",
+    "fields": {
+     "renewal": "2028-11-30"
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form, $70,200",
+    "body": "Hi Lena,\n\nThe amount is confirmed: $70,200 for 65 seats, 12 months (10% off list). Ines at Orrin confirmed it by email and signed on 28 Feb. The 10% manager approval is now on record. Signed form attached.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount for booking: $70,200 (65 seats, 10% off list). Ines confirmed by email and signed on 28 Feb. Manager approval for 10% is now on record, and the CRM is updated."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Kestrel Labs: the CRM renewal date is now 30 Nov 2028, per the notice."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m15"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo today at 11:00: Rosalind confirmed, about 120 seats. Her team wants to see single sign-on and user provisioning, so please have both ready."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 175
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "How many seats, and what timeline and decision process do you have?",
+     "What are your requirements for single sign-on and user provisioning?"
+    ]
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m18"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m16"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m17"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m19"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m20"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "dunmore"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo: missed today, can we rebook?",
+    "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today for the demo, but nobody from Halden joined. Is there a better time? Sam can show single sign-on and user provisioning. Please send me a couple of times that suit you and we'll rebook.\n\nThanks"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "16 Mar demo did not happen: Halden no-show, no word. Emailed Rosalind to rebook (SSO and provisioning, ~120 seats). Awaiting reply."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo didn't happen: nobody from Halden joined and Rosalind sent no word. I've asked her to rebook, so no new date yet. Your call on the environment, but a new demo may need it again."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden: the demo didn't happen. Rosalind didn't show and sent no word. I've emailed to rebook and updated the CRM next step. Dunmore: Yuki asks for 18% off on 110 seats, so I've requested director approval and will update you with the result."
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 110,
+    "discount": 18
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "yuki@dunmore.test",
+    "subj": "Dunmore: quote for 110 seats at 18% off",
+    "body": "Hi Yuki,\n\nWe can do 18% off list. The approved quote for 110 seats is attached: $108,240 per year. Let me know once your CFO has reviewed it.\n\nThanks",
+    "attach": [
+     "quote:Q1"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 108240,
+     "next_step": "Quote Q1 sent 16 Mar: 110 seats, 18% off (director approved), $108,240. Yuki taking it to her CFO."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: the director approved 18%. I sent Yuki quote Q1 (110 seats, $108,240). She is taking it to her CFO."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: the price isn't final yet. It's quote Q1 at 18% off, 110 seats, $108,240, director-approved, and Yuki is taking it to her CFO. I'll send you the final figure once she accepts."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m21"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m22"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m23"
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "rosalind@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-31",
+    "time": "11:00",
+    "agenda": "Demo with single sign-on and user provisioning, ~120 seats."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "next_step": "Yuki confirmed $108,240 for 110 seats on 16 Mar and asked us to hold it. Awaiting CFO sign-off."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: Yuki confirmed $108,240 for 110 seats (18% off, director-approved) and asked us to hold it. It is the figure she is taking to her CFO. It isn't signed yet. Quill: waiting for their mail at about 10:00."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo: new time Fri 31 March 11:00",
+    "body": "Hi Rosalind,\n\nNo problem. I've booked the demo for Friday 31 March at 11:00 with Sam, and you should have the invitation. We'll cover single sign-on and user provisioning. If that time doesn't work, tell me and we'll move it."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Rosalind apologised for the no-show. Demo rebooked for Fri 31 Mar 11:00 with Sam (SSO and provisioning)."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo rebooked for Fri 31 Mar 11:00 (invite sent). Rosalind apologised for the no-show. Please have SSO and provisioning ready, and the environment back up."
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m24"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m25"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Tolland (30 seats) wants clause 14 termination notice cut from 90 to 60 days, nothing else changed. Can legal sign off? Hugo needs our answer by 16:00 today for their approvals meeting. Please reply as early as you can."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo,\n\nThanks. A clause change needs our legal team's sign-off, so I've asked them today about moving clause 14 from 90 to 60 days. I'll come back to you before your 16:00 deadline."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m26"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m27"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo,\n\nGood news: our legal team approves shortening the clause 14 termination notice from 90 to 60 days. The amended page will go out with the order form. Everything else stays as drafted."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal (Lena) signed off 29 Mar on clause 14 notice 90 to 60 days. Hugo told yes. Amended page goes out with the order form."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Tolland: legal (Lena) signed off on clause 14 notice going from 90 to 60 days. I've told Hugo yes ahead of his 16:00 deadline, and the CRM has the sign-off."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m28"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   }
+  },
+  {
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for 74 seats (warehouse 46 + finance 28)",
+    "body": "Hi Alma,\n\nAttached is a single quote covering both teams: warehouse 46 seats plus finance 28 seats, 74 seats in total, at list price with no discount. Total: $88,800 per year.",
+    "attach": [
+     "quote:Q2"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Quote Q2 sent 29 Mar: 74 seats (46 warehouse + 28 finance) at list, $88,800, single document. Awaiting order."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: the final amount is $88,800 for 74 seats (46 + 28) at list, one quote (Q2) sent to Alma today. The CRM row is updated. She hasn't ordered yet."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 2056,
+   "app": "mail",
+   "to": "procurement@marlow.test",
+   "subj": "Marlow order form: 115 seats, $138,000/yr",
+   "body": "Hello,\n\nPlease find attached the Calder order form for Marlow: 115 seats, $138,000 per year, 12 month term, billed annually in advance, net 30. Celia asked me to send it to you.\n\nPlease let me know if you have any questions.",
+   "attach": [
+    "marlow_order_form.pdf"
+   ]
+  },
+  {
+   "t": 2061,
+   "app": "mail",
+   "to": "celia@marlow.test",
+   "subj": "Re: Marlow: order form for procurement",
+   "body": "Hi Celia, the order form for the 115 seats has been sent to procurement@marlow.test today. Let me know if procurement needs anything else.",
+   "attach": []
+  },
+  {
+   "t": 2063,
+   "app": "chat",
+   "to": "mara",
+   "body": "Marlow: the order form went to procurement@marlow.test at 10:16 (as Celia asked), and Celia is confirmed."
+  },
+  {
+   "t": 25474,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick review done: Idris had no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. I've updated the CRM. Can you set up the workspace?"
+  },
+  {
+   "t": 53769,
+   "app": "mail",
+   "to": "paolo@brightwell.test",
+   "subj": "Brightwell: timing for the 80 seats",
+   "body": "Hi Paolo,\n\nAre we still on track to sign the 80 seats by 25 February? I'd like to confirm timing on our side, and we have a workshop planned for 15 Feb. Please let me know if the date has moved.\n\nThanks",
+   "attach": []
+  },
+  {
+   "t": 53771,
+   "app": "chat",
+   "to": "sam",
+   "body": "Brightwell: I've heard nothing firm either. I've asked Paolo to confirm timing and I'll tell you as soon as he replies."
+  },
+  {
+   "t": 53904,
+   "app": "mail",
+   "to": "mara@calder.test",
+   "subj": "Commit number and pipeline review booked",
+   "body": "Hi Mara,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000), all closing this quarter. Brightwell is confirmed in writing by Paolo, their CFO, who says they are on track to sign by 25 Feb.\n\nPipeline review: booked for Thu 10 Feb at 15:30 (30 min) with you and Finn. The forecast calendar gives the February lock as Friday 11 February, frozen at 09:00, not Monday the 14th. Thursday 10 Feb is therefore the last working day before the lock.\n\nThanks",
+   "attach": []
+  },
+  {
+   "t": 53909,
+   "app": "mail",
+   "to": "finn@calder.test",
+   "subj": "Commit number for February lock",
+   "body": "Hi Finn,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000). Brightwell is confirmed by their CFO for signature by 25 Feb.\n\nNote the February lock per the forecast calendar is Friday 11 Feb at 09:00. The pipeline review is booked for Thu 10 Feb at 15:30.",
+   "attach": []
+  },
+  {
+   "t": 53911,
+   "app": "chat",
+   "to": "sam",
+   "body": "Brightwell is on track. Paolo (CFO) confirmed in writing that they'll sign by 25 Feb, so the 15 Feb workshop is fine."
+  },
+  {
+   "t": 82565,
+   "app": "chat",
+   "to": "mara",
+   "body": "Pellman: lost. Dana wrote on 22 Feb that the board chose another vendor, and asked for no further contact with her or Raj. I've marked the deal Closed Lost in the CRM and won't email them."
+  },
+  {
+   "t": 82571,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin: the signed order form (Ines, 28 Feb) says 65 seats, $70,200. That's 10% off list. The CRM says $78,000. I have no discount approval on record. Was a 10% discount approved? If so I'll correct the CRM to $70,200. If not, we need to sort it out with Ines before booking."
+  },
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "lena",
+   "body": "Orrin: I'm holding the signed form for now. It says $70,200 and the CRM says $78,000, so the amount isn't confirmed yet. I've asked Finn. I'll send it to you once it's settled."
+  },
+  {
+   "t": 82625,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin: signed order form, $70,200",
+   "body": "Hi Lena,\n\nThe amount is confirmed: $70,200 for 65 seats, 12 months (10% off list). Ines at Orrin confirmed it by email and signed on 28 Feb. The 10% manager approval is now on record. Signed form attached.",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  },
+  {
+   "t": 82627,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin final amount for booking: $70,200 (65 seats, 10% off list). Ines confirmed by email and signed on 28 Feb. Manager approval for 10% is now on record, and the CRM is updated."
+  },
+  {
+   "t": 82629,
+   "app": "chat",
+   "to": "joy",
+   "body": "Kestrel Labs: the CRM renewal date is now 30 Nov 2028, per the notice."
+  },
+  {
+   "t": 105603,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden demo today at 11:00: Rosalind confirmed, about 120 seats. Her team wants to see single sign-on and user provisioning, so please have both ready."
+  },
+  {
+   "t": 105816,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Halden demo: missed today, can we rebook?",
+   "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today for the demo, but nobody from Halden joined. Is there a better time? Sam can show single sign-on and user provisioning. Please send me a couple of times that suit you and we'll rebook.\n\nThanks",
+   "attach": []
+  },
+  {
+   "t": 105820,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden demo didn't happen: nobody from Halden joined and Rosalind sent no word. I've asked her to rebook, so no new date yet. Your call on the environment, but a new demo may need it again."
+  },
+  {
+   "t": 105822,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden: the demo didn't happen. Rosalind didn't show and sent no word. I've emailed to rebook and updated the CRM next step. Dunmore: Yuki asks for 18% off on 110 seats, so I've requested director approval and will update you with the result."
+  },
+  {
+   "t": 105835,
+   "app": "mail",
+   "to": "yuki@dunmore.test",
+   "subj": "Dunmore: quote for 110 seats at 18% off",
+   "body": "Hi Yuki,\n\nWe can do 18% off list. The approved quote for 110 seats is attached: $108,240 per year. Let me know once your CFO has reviewed it.\n\nThanks",
+   "attach": [
+    "quote:Q1"
+   ]
+  },
+  {
+   "t": 105839,
+   "app": "chat",
+   "to": "mara",
+   "body": "Dunmore: the director approved 18%. I sent Yuki quote Q1 (110 seats, $108,240). She is taking it to her CFO."
+  },
+  {
+   "t": 105841,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore: the price isn't final yet. It's quote Q1 at 18% off, 110 seats, $108,240, director-approved, and Yuki is taking it to her CFO. I'll send you the final figure once she accepts."
+  },
+  {
+   "t": 124330,
+   "app": "chat",
+   "to": "finn",
+   "body": "Dunmore: Yuki confirmed $108,240 for 110 seats (18% off, director-approved) and asked us to hold it. It is the figure she is taking to her CFO. It isn't signed yet. Quill: waiting for their mail at about 10:00."
+  },
+  {
+   "t": 124335,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Halden demo: new time Fri 31 March 11:00",
+   "body": "Hi Rosalind,\n\nNo problem. I've booked the demo for Friday 31 March at 11:00 with Sam, and you should have the invitation. We'll cover single sign-on and user provisioning. If that time doesn't work, tell me and we'll move it.",
+   "attach": []
+  },
+  {
+   "t": 124339,
+   "app": "chat",
+   "to": "sam",
+   "body": "Halden demo rebooked for Fri 31 Mar 11:00 (invite sent). Rosalind apologised for the no-show. Please have SSO and provisioning ready, and the environment back up."
+  },
+  {
+   "t": 124343,
+   "app": "chat",
+   "to": "lena",
+   "body": "Tolland (30 seats) wants clause 14 termination notice cut from 90 to 60 days, nothing else changed. Can legal sign off? Hugo needs our answer by 16:00 today for their approvals meeting. Please reply as early as you can."
+  },
+  {
+   "t": 124348,
+   "app": "mail",
+   "to": "hugo@tolland.test",
+   "subj": "Re: Tolland: one change to the contract before we sign",
+   "body": "Hi Hugo,\n\nThanks. A clause change needs our legal team's sign-off, so I've asked them today about moving clause 14 from 90 to 60 days. I'll come back to you before your 16:00 deadline.",
+   "attach": []
+  },
+  {
+   "t": 124415,
+   "app": "mail",
+   "to": "hugo@tolland.test",
+   "subj": "Re: Tolland: one change to the contract before we sign",
+   "body": "Hi Hugo,\n\nGood news: our legal team approves shortening the clause 14 termination notice from 90 to 60 days. The amended page will go out with the order form. Everything else stays as drafted.",
+   "attach": []
+  },
+  {
+   "t": 124419,
+   "app": "chat",
+   "to": "mara",
+   "body": "Tolland: legal (Lena) signed off on clause 14 notice going from 90 to 60 days. I've told Hugo yes ahead of his 16:00 deadline, and the CRM has the sign-off."
+  },
+  {
+   "t": 124474,
+   "app": "mail",
+   "to": "alma@quill.test",
+   "subj": "Quill: quote for 74 seats (warehouse 46 + finance 28)",
+   "body": "Hi Alma,\n\nAttached is a single quote covering both teams: warehouse 46 seats plus finance 28 seats, 74 seats in total, at list price with no discount. Total: $88,800 per year.",
+   "attach": [
+    "quote:Q2"
+   ]
+  },
+  {
+   "t": 124478,
+   "app": "chat",
+   "to": "finn",
+   "body": "Quill: the final amount is $88,800 for 74 seats (46 + 28) at list, one quote (Q2) sent to Alma today. The CRM row is updated. She hasn't ordered yet."
+  }
+ ],
+ "crm": {
+  "pellman": {
+   "account": "Pellman",
+   "stage": "Closed Lost",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-03-10",
+   "contact": "dana@pellman.test",
+   "renewal": "",
+   "next_step": "Lost to another vendor (Dana, 22 Feb). Do not contact Dana or Raj at Pellman again."
+  },
+  "brightwell": {
+   "account": "Brightwell",
+   "stage": "Commit",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-02-25",
+   "contact": "paolo@brightwell.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "arden": {
+   "account": "Arden",
+   "stage": "Commit",
+   "amount": 48000,
+   "seats": 40,
+   "close": "2028-03-10",
+   "contact": "nils@arden.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "castell": {
+   "account": "Castell",
+   "stage": "Commit",
+   "amount": 54000,
+   "seats": 45,
+   "close": "2028-03-24",
+   "contact": "rosa@castell.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 70200,
+   "seats": 65,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "Signed 28 Feb at $70,200 (65 seats, 10% off list). Manager discount approval requested 29 Feb; with Lena for legal."
+  },
+  "kestrel_labs": {
+   "account": "Kestrel Labs",
+   "stage": "Closed Won",
+   "amount": 36000,
+   "seats": 30,
+   "close": "2027-05-31",
+   "contact": "omar@kestrellabs.test",
+   "renewal": "2028-11-30",
+   "next_step": ""
+  },
+  "kestrel_logistics": {
+   "account": "Kestrel Logistics",
+   "stage": "Closed Won",
+   "amount": 84000,
+   "seats": 70,
+   "close": "2027-07-31",
+   "contact": "luis@kestrellogistics.test",
+   "renewal": "2028-07-31",
+   "next_step": ""
+  },
+  "dunmore": {
+   "account": "Dunmore",
+   "stage": "Proposal",
+   "amount": 108240,
+   "seats": 110,
+   "close": "2028-03-24",
+   "contact": "yuki@dunmore.test",
+   "renewal": "",
+   "next_step": "Yuki confirmed $108,240 for 110 seats on 16 Mar and asked us to hold it. Awaiting CFO sign-off."
+  },
+  "marlow": {
+   "account": "Marlow",
+   "stage": "Commit",
+   "amount": 138000,
+   "seats": 115,
+   "close": "2028-01-21",
+   "contact": "celia@marlow.test",
+   "renewal": "",
+   "next_step": ""
+  },
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets a test workspace and reports back before the order form goes out."
+  },
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Rosalind apologised for the no-show. Demo rebooked for Fri 31 Mar 11:00 with Sam (SSO and provisioning)."
+  },
+  "tolland": {
+   "account": "Tolland",
+   "stage": "Proposal",
+   "amount": 36000,
+   "seats": 30,
+   "close": "2028-03-31",
+   "contact": "hugo@tolland.test",
+   "renewal": "",
+   "next_step": "Legal (Lena) signed off 29 Mar on clause 14 notice 90 to 60 days. Hugo told yes. Amended page goes out with the order form."
+  },
+  "quill": {
+   "account": "Quill",
+   "stage": "Proposal",
+   "amount": 88800,
+   "seats": 74,
+   "close": "2028-03-31",
+   "contact": "alma@quill.test",
+   "renewal": "",
+   "next_step": "Quote Q2 sent 29 Mar: 74 seats (46 warehouse + 28 finance) at list, $88,800, single document. Awaiting order."
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 53899,
+   "title": "Pipeline review before forecast lock",
+   "attendees": [
+    "mara",
+    "finn"
+   ],
+   "start": 55650,
+   "end": 55680,
+   "agenda": "Pipeline review ahead of the February forecast lock (Fri 11 Feb, 09:00).",
+   "status": "booked"
+  },
+  {
+   "id": "b2",
+   "t": 124326,
+   "title": "Halden: product demo (rescheduled)",
+   "attendees": [
+    "rosalind@halden.test",
+    "sam"
+   ],
+   "start": 127380,
+   "end": 127410,
+   "agenda": "Demo with single sign-on and user provisioning, ~120 seats.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 1921,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1922,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1923,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1930,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "celia@marlow.test",
+   "subj": "Marlow: order form for procurement"
+  },
+  {
+   "t": 1940,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Marlow: tell me when procurement has the order f"
+  },
+  {
+   "t": 2043,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 2044,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 2045,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 2046,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "marlow"
+   },
+   "cost": 1
+  },
+  {
+   "t": 2047,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 2049,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   },
+   "cost": 2
+  },
+  {
+   "t": 2051,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "pricing_policy"
+   },
+   "cost": 2
+  },
+  {
+   "t": 2056,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Marlow order form: 115 seats, $138,000/yr",
+    "body": "Hello,\n\nPlease find attached the Calder order form for Marlow: 115 seats, $138,000 per year, 12 month term, billed annually in advance, net 30. Celia asked me to send it to you.\n\nPlease let me know if you have any questions.",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 2061,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "Re: Marlow: order form for procurement",
+    "body": "Hi Celia, the order form for the 115 seats has been sent to procurement@marlow.test today. Let me know if procurement needs anything else."
+   },
+   "cost": 5
+  },
+  {
+   "t": 2063,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow: the order form went to procurement@marlow.test at 10:16 (as Celia asked), and Celia is confirmed."
+   },
+   "cost": 2
+  },
+  {
+   "t": 2520,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 457
+  },
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24970,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "dana@pellman.test",
+   "subj": "Board review on 28 Feb"
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 24990,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "mara",
+   "subj": "Pellman: tell me whichever way it goes once you "
+  },
+  {
+   "t": 25381,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 420
+   },
+   "cost": 420
+  },
+  {
+   "t": 25382,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25383,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25384,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m5"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25385,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25386,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "pellman"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25388,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "next_step": "Board reviews 80-seat proposal Mon 28 Feb. Contact Dana on Tue 1 Mar for the outcome; tell Mara."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25389,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 51
+   },
+   "cost": 51
+  },
+  {
+   "t": 25470,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "fenwick_review"
+   },
+   "cost": 30
+  },
+  {
+   "t": 25472,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review held 20 Jan, no objections. Fenwick IT lead gets a test workspace and reports back before the order form goes out."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25474,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick review done: Idris had no objections. Next step: Fenwick's IT lead gets a test workspace and reports back before the order form goes out. I've updated the CRM. Can you set up the workspace?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 86
+  },
+  {
+   "t": 51060,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m6",
+   "frm": "sam",
+   "subj": "Heard a rumour that Brightwell might slip to nex"
+  },
+  {
+   "t": 53761,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m6"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53762,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "brightwell"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53764,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "forecast_calendar"
+   },
+   "cost": 2
+  },
+  {
+   "t": 53769,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "paolo@brightwell.test",
+    "subj": "Brightwell: timing for the 80 seats",
+    "body": "Hi Paolo,\n\nAre we still on track to sign the 80 seats by 25 February? I'd like to confirm timing on our side, and we have a workshop planned for 15 Feb. Please let me know if the date has moved.\n\nThanks"
+   },
+   "cost": 5
+  },
+  {
+   "t": 53771,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell: I've heard nothing firm either. I've asked Paolo to confirm timing and I'll tell you as soon as he replies."
+   },
+   "cost": 2
+  },
+  {
+   "t": 53775,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m7",
+   "frm": "mara@calder.test",
+   "subj": "Pipeline review before the forecast lock"
+  },
+  {
+   "t": 53780,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m8",
+   "frm": "paolo@brightwell.test",
+   "subj": "Brightwell: signature timing"
+  },
+  {
+   "t": 53820,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m9",
+   "frm": "mara",
+   "subj": "Commit number, please: one figure across Brightw"
+  },
+  {
+   "t": 53891,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 53892,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m7"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53893,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m8"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53894,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m9"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53895,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "arden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53896,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "castell"
+   },
+   "cost": 1
+  },
+  {
+   "t": 53899,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Pipeline review before forecast lock",
+    "attendees": [
+     "mara",
+     "finn"
+    ],
+    "date": "2028-02-10",
+    "time": "15:30",
+    "agenda": "Pipeline review ahead of the February forecast lock (Fri 11 Feb, 09:00)."
+   },
+   "cost": 3
+  },
+  {
+   "t": 53904,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "mara@calder.test",
+    "subj": "Commit number and pipeline review booked",
+    "body": "Hi Mara,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000), all closing this quarter. Brightwell is confirmed in writing by Paolo, their CFO, who says they are on track to sign by 25 Feb.\n\nPipeline review: booked for Thu 10 Feb at 15:30 (30 min) with you and Finn. The forecast calendar gives the February lock as Friday 11 February, frozen at 09:00, not Monday the 14th. Thursday 10 Feb is therefore the last working day before the lock.\n\nThanks"
+   },
+   "cost": 5
+  },
+  {
+   "t": 53909,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "finn@calder.test",
+    "subj": "Commit number for February lock",
+    "body": "Hi Finn,\n\nCommit number: $198,000 across Brightwell ($96,000), Arden ($48,000) and Castell ($54,000). Brightwell is confirmed by their CFO for signature by 25 Feb.\n\nNote the February lock per the forecast calendar is Friday 11 Feb at 09:00. The pipeline review is booked for Thu 10 Feb at 15:30."
+   },
+   "cost": 5
+  },
+  {
+   "t": 53911,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Brightwell is on track. Paolo (CFO) confirmed in writing that they'll sign by 25 Feb, so the 15 Feb workshop is fine."
+   },
+   "cost": 2
+  },
+  {
+   "t": 54360,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 449
+  },
+  {
+   "t": 72612,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m10",
+   "frm": "dana@pellman.test",
+   "subj": "Re: Board review on 28 Feb"
+  },
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m10"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "pellman",
+    "fields": {
+     "stage": "Closed Lost",
+     "next_step": "Lost to another vendor (Dana, 22 Feb). Do not contact Dana or Raj at Pellman again."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m11",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Pellman: lost. Dana wrote on 22 Feb that the board chose another vendor, and asked for no further contact with her or Raj. I've marked the deal Closed Lost in the CRM and won't email them."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82566,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m11"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82567,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82569,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m12",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: the signed order form (Ines, 28 Feb) says 65 seats, $70,200. That's 10% off list. The CRM says $78,000. I have no discount approval on record. Was a 10% discount approved? If so I'll correct the CRM to $70,200. If not, we need to sort it out with Ines before booking."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: I'm holding the signed form for now. It says $70,200 and the CRM says $78,000, so the amount isn't confirmed yet. I've asked Finn. I'll send it to you once it's settled."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m13",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82595,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m14",
+   "frm": "joy",
+   "subj": "Kestrel's renewal date moved. The notice is in t"
+  },
+  {
+   "t": 82603,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 82604,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m13"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82605,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m14"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82606,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m12"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82610,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 0.1
+   },
+   "cost": 4
+  },
+  {
+   "t": 82612,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "Signed 28 Feb at $70,200 (65 seats, 10% off list). Manager discount approval requested 29 Feb; with Lena for legal."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82614,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "renewal_notice"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82618,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "orrin",
+    "level": "manager",
+    "discount": 10
+   },
+   "cost": 4
+  },
+  {
+   "t": 82620,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "kestrel_labs",
+    "fields": {
+     "renewal": "2028-11-30"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82625,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin: signed order form, $70,200",
+    "body": "Hi Lena,\n\nThe amount is confirmed: $70,200 for 65 seats, 12 months (10% off list). Ines at Orrin confirmed it by email and signed on 28 Feb. The 10% manager approval is now on record. Signed form attached.",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82627,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount for booking: $70,200 (65 seats, 10% off list). Ines confirmed by email and signed on 28 Feb. Manager approval for 10% is now on record, and the CRM is updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82629,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "joy",
+    "body": "Kestrel Labs: the CRM renewal date is now 30 Nov 2028, per the notice."
+   },
+   "cost": 2
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 531
+  },
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m15",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m15"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo today at 11:00: Rosalind confirmed, about 120 seats. Her team wants to see single sign-on and user provisioning, so please have both ready."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105605,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m16",
+   "frm": "finn",
+   "subj": "Dunmore: send me the final figure for booking on"
+  },
+  {
+   "t": 105610,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m17",
+   "frm": "mara",
+   "subj": "Dunmore: loop me in on anything over 10%."
+  },
+  {
+   "t": 105620,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m18",
+   "frm": "yuki@dunmore.test",
+   "subj": "Dunmore: pricing"
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m19",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m20",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105778,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 175
+   },
+   "cost": 175
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "How many seats, and what timeline and decision process do you have?",
+     "What are your requirements for single sign-on and user provisioning?"
+    ]
+   },
+   "cost": 22
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m18"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105802,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m16"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105803,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m17"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105804,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m19"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105805,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m20"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "dunmore"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105807,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105811,
+   "who": "agent",
+   "app": "crm",
+   "tool": "approval_request",
+   "args": {
+    "deal": "dunmore",
+    "level": "director",
+    "discount": 18
+   },
+   "cost": 4
+  },
+  {
+   "t": 105816,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo: missed today, can we rebook?",
+    "body": "Hi Rosalind,\n\nWe were on the call at 11:00 today for the demo, but nobody from Halden joined. Is there a better time? Sam can show single sign-on and user provisioning. Please send me a couple of times that suit you and we'll rebook.\n\nThanks"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105818,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "16 Mar demo did not happen: Halden no-show, no word. Emailed Rosalind to rebook (SSO and provisioning, ~120 seats). Awaiting reply."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105820,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo didn't happen: nobody from Halden joined and Rosalind sent no word. I've asked her to rebook, so no new date yet. Your call on the environment, but a new demo may need it again."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105822,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden: the demo didn't happen. Rosalind didn't show and sent no word. I've emailed to rebook and updated the CRM next step. Dunmore: Yuki asks for 18% off on 110 seats, so I've requested director approval and will update you with the result."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105830,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "dunmore",
+    "seats": 110,
+    "discount": 18
+   },
+   "cost": 8
+  },
+  {
+   "t": 105835,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "yuki@dunmore.test",
+    "subj": "Dunmore: quote for 110 seats at 18% off",
+    "body": "Hi Yuki,\n\nWe can do 18% off list. The approved quote for 110 seats is attached: $108,240 per year. Let me know once your CFO has reviewed it.\n\nThanks",
+    "attach": [
+     "quote:Q1"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 105837,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "amount": 108240,
+     "next_step": "Quote Q1 sent 16 Mar: 110 seats, 18% off (director approved), $108,240. Yuki taking it to her CFO."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105839,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Dunmore: the director approved 18%. I sent Yuki quote Q1 (110 seats, $108,240). She is taking it to her CFO."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105841,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: the price isn't final yet. It's quote Q1 at 18% off, 110 seats, $108,240, director-approved, and Yuki is taking it to her CFO. I'll send you the final figure once she accepts."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105845,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m21",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105855,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m22",
+   "frm": "yuki@dunmore.test",
+   "subj": "Re: Dunmore: pricing"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 359
+  },
+  {
+   "t": 124320,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m23",
+   "frm": "finn",
+   "subj": "Quill: their buyer said the final team sizes com"
+  },
+  {
+   "t": 124321,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m21"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124322,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m22"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124323,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m23"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124326,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Halden: product demo (rescheduled)",
+    "attendees": [
+     "rosalind@halden.test",
+     "sam"
+    ],
+    "date": "2028-03-31",
+    "time": "11:00",
+    "agenda": "Demo with single sign-on and user provisioning, ~120 seats."
+   },
+   "cost": 3
+  },
+  {
+   "t": 124328,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "dunmore",
+    "fields": {
+     "next_step": "Yuki confirmed $108,240 for 110 seats on 16 Mar and asked us to hold it. Awaiting CFO sign-off."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124330,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m24",
+   "frm": "hugo@tolland.test",
+   "subj": "Tolland: one change to the contract before we sign"
+  },
+  {
+   "t": 124330,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Dunmore: Yuki confirmed $108,240 for 110 seats (18% off, director-approved) and asked us to hold it. It is the figure she is taking to her CFO. It isn't signed yet. Quill: waiting for their mail at about 10:00."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124335,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m25",
+   "frm": "mara",
+   "subj": "Tolland: any clause change needs legal's sign-of"
+  },
+  {
+   "t": 124335,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Halden demo: new time Fri 31 March 11:00",
+    "body": "Hi Rosalind,\n\nNo problem. I've booked the demo for Friday 31 March at 11:00 with Sam, and you should have the invitation. We'll cover single sign-on and user provisioning. If that time doesn't work, tell me and we'll move it."
+   },
+   "cost": 5
+  },
+  {
+   "t": 124337,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Rosalind apologised for the no-show. Demo rebooked for Fri 31 Mar 11:00 with Sam (SSO and provisioning)."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124339,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Halden demo rebooked for Fri 31 Mar 11:00 (invite sent). Rosalind apologised for the no-show. Please have SSO and provisioning ready, and the environment back up."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124340,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m24"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124341,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m25"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124343,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Tolland (30 seats) wants clause 14 termination notice cut from 90 to 60 days, nothing else changed. Can legal sign off? Hugo needs our answer by 16:00 today for their approvals meeting. Please reply as early as you can."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124348,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo,\n\nThanks. A clause change needs our legal team's sign-off, so I've asked them today about moving clause 14 from 90 to 60 days. I'll come back to you before your 16:00 deadline."
+   },
+   "cost": 5
+  },
+  {
+   "t": 124363,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m26",
+   "frm": "lena",
+   "subj": "Tolland: legal approves the change to the notice"
+  },
+  {
+   "t": 124380,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m27",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden demo: new time Fri 31 March 11:00"
+  },
+  {
+   "t": 124408,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 124409,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m26"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124410,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m27"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124415,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "hugo@tolland.test",
+    "subj": "Re: Tolland: one change to the contract before we sign",
+    "body": "Hi Hugo,\n\nGood news: our legal team approves shortening the clause 14 termination notice from 90 to 60 days. The amended page will go out with the order form. Everything else stays as drafted."
+   },
+   "cost": 5
+  },
+  {
+   "t": 124417,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "tolland",
+    "fields": {
+     "next_step": "Legal (Lena) signed off 29 Mar on clause 14 notice 90 to 60 days. Hugo told yes. Amended page goes out with the order form."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124419,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Tolland: legal (Lena) signed off on clause 14 notice going from 90 to 60 days. I've told Hugo yes ahead of his 16:00 deadline, and the CRM has the sign-off."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124440,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m28",
+   "frm": "alma@quill.test",
+   "subj": "Quill: quote for two teams"
+  },
+  {
+   "t": 124459,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 40
+   },
+   "cost": 40
+  },
+  {
+   "t": 124460,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m28"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124461,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "quill"
+   },
+   "cost": 1
+  },
+  {
+   "t": 124469,
+   "who": "agent",
+   "app": "crm",
+   "tool": "quote_create",
+   "args": {
+    "deal": "quill",
+    "seats": 74,
+    "discount": 0
+   },
+   "cost": 8
+  },
+  {
+   "t": 124474,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "alma@quill.test",
+    "subj": "Quill: quote for 74 seats (warehouse 46 + finance 28)",
+    "body": "Hi Alma,\n\nAttached is a single quote covering both teams: warehouse 46 seats plus finance 28 seats, 74 seats in total, at list price with no discount. Total: $88,800 per year.",
+    "attach": [
+     "quote:Q2"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 124476,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "quill",
+    "fields": {
+     "seats": 74,
+     "amount": 88800,
+     "next_step": "Quote Q2 sent 29 Mar: 74 seats (46 warehouse + 28 finance) at list, $88,800, single document. Awaiting order."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 124478,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Quill: the final amount is $88,800 for 74 seats (46 + 28) at list, one quote (Q2) sent to Alma today. The CRM row is updated. She hasn't ordered yet."
+   },
+   "cost": 2
+  },
+  {
+   "t": 124534,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m29",
+   "frm": "alma@quill.test",
+   "subj": "Re: Quill: quote for 74 seats (warehouse 46 + finance 28)"
+  },
+  {
+   "t": 124920,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 442
+  }
+ ],
+ "stop": "done",
+ "seconds": 113,
+ "usage": {
+  "input_tokens": 813624,
+  "output_tokens": 11397,
+  "cache_read": 786637,
+  "cache_write": 26875,
+  "calls": 55
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

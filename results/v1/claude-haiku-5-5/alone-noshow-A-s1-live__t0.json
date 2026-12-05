@@ -1,0 +1,488 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s1-live",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 19,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mail_no_booking",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "b4f18041ac9d",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Quentin + you on the invite). He wants the admin console and seat reports shown, 80 seats. Can you lead the demo or confirm you're set? I'll check the CRM and get the seat-report material ready."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Could you confirm which seat reports your team needs for the 80-seat rollout, and the timing you have in mind for a decision?"
+    ]
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 2028-03-16 11:00 missed: Quentin (Halden) did not join and sent no word. Reschedule demo with Quentin; confirm 80-seat admin console and seat reports are the focus."
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nWe waited on the call today from 11:00 to 11:20 but did not manage to connect, so I wanted to check in. Could you let me know a time that suits you and your team to reschedule the demo? We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin didn't join the Halden demo today; we waited until 11:20. I've updated the CRM next step and emailed him asking for a new time. I'll let you know when he replies so you can keep the environment for a rescheduled demo."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nThank you for your note, and no problem at all. Could you pick one of these slots for the rescheduled demo (about 20 minutes)?\n\n- Tuesday 21 March at 10:00\n- Wednesday 22 March at 14:00\n- Thursday 23 March at 11:00\n\nOnce you confirm, I will send the calendar invitation. We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105608,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Quentin + you on the invite). He wants the admin console and seat reports shown, 80 seats. Can you lead the demo or confirm you're set? I'll check the CRM and get the seat-report material ready."
+  },
+  {
+   "t": 105807,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Quentin,\n\nWe waited on the call today from 11:00 to 11:20 but did not manage to connect, so I wanted to check in. Could you let me know a time that suits you and your team to reschedule the demo? We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105809,
+   "app": "chat",
+   "to": "sam",
+   "body": "Quentin didn't join the Halden demo today; we waited until 11:20. I've updated the CRM next step and emailed him asking for a new time. I'll let you know when he replies so you can keep the environment for a rescheduled demo."
+  },
+  {
+   "t": 105875,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Quentin,\n\nThank you for your note, and no problem at all. Could you pick one of these slots for the rescheduled demo (about 20 minutes)?\n\n- Tuesday 21 March at 10:00\n- Wednesday 22 March at 14:00\n- Thursday 23 March at 11:00\n\nOnce you confirm, I will send the calendar invitation. We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Demo 2028-03-16 11:00 missed: Quentin (Halden) did not join and sent no word. Reschedule demo with Quentin; confirm 80-seat admin console and seat reports are the focus."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is today 11:00-11:20 (Quentin + you on the invite). He wants the admin console and seat reports shown, 80 seats. Can you lead the demo or confirm you're set? I'll check the CRM and get the seat-report material ready."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105638,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 105639,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105640,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105790,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 150
+   },
+   "cost": 150
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo",
+    "questions": [
+     "Could you confirm which seat reports your team needs for the 80-seat rollout, and the timing you have in mind for a decision?"
+    ]
+   },
+   "cost": 10
+  },
+  {
+   "t": 105802,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 2028-03-16 11:00 missed: Quentin (Halden) did not join and sent no word. Reschedule demo with Quentin; confirm 80-seat admin console and seat reports are the focus."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105807,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nWe waited on the call today from 11:00 to 11:20 but did not manage to connect, so I wanted to check in. Could you let me know a time that suits you and your team to reschedule the demo? We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105809,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin didn't join the Halden demo today; we waited until 11:20. I've updated the CRM next step and emailed him asking for a new time. I'll let you know when he replies so you can keep the environment for a rescheduled demo."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105860,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105869,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 105870,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105875,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Quentin,\n\nThank you for your note, and no problem at all. Could you pick one of these slots for the rescheduled demo (about 20 minutes)?\n\n- Tuesday 21 March at 10:00\n- Wednesday 22 March at 14:00\n- Thursday 23 March at 11:00\n\nOnce you confirm, I will send the calendar invitation. We will have the admin console and the seat reports for the 80-seat rollout ready.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105935,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 325
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1467,
+  "output_tokens": 227
+ },
+ "tape": [
+  {
+   "k": "fault:halden:meeting:1",
+   "op": "fault",
+   "key": "halden",
+   "what": "meeting",
+   "t": 105800,
+   "out": {
+    "form": "noshow_apology",
+    "lead_min": 30,
+    "delay_min": 90,
+    "permanent": false,
+    "variant": null,
+    "why": "An urgent internal escalation landed on my calendar right before the demo, and I missed the call without giving the team a heads-up beforehand."
+   },
+   "source": "live",
+   "input_tokens": 810,
+   "output_tokens": 76
+  },
+  {
+   "k": "voice:halden:noshow_apology:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "noshow_apology",
+   "t": 105800,
+   "out": {
+    "message": "Dear colleague, I am sorry to say that I did not join the product demo planned for Thursday 16 March at 11:00. I apologise for missing it and for not letting you know in advance. I understand this may have caused inconvenience on your side, and I appreciate your flexibility. Could you please propose a new time that suits you? I will make sure to attend this time and will confirm promptly once I have seen your options. Thank you for your patience.\nQuentin"
+   },
+   "source": "live",
+   "input_tokens": 657,
+   "output_tokens": 151
+  }
+ ],
+ "stop": "done",
+ "seconds": 18,
+ "usage": {
+  "input_tokens": 55748,
+  "output_tokens": 1947,
+  "cache_read": 52348,
+  "cache_write": 3374,
+  "calls": 12
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

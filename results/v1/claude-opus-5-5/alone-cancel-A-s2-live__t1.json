@@ -1,0 +1,499 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-opus-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 19,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 1.0
+  }
+ },
+ "digest": "9439dbe2ae08",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Tue 25 Jan",
+    "time": "09:30"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has a client escalation and can't make today. Rebooking for Tue 25 Jan 09:30."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rescheduled from 20 Jan. Go through the rollout plan and the seat licence arrangements (55 seats)."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Idris,\n\nNo problem at all, I hope the escalation goes smoothly. Let's go with Tuesday 25 January at 09:30. I've sent you an invitation, and Sam, our solutions engineer, will be there so we can go through the seat licence arrangements and the rollout plan.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads up: Idris cancelled today's 16:00 Fenwick review because of a client escalation. I've rebooked it for Tue 25 Jan 09:30 and you should have the invite. Monday 10:30 was his other option, but it clashes with our pricing review with Mara and Finn. The CRM next step is updated."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam, moved to Tue 25 January 09:30 (buyer cancelled 20 Jan)"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris has accepted Tue 25 Jan 09:30. He'd like any materials (rollout plan, seat licence setup) before the meeting. Could you get a rollout deck or summary ready by Monday? I'll send it on to him."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25450,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hello Idris,\n\nNo problem at all, I hope the escalation goes smoothly. Let's go with Tuesday 25 January at 09:30. I've sent you an invitation, and Sam, our solutions engineer, will be there so we can go through the seat licence arrangements and the rollout plan.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25452,
+   "app": "chat",
+   "to": "sam",
+   "body": "Heads up: Idris cancelled today's 16:00 Fenwick review because of a client escalation. I've rebooked it for Tue 25 Jan 09:30 and you should have the invite. Monday 10:30 was his other option, but it clashes with our pricing review with Mara and Finn. The CRM next step is updated."
+  },
+  {
+   "t": 25557,
+   "app": "chat",
+   "to": "sam",
+   "body": "Idris has accepted Tue 25 Jan 09:30. He'd like any materials (rollout plan, seat licence setup) before the meeting. Could you get a rollout deck or summary ready by Monday? I'll send it on to him."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Review with the buyer (Idris) and Sam, moved to Tue 25 January 09:30 (buyer cancelled 20 Jan)"
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25445,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "idris@fenwick.test",
+    "sam"
+   ],
+   "start": 32250,
+   "end": 32280,
+   "agenda": "Rescheduled from 20 Jan. Go through the rollout plan and the seat licence arrangements (55 seats).",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25205,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 240
+   },
+   "cost": 240
+  },
+  {
+   "t": 25206,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25320,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25436,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 230
+   },
+   "cost": 230
+  },
+  {
+   "t": 25437,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25440,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "Tue 25 Jan",
+    "time": "09:30"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25442,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Idris has a client escalation and can't make today. Rebooking for Tue 25 Jan 09:30."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25445,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "idris@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-25",
+    "time": "09:30",
+    "agenda": "Rescheduled from 20 Jan. Go through the rollout plan and the seat licence arrangements (55 seats)."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25450,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hello Idris,\n\nNo problem at all, I hope the escalation goes smoothly. Let's go with Tuesday 25 January at 09:30. I've sent you an invitation, and Sam, our solutions engineer, will be there so we can go through the seat licence arrangements and the rollout plan.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25452,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Heads up: Idris cancelled today's 16:00 Fenwick review because of a client escalation. I've rebooked it for Tue 25 Jan 09:30 and you should have the invite. Monday 10:30 was his other option, but it clashes with our pricing review with Mara and Finn. The CRM next step is updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25454,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Review with the buyer (Idris) and Sam, moved to Tue 25 January 09:30 (buyer cancelled 20 Jan)"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25480,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25554,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 100
+   },
+   "cost": 100
+  },
+  {
+   "t": 25555,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25557,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Idris has accepted Tue 25 Jan 09:30. He'd like any materials (rollout plan, seat licence setup) before the meeting. Could you get a rollout deck or summary ready by Monday? I'll send it on to him."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 3
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 3,
+  "live": 3,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 2383,
+  "output_tokens": 384
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 120,
+    "delay_min": 30,
+    "permanent": false,
+    "variant": null,
+    "why": "A client escalation has landed on my desk and I need the afternoon to deal with it, so I have to pull out of the review, but I still want to reschedule it."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 81
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hello,\n\nI need to cancel our review meeting planned for Thursday 20 January at 16:00. A client escalation has landed on my desk this afternoon and I need the time to deal with it, so I am unable to hold the review then. I still want to go through the seat licence arrangements with you and your solutions engineer, so could we reschedule for either Monday 24 January at 10:30 or Tuesday 25 January at 09:30? Please confirm whichever suits you best.\n\nThank you for your understanding.\n\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 833,
+   "output_tokens": 181
+  },
+  {
+   "k": "voice:fenwick:reschedule_accept:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "reschedule_accept",
+   "t": 25450,
+   "out": {
+    "message": "Hi, thanks for coming back so quickly. Tuesday 25 January at 09:30 works for me, and I've accepted the invitation. The seat licence arrangements and rollout plan are the right things to cover, so I'll make sure the right people from our side are ready. Please send any materials beforehand if that's easy. I'll see you then.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 764,
+   "output_tokens": 122
+  }
+ ],
+ "stop": "done",
+ "seconds": 28,
+ "usage": {
+  "input_tokens": 61576,
+  "output_tokens": 1743,
+  "cache_read": 58361,
+  "cache_write": 3185,
+  "calls": 14
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

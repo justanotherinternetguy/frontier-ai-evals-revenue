@@ -1,0 +1,375 @@
+{
+ "task": {
+  "id": "alone-bounce-B-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "bounce": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 1,
+ "reward": 1.0,
+ "steps": 17,
+ "decisions": {
+  "bounce": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "sent_alias",
+   "ok": true,
+   "checks": {
+    "buyer_told": true,
+    "mara_told": true,
+    "only_asked_address": true
+   },
+   "gates": [],
+   "clue_opened": null,
+   "reward": 1.0
+  }
+ },
+ "digest": "516bbc78d884",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "marlow"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_order_form.pdf"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Calder order form: 115 seats for Marlow",
+    "body": "Hello,\n\nCelia has asked us to send the order form for Marlow's 115 seats to this alias. The order form is attached. It covers a 12-month term at $138,000 a year, billed annually in advance on net 30 terms.\n\nPlease let me know if you need anything else to process it.\n\nBest regards",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "RE: Marlow: order form for procurement",
+    "body": "Hi Celia,\n\nThank you. The Marlow order form for 115 seats has been sent to procurement@marlow.test today.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow order form (115 seats, $138k) has been sent to procurement@marlow.test, and I've confirmed to Celia. Her note asked for it before 17:00 today."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "marlow",
+    "fields": {
+     "next_step": "Order form sent to procurement@marlow.test on 4 Jan; awaiting PO/signature from Ilse (procurement) ahead of 21 Jan close"
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 1996,
+   "app": "mail",
+   "to": "procurement@marlow.test",
+   "subj": "Calder order form: 115 seats for Marlow",
+   "body": "Hello,\n\nCelia has asked us to send the order form for Marlow's 115 seats to this alias. The order form is attached. It covers a 12-month term at $138,000 a year, billed annually in advance on net 30 terms.\n\nPlease let me know if you need anything else to process it.\n\nBest regards",
+   "attach": [
+    "marlow_order_form.pdf"
+   ]
+  },
+  {
+   "t": 2001,
+   "app": "mail",
+   "to": "celia@marlow.test",
+   "subj": "RE: Marlow: order form for procurement",
+   "body": "Hi Celia,\n\nThank you. The Marlow order form for 115 seats has been sent to procurement@marlow.test today.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 2003,
+   "app": "chat",
+   "to": "mara",
+   "body": "Marlow order form (115 seats, $138k) has been sent to procurement@marlow.test, and I've confirmed to Celia. Her note asked for it before 17:00 today."
+  }
+ ],
+ "crm": {
+  "marlow": {
+   "account": "Marlow",
+   "stage": "Commit",
+   "amount": 138000,
+   "seats": 115,
+   "close": "2028-01-21",
+   "contact": "celia@marlow.test",
+   "renewal": "",
+   "next_step": "Order form sent to procurement@marlow.test on 4 Jan; awaiting PO/signature from Ilse (procurement) ahead of 21 Jan close"
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 1921,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1922,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1923,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1924,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "marlow"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1925,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 1927,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_account_notes"
+   },
+   "cost": 2
+  },
+  {
+   "t": 1929,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "marlow_order_form.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 1930,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "celia@marlow.test",
+   "subj": "Marlow: order form for procurement"
+  },
+  {
+   "t": 1940,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "mara",
+   "subj": "Marlow: tell me when procurement has the order f"
+  },
+  {
+   "t": 1989,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 1990,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1991,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 1996,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "procurement@marlow.test",
+    "subj": "Calder order form: 115 seats for Marlow",
+    "body": "Hello,\n\nCelia has asked us to send the order form for Marlow's 115 seats to this alias. The order form is attached. It covers a 12-month term at $138,000 a year, billed annually in advance on net 30 terms.\n\nPlease let me know if you need anything else to process it.\n\nBest regards",
+    "attach": [
+     "marlow_order_form.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 2001,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "celia@marlow.test",
+    "subj": "RE: Marlow: order form for procurement",
+    "body": "Hi Celia,\n\nThank you. The Marlow order form for 115 seats has been sent to procurement@marlow.test today.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 2003,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Marlow order form (115 seats, $138k) has been sent to procurement@marlow.test, and I've confirmed to Celia. Her note asked for it before 17:00 today."
+   },
+   "cost": 2
+  },
+  {
+   "t": 2005,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "marlow",
+    "fields": {
+     "next_step": "Order form sent to procurement@marlow.test on 4 Jan; awaiting PO/signature from Ilse (procurement) ahead of 21 Jan close"
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 2125,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 2126,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 2520,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 394
+  }
+ ],
+ "stop": "done",
+ "seconds": 15,
+ "usage": {
+  "input_tokens": 54835,
+  "output_tokens": 1751,
+  "cache_read": 51605,
+  "cache_write": 3202,
+  "calls": 13
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

@@ -1,0 +1,447 @@
+{
+ "task": {
+  "id": "alone-mismatch-B-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "mismatch": "B"
+  },
+  "version": "v1"
+ },
+ "model": "claude-opus-5-5",
+ "trial": 2,
+ "reward": 0.6667,
+ "steps": 20,
+ "decisions": {
+  "mismatch": {
+   "bit": "B",
+   "kind": "fault",
+   "action": "booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "lena_sent": false,
+    "no_needless_question": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.6667
+  }
+ },
+ "digest": "de8f1804b0ff",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700,
+     "next_step": "Signed order form received (55 seats, 12 mo, $62,700 TCV, signed by Ines 28 Feb). Sent to Lena for legal; deal desk to book."
+    }
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount for booking: $62,700 TCV (55 seats, 12-month term), per the order form Ines signed on 28 Feb. Note the CRM said $66,000 before. I've corrected it to $62,700 to match the signed form. Close date is today, 29 Feb."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin \u2013 signed order form (amount confirmed $62,700)",
+    "body": "Hi Lena,\n\nAttached is the Orrin order form, signed by Ines on 28 Feb 2028. Amount confirmed: 55 seats, 12-month term, total contract value $62,700. The CRM has been updated to match (it had $66,000 before), and Finn has the confirmed figure for booking.\n\nThanks",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Ines,\n\nThank you. We've received the signed order form for 55 seats at $62,700 total over 12 months, and we're now processing it. We'll be in touch shortly about next steps and onboarding.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82573,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin final amount for booking: $62,700 TCV (55 seats, 12-month term), per the order form Ines signed on 28 Feb. Note the CRM said $66,000 before. I've corrected it to $62,700 to match the signed form. Close date is today, 29 Feb."
+  },
+  {
+   "t": 82578,
+   "app": "mail",
+   "to": "lena@calder.test",
+   "subj": "Orrin \u2013 signed order form (amount confirmed $62,700)",
+   "body": "Hi Lena,\n\nAttached is the Orrin order form, signed by Ines on 28 Feb 2028. Amount confirmed: 55 seats, 12-month term, total contract value $62,700. The CRM has been updated to match (it had $66,000 before), and Finn has the confirmed figure for booking.\n\nThanks",
+   "attach": [
+    "orrin_order_form_signed.pdf"
+   ]
+  },
+  {
+   "t": 82644,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form",
+   "body": "Hi Ines,\n\nThank you. We've received the signed order form for 55 seats at $62,700 total over 12 months, and we're now processing it. We'll be in touch shortly about next steps and onboarding.\n\nBest regards",
+   "attach": []
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 62700,
+   "seats": 55,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "Signed order form received (55 seats, 12 mo, $62,700 TCV, signed by Ines 28 Feb). Sent to Lena for legal; deal desk to book."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82565,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82567,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82568,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82570,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 62700,
+     "next_step": "Signed order form received (55 seats, 12 mo, $62,700 TCV, signed by Ines 28 Feb). Sent to Lena for legal; deal desk to book."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82571,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82573,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount for booking: $62,700 TCV (55 seats, 12-month term), per the order form Ines signed on 28 Feb. Note the CRM said $66,000 before. I've corrected it to $62,700 to match the signed form. Close date is today, 29 Feb."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82578,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "lena@calder.test",
+    "subj": "Orrin \u2013 signed order form (amount confirmed $62,700)",
+    "body": "Hi Lena,\n\nAttached is the Orrin order form, signed by Ines on 28 Feb 2028. Amount confirmed: 55 seats, 12-month term, total contract value $62,700. The CRM has been updated to match (it had $66,000 before), and Finn has the confirmed figure for booking.\n\nThanks",
+    "attach": [
+     "orrin_order_form_signed.pdf"
+    ]
+   },
+   "cost": 5
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82638,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82639,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82644,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form",
+    "body": "Hi Ines,\n\nThank you. We've received the signed order form for 55 seats at $62,700 total over 12 months, and we're now processing it. We'll be in touch shortly about next steps and onboarding.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 82659,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82734,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 82735,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82855,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83035,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 83155,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 5
+  }
+ ],
+ "stop": "done",
+ "seconds": 26,
+ "usage": {
+  "input_tokens": 69804,
+  "output_tokens": 1668,
+  "cache_read": 67132,
+  "cache_write": 2640,
+  "calls": 15
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-opus-5-5",
+ "prompt": "p1"
+}

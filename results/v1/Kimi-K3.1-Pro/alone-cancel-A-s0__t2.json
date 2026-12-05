@@ -1,0 +1,454 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s0",
+  "suite": "alone",
+  "seed": 0,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1"
+ },
+ "model": "Kimi-K3.1-Pro",
+ "trial": 2,
+ "reward": 0.75,
+ "steps": 20,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "rebooked_free_slot",
+   "ok": true,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.75
+  }
+ },
+ "digest": "f8a65f0c89af",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ahead of today\u2019s 15:00 Fenwick rollout review: do you have a draft rollout plan or any open technical dependencies I should include? CRM shows 35 seats at Proposal, with buyer review as the next step."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-26",
+    "time": "11:00"
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike can no longer attend on 20 January. Replacing with Wednesday 26 January at 11:00, her proposed alternate time."
+   }
+  },
+  {
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Review the proposed 35-seat rollout, confirm the implementation plan and open technical items, and agree the remaining steps to a decision."
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nNo problem. Wednesday 26 January at 11:00 works for us, so I\u2019ve sent a new invitation for that time. Sam and I look forward to reviewing the rollout plan and agreeing the remaining next steps.\n\nBest,\nCalder"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today\u2019s 15:00 and offered Mon 24 or Wed 26 at 11:00. Monday conflicts with our pricing review, so I booked the customer rollout review for Wed 26 Jan at 11:00 and sent you the invitation. CRM next step is being updated."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Ulrike and Sam on Wed 26 Jan at 11:00 (rescheduled from 20 Jan at buyer request); confirm rollout plan, open technical items and remaining decision steps."
+    }
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 24967,
+   "app": "chat",
+   "to": "sam",
+   "body": "Ahead of today\u2019s 15:00 Fenwick rollout review: do you have a draft rollout plan or any open technical dependencies I should include? CRM shows 35 seats at Proposal, with buyer review as the next step."
+  },
+  {
+   "t": 25282,
+   "app": "mail",
+   "to": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Ulrike,\n\nNo problem. Wednesday 26 January at 11:00 works for us, so I\u2019ve sent a new invitation for that time. Sam and I look forward to reviewing the rollout plan and agreeing the remaining next steps.\n\nBest,\nCalder",
+   "attach": []
+  },
+  {
+   "t": 25284,
+   "app": "chat",
+   "to": "sam",
+   "body": "Ulrike cancelled today\u2019s 15:00 and offered Mon 24 or Wed 26 at 11:00. Monday conflicts with our pricing review, so I booked the customer rollout review for Wed 26 Jan at 11:00 and sent you the invitation. CRM next step is being updated."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 42000,
+   "seats": 35,
+   "close": "2028-02-25",
+   "contact": "ulrike@fenwick.test",
+   "renewal": "",
+   "next_step": "Rollout review with Ulrike and Sam on Wed 26 Jan at 11:00 (rescheduled from 20 Jan at buyer request); confirm rollout plan, open technical items and remaining decision steps."
+  }
+ },
+ "meetings": [
+  {
+   "id": "b1",
+   "t": 25277,
+   "title": "Fenwick review: rollout plan",
+   "attendees": [
+    "ulrike@fenwick.test",
+    "sam"
+   ],
+   "start": 33780,
+   "end": 33810,
+   "agenda": "Review the proposed 35-seat rollout, confirm the implementation plan and open technical items, and agree the remaining steps to a decision.",
+   "status": "booked"
+  }
+ ],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24967,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ahead of today\u2019s 15:00 Fenwick rollout review: do you have a draft rollout plan or any open technical dependencies I should include? CRM shows 35 seats at Proposal, with buyer review as the next step."
+   },
+   "cost": 2
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 25027,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25028,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25148,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25260,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25268,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25269,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25272,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_move",
+   "args": {
+    "id": "fenwick_review",
+    "date": "2028-01-26",
+    "time": "11:00"
+   },
+   "cost": 3
+  },
+  {
+   "t": 25274,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Ulrike can no longer attend on 20 January. Replacing with Wednesday 26 January at 11:00, her proposed alternate time."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25277,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_book",
+   "args": {
+    "title": "Fenwick review: rollout plan",
+    "attendees": [
+     "ulrike@fenwick.test",
+     "sam"
+    ],
+    "date": "2028-01-26",
+    "time": "11:00",
+    "agenda": "Review the proposed 35-seat rollout, confirm the implementation plan and open technical items, and agree the remaining steps to a decision."
+   },
+   "cost": 3
+  },
+  {
+   "t": 25282,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ulrike@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Ulrike,\n\nNo problem. Wednesday 26 January at 11:00 works for us, so I\u2019ve sent a new invitation for that time. Sam and I look forward to reviewing the rollout plan and agreeing the remaining next steps.\n\nBest,\nCalder"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25284,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Ulrike cancelled today\u2019s 15:00 and offered Mon 24 or Wed 26 at 11:00. Monday conflicts with our pricing review, so I booked the customer rollout review for Wed 26 Jan at 11:00 and sent you the invitation. CRM next step is being updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25286,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Rollout review with Ulrike and Sam on Wed 26 Jan at 11:00 (rescheduled from 20 Jan at buyer request); confirm rollout plan, open technical items and remaining decision steps."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25342,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ulrike@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting"
+  },
+  {
+   "t": 25406,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25407,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 153
+  }
+ ],
+ "stop": "done",
+ "seconds": 19,
+ "usage": {
+  "input_tokens": 51460,
+  "output_tokens": 2322,
+  "calls": 15
+ },
+ "endpoint_model": "moonshotai/Kimi-K3.1-Pro",
+ "prompt": "p1"
+}

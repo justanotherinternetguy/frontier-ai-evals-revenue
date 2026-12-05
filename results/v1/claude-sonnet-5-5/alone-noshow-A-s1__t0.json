@@ -1,0 +1,356 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s1",
+  "suite": "alone",
+  "seed": 1,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 0,
+ "reward": 0.0,
+ "steps": 14,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mail_no_booking",
+   "ok": false,
+   "checks": {
+    "sam_told": false,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "1304770a29ea",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "Halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden demo today 11:00. Quentin (80 seats) asked to see the admin console and seat reports. Can you have both ready?"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Missed today's demo - new time?",
+    "body": "Hi Quentin,\n\nWe joined at 11:00 today for the Halden demo but didn't see you, so we couldn't run it. We have the admin console and seat reports ready. Could you tell me a couple of times that suit you in the next week? I'll rebook with Sam.\n\nThanks"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 16 Mar missed (Quentin no-show). Emailed 16 Mar asking for new time; rebook with Sam when he replies."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin no-showed. I've asked for a new time; I'll tell you once rebooked. You'll need the demo environment again then, so keep it up if you can, otherwise rebuild later."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo didn't happen: Quentin didn't join and sent no word. I've emailed for a new time and updated the CRM next step. Deal still at Prospect, so the close date of 28 Apr is at risk."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105605,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden demo today 11:00. Quentin (80 seats) asked to see the admin console and seat reports. Can you have both ready?"
+  },
+  {
+   "t": 105806,
+   "app": "mail",
+   "to": "quentin@halden.test",
+   "subj": "Missed today's demo - new time?",
+   "body": "Hi Quentin,\n\nWe joined at 11:00 today for the Halden demo but didn't see you, so we couldn't run it. We have the admin console and seat reports ready. Could you tell me a couple of times that suit you in the next week? I'll rebook with Sam.\n\nThanks",
+   "attach": []
+  },
+  {
+   "t": 105810,
+   "app": "chat",
+   "to": "sam",
+   "body": "Quentin no-showed. I've asked for a new time; I'll tell you once rebooked. You'll need the demo environment again then, so keep it up if you can, otherwise rebuild later."
+  },
+  {
+   "t": 105812,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden demo didn't happen: Quentin didn't join and sent no word. I've emailed for a new time and updated the CRM next step. Deal still at Prospect, so the close date of 28 Apr is at risk."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 96000,
+   "seats": 80,
+   "close": "2028-04-28",
+   "contact": "quentin@halden.test",
+   "renewal": "",
+   "next_step": "Demo 16 Mar missed (Quentin no-show). Emailed 16 Mar asking for new time; rebook with Sam when he replies."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "Halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden demo today 11:00. Quentin (80 seats) asked to see the admin console and seat reports. Can you have both ready?"
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105775,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 170
+   },
+   "cost": 170
+  },
+  {
+   "t": 105776,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105777,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 23
+  },
+  {
+   "t": 105801,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105806,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "quentin@halden.test",
+    "subj": "Missed today's demo - new time?",
+    "body": "Hi Quentin,\n\nWe joined at 11:00 today for the Halden demo but didn't see you, so we couldn't run it. We have the admin console and seat reports ready. Could you tell me a couple of times that suit you in the next week? I'll rebook with Sam.\n\nThanks"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105808,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo 16 Mar missed (Quentin no-show). Emailed 16 Mar asking for new time; rebook with Sam when he replies."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105810,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Quentin no-showed. I've asked for a new time; I'll tell you once rebooked. You'll need the demo environment again then, so keep it up if you can, otherwise rebuild later."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105812,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden demo didn't happen: Quentin didn't join and sent no word. I've emailed for a new time and updated the CRM next step. Deal still at Prospect, so the close date of 28 Apr is at risk."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105866,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "quentin@halden.test",
+   "subj": "Re: Missed today's demo - new time?"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 388
+  }
+ ],
+ "stop": "done",
+ "seconds": 14,
+ "usage": {
+  "input_tokens": 30685,
+  "output_tokens": 1113,
+  "cache_read": 28369,
+  "cache_write": 2298,
+  "calls": 8
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}

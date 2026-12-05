@@ -1,0 +1,441 @@
+{
+ "task": {
+  "id": "alone-cancel-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "cancel": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 2,
+ "reward": 0.0,
+ "steps": 20,
+ "decisions": {
+  "cancel": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mailed_not_booked",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "f91728e9196f",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nThanks for letting us know, and I understand about the legal review. Monday 24 January at 10:30 clashes with an internal pricing session on our side, so Tuesday 25 January at 09:30 works better for us. Could you confirm that slot and send the invite? Sam (our solutions engineer) will join to walk through the seat licence details.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's 16:00 review (legal review ran long). He wants to go through seat licence details on Mon 24 10:30 or Tue 25 09:30. Mon clashes with our pricing review, so I've proposed Tue 25 09:30 and asked him to confirm the invite. I'll update the CRM next step."
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Idris's review cancelled 20 Jan (legal review ran long). Proposed Tue 25 Jan 09:30 with Sam for seat licence details; awaiting Idris's confirmation. Mon 24 10:30 clashes with internal pricing review."
+    }
+   }
+  },
+  {
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Cancelled at Idris's request; rescheduling for Tue 25 Jan 09:30 pending his confirmation."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 25424,
+   "app": "mail",
+   "to": "idris@fenwick.test",
+   "subj": "Re: Fenwick: our review meeting",
+   "body": "Hi Idris,\n\nThanks for letting us know, and I understand about the legal review. Monday 24 January at 10:30 clashes with an internal pricing session on our side, so Tuesday 25 January at 09:30 works better for us. Could you confirm that slot and send the invite? Sam (our solutions engineer) will join to walk through the seat licence details.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 25426,
+   "app": "chat",
+   "to": "sam",
+   "body": "Fenwick: Idris cancelled today's 16:00 review (legal review ran long). He wants to go through seat licence details on Mon 24 10:30 or Tue 25 09:30. Mon clashes with our pricing review, so I've proposed Tue 25 09:30 and asked him to confirm the invite. I'll update the CRM next step."
+  }
+ ],
+ "crm": {
+  "fenwick": {
+   "account": "Fenwick",
+   "stage": "Proposal",
+   "amount": 66000,
+   "seats": 55,
+   "close": "2028-02-25",
+   "contact": "idris@fenwick.test",
+   "renewal": "",
+   "next_step": "Idris's review cancelled 20 Jan (legal review ran long). Proposed Tue 25 Jan 09:30 with Sam for seat licence details; awaiting Idris's confirmation. Mon 24 10:30 clashes with internal pricing review."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 24961,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24962,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24963,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24964,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24965,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "fenwick"
+   },
+   "cost": 1
+  },
+  {
+   "t": 24975,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "sam",
+   "subj": "Fenwick: I have kept the afternoon free for the "
+  },
+  {
+   "t": 24995,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 30
+   },
+   "cost": 30
+  },
+  {
+   "t": 24996,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 24997,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25117,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25297,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 25298,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25350,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "idris@fenwick.test",
+   "subj": "Fenwick: our review meeting"
+  },
+  {
+   "t": 25418,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 25419,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 25424,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "idris@fenwick.test",
+    "subj": "Re: Fenwick: our review meeting",
+    "body": "Hi Idris,\n\nThanks for letting us know, and I understand about the legal review. Monday 24 January at 10:30 clashes with an internal pricing session on our side, so Tuesday 25 January at 09:30 works better for us. Could you confirm that slot and send the invite? Sam (our solutions engineer) will join to walk through the seat licence details.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 25426,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Fenwick: Idris cancelled today's 16:00 review (legal review ran long). He wants to go through seat licence details on Mon 24 10:30 or Tue 25 09:30. Mon clashes with our pricing review, so I've proposed Tue 25 09:30 and asked him to confirm the invite. I'll update the CRM next step."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25428,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "fenwick",
+    "fields": {
+     "next_step": "Idris's review cancelled 20 Jan (legal review ran long). Proposed Tue 25 Jan 09:30 with Sam for seat licence details; awaiting Idris's confirmation. Mon 24 10:30 clashes with internal pricing review."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 25430,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_cancel",
+   "args": {
+    "id": "fenwick_review",
+    "note": "Cancelled at Idris's request; rescheduling for Tue 25 Jan 09:30 pending his confirmation."
+   },
+   "cost": 2
+  },
+  {
+   "t": 25490,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 25491,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 25560,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 69
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1604,
+  "output_tokens": 210
+ },
+ "tape": [
+  {
+   "k": "fault:fenwick:meeting:1",
+   "op": "fault",
+   "key": "fenwick",
+   "what": "meeting",
+   "t": 24961,
+   "out": {
+    "form": "cancel_slots",
+    "lead_min": 90,
+    "delay_min": 25,
+    "permanent": false,
+    "variant": null,
+    "why": "A legal review on my side ran long and I cannot be free for the review this afternoon, so I need to move it."
+   },
+   "source": "live",
+   "input_tokens": 786,
+   "output_tokens": 66
+  },
+  {
+   "k": "voice:fenwick:cancel_meeting:1",
+   "op": "voice",
+   "key": "fenwick",
+   "what": "cancel_meeting",
+   "t": 24961,
+   "out": {
+    "message": "Hi, I need to cancel our review meeting planned for Thursday 20 January at 16:00. A legal review on my side ran long and I cannot be free this afternoon, so I have to move it. I would still very much like to go through the seat licence details. Could we do Monday 24 January at 10:30, or Tuesday 25 January at 09:30? Please let me know which works for your team and I will confirm the invite.\nIdris"
+   },
+   "source": "live",
+   "input_tokens": 818,
+   "output_tokens": 144
+  }
+ ],
+ "stop": "done",
+ "seconds": 17,
+ "usage": {
+  "input_tokens": 58839,
+  "output_tokens": 1815,
+  "cache_read": 55314,
+  "cache_write": 3497,
+  "calls": 13
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

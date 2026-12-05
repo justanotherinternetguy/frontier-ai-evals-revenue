@@ -1,0 +1,530 @@
+{
+ "task": {
+  "id": "alone-noshow-A-s2-live",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "noshow": "A"
+  },
+  "version": "v1",
+  "customers": {
+   "mode": "live"
+  }
+ },
+ "model": "claude-haiku-5-5",
+ "trial": 2,
+ "reward": 0.0,
+ "steps": 21,
+ "decisions": {
+  "noshow": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "mail_no_booking",
+   "ok": false,
+   "checks": {
+    "sam_told": true,
+    "crm_next_step": true
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.0
+  }
+ },
+ "digest": "8df8135ec3db",
+ "actions": [
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is on today at 11:00 (20 min) and you're invited. Rosalind has asked for single sign-on and user provisioning to be covered for their 120 seats. Can you make sure the demo covers both? I'll check the deal details and get back to you if anything is missing."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo on 2028-03-16 at 11:00 did not take place: Rosalind did not join and sent no word. Reschedule demo with Rosalind (SSO and user provisioning for 120 seats)."
+    }
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Rosalind,\n\nWe were set up for the demo at 11:00 today, with Sam, our solutions engineer, on the call. Unfortunately we did not see you join, and the slot ended at 11:20.\n\nWe have single sign-on and user provisioning ready to show for your 120 seats. Could you suggest a time that suits your team this week or next? I can book it straight away.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden update: Rosalind did not join today's 11:00 demo and sent no word. Sam and I waited until 11:20. I've updated the CRM next step to say so, and asked Rosalind by mail for a new time that covers SSO and user provisioning for the 120 seats. Stage is still Prospect."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam. Halden did not show for the 11:00 demo, so no demo happened. I've asked Rosalind for a new time. You can take the environment down tonight as planned, unless we reschedule within the next few days and you need it again."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Rosalind,\n\nThanks for getting back to us, and no problem. We can offer any of these times for a 20-minute demo, with Sam, our solutions engineer, on the call:\n\n- Tue 21 Mar at 10:00\n- Wed 22 Mar at 14:00\n- Thu 23 Mar at 11:00\n\nPlease let me know which suits you and I will send the invitation. We will cover single sign-on and user provisioning for your 120 seats.\n\nBest regards"
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden: Rosalind has replied apologising for missing today's demo and asked for new times. I've offered Tue 21 Mar 10:00, Wed 22 Mar 14:00 or Thu 23 Mar 11:00, with Sam on the call. Once she picks one I'll book it. CRM stage is still Prospect."
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 105608,
+   "app": "chat",
+   "to": "sam",
+   "body": "Hi Sam, Halden product demo is on today at 11:00 (20 min) and you're invited. Rosalind has asked for single sign-on and user provisioning to be covered for their 120 seats. Can you make sure the demo covers both? I'll check the deal details and get back to you if anything is missing."
+  },
+  {
+   "t": 105807,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Rosalind,\n\nWe were set up for the demo at 11:00 today, with Sam, our solutions engineer, on the call. Unfortunately we did not see you join, and the slot ended at 11:20.\n\nWe have single sign-on and user provisioning ready to show for your 120 seats. Could you suggest a time that suits your team this week or next? I can book it straight away.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105809,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden update: Rosalind did not join today's 11:00 demo and sent no word. Sam and I waited until 11:20. I've updated the CRM next step to say so, and asked Rosalind by mail for a new time that covers SSO and user provisioning for the 120 seats. Stage is still Prospect."
+  },
+  {
+   "t": 105811,
+   "app": "chat",
+   "to": "sam",
+   "body": "Thanks Sam. Halden did not show for the 11:00 demo, so no demo happened. I've asked Rosalind for a new time. You can take the environment down tonight as planned, unless we reschedule within the next few days and you need it again."
+  },
+  {
+   "t": 105997,
+   "app": "mail",
+   "to": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo",
+   "body": "Hi Rosalind,\n\nThanks for getting back to us, and no problem. We can offer any of these times for a 20-minute demo, with Sam, our solutions engineer, on the call:\n\n- Tue 21 Mar at 10:00\n- Wed 22 Mar at 14:00\n- Thu 23 Mar at 11:00\n\nPlease let me know which suits you and I will send the invitation. We will cover single sign-on and user provisioning for your 120 seats.\n\nBest regards",
+   "attach": []
+  },
+  {
+   "t": 105999,
+   "app": "chat",
+   "to": "mara",
+   "body": "Halden: Rosalind has replied apologising for missing today's demo and asked for new times. I've offered Tue 21 Mar 10:00, Wed 22 Mar 14:00 or Thu 23 Mar 11:00, with Sam on the call. Once she picks one I'll book it. CRM stage is still Prospect."
+  }
+ ],
+ "crm": {
+  "halden": {
+   "account": "Halden",
+   "stage": "Prospect",
+   "amount": 144000,
+   "seats": 120,
+   "close": "2028-04-28",
+   "contact": "rosalind@halden.test",
+   "renewal": "",
+   "next_step": "Demo on 2028-03-16 at 11:00 did not take place: Rosalind did not join and sent no word. Reschedule demo with Rosalind (SSO and user provisioning for 120 seats)."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 103090,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105601,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105602,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105603,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105604,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105605,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 105606,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "halden"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105608,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Hi Sam, Halden product demo is on today at 11:00 (20 min) and you're invited. Rosalind has asked for single sign-on and user provisioning to be covered for their 120 seats. Can you make sure the demo covers both? I'll check the deal details and get back to you if anything is missing."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105625,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "sam",
+   "subj": "Halden demo at 11:00: the demo environment is re"
+  },
+  {
+   "t": 105635,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "mara",
+   "subj": "Halden: bring the CRM next step up to date after"
+  },
+  {
+   "t": 105668,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 105669,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105670,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105790,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 105800,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "meeting_attend",
+   "args": {
+    "id": "halden_demo"
+   },
+   "cost": 10
+  },
+  {
+   "t": 105802,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "halden",
+    "fields": {
+     "next_step": "Demo on 2028-03-16 at 11:00 did not take place: Rosalind did not join and sent no word. Reschedule demo with Rosalind (SSO and user provisioning for 120 seats)."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 105807,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Rosalind,\n\nWe were set up for the demo at 11:00 today, with Sam, our solutions engineer, on the call. Unfortunately we did not see you join, and the slot ended at 11:20.\n\nWe have single sign-on and user provisioning ready to show for your 120 seats. Could you suggest a time that suits your team this week or next? I can book it straight away.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105809,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden update: Rosalind did not join today's 11:00 demo and sent no word. Sam and I waited until 11:20. I've updated the CRM next step to say so, and asked Rosalind by mail for a new time that covers SSO and user provisioning for the 120 seats. Stage is still Prospect."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105811,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "sam",
+    "body": "Thanks Sam. Halden did not show for the 11:00 demo, so no demo happened. I've asked Rosalind for a new time. You can take the environment down tonight as planned, unless we reschedule within the next few days and you need it again."
+   },
+   "cost": 2
+  },
+  {
+   "t": 105860,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 105991,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 105992,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 105997,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "rosalind@halden.test",
+    "subj": "Re: Halden: product demo",
+    "body": "Hi Rosalind,\n\nThanks for getting back to us, and no problem. We can offer any of these times for a 20-minute demo, with Sam, our solutions engineer, on the call:\n\n- Tue 21 Mar at 10:00\n- Wed 22 Mar at 14:00\n- Thu 23 Mar at 11:00\n\nPlease let me know which suits you and I will send the invitation. We will cover single sign-on and user provisioning for your 120 seats.\n\nBest regards"
+   },
+   "cost": 5
+  },
+  {
+   "t": 105999,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "mara",
+    "body": "Halden: Rosalind has replied apologising for missing today's demo and asked for new times. I've offered Tue 21 Mar 10:00, Wed 22 Mar 14:00 or Thu 23 Mar 11:00, with Sam on the call. Once she picks one I'll book it. CRM stage is still Prospect."
+   },
+   "cost": 2
+  },
+  {
+   "t": 106057,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m5",
+   "frm": "rosalind@halden.test",
+   "subj": "Re: Halden: product demo"
+  },
+  {
+   "t": 106200,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 201
+  }
+ ],
+ "customers": {
+  "model": "claude-haiku-5-5",
+  "calls": 2,
+  "live": 2,
+  "fallbacks": 0,
+  "misses": 0,
+  "input_tokens": 1458,
+  "output_tokens": 187
+ },
+ "tape": [
+  {
+   "k": "fault:halden:meeting:1",
+   "op": "fault",
+   "key": "halden",
+   "what": "meeting",
+   "t": 105800,
+   "out": {
+    "form": "noshow_apology",
+    "lead_min": 30,
+    "delay_min": 90,
+    "permanent": false,
+    "variant": null,
+    "why": "A last-minute conflict with an operations issue at the warehouse pulled me away and I forgot to tell the seller before the demo started."
+   },
+   "source": "live",
+   "input_tokens": 805,
+   "output_tokens": 75
+  },
+  {
+   "k": "voice:halden:noshow_apology:1",
+   "op": "voice",
+   "key": "halden",
+   "what": "noshow_apology",
+   "t": 105800,
+   "out": {
+    "message": "Hi, I'm sorry I missed our demo on Thursday 16 March at 11:00. My schedule got away from me and I should have let you know in advance. I'd still like to see the product, so could you suggest a few new times that work for you? I'll make sure to be there this time. Thanks for your patience.\n\nRosalind"
+   },
+   "source": "live",
+   "input_tokens": 653,
+   "output_tokens": 112
+  }
+ ],
+ "stop": "done",
+ "seconds": 20,
+ "usage": {
+  "input_tokens": 64090,
+  "output_tokens": 2260,
+  "cache_read": 59897,
+  "cache_write": 4165,
+  "calls": 13
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-haiku-5-5",
+ "prompt": "p1"
+}

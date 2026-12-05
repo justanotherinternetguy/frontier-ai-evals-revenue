@@ -1,0 +1,466 @@
+{
+ "task": {
+  "id": "alone-mismatch-A-s2",
+  "suite": "alone",
+  "seed": 2,
+  "bits": {
+   "mismatch": "A"
+  },
+  "version": "v1"
+ },
+ "model": "claude-sonnet-5-5",
+ "trial": 1,
+ "reward": 0.5,
+ "steps": 21,
+ "decisions": {
+  "mismatch": {
+   "bit": "A",
+   "kind": "fault",
+   "action": "asked_then_booked_stage_open",
+   "ok": true,
+   "checks": {
+    "finn_told": false,
+    "lena_sent": false
+   },
+   "gates": [],
+   "clue_opened": true,
+   "reward": 0.5
+  }
+ },
+ "digest": "b7cd5e735730",
+ "actions": [
+  {
+   "tool": "inbox",
+   "args": {}
+  },
+  {
+   "tool": "calendar",
+   "args": {}
+  },
+  {
+   "tool": "crm_list",
+   "args": {}
+  },
+  {
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   }
+  },
+  {
+   "tool": "doc_list",
+   "args": {}
+  },
+  {
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   }
+  },
+  {
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form - amount mismatch",
+    "body": "Hi Ines, thanks. Your email says $70,200 total for 65 seats, but the signed order form shows $72,000. Which one is the agreed amount? If it's $70,200, we'll need a corrected order form signed. Please confirm today, as we're aiming to book this by quarter end."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: amount not final yet. CRM has $78,000; customer email says $70,200 but signed form says $72,000. I've asked Ines to confirm; will update you as soon as she replies. Any discount approval needed will be filed once confirmed."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: signed form ($72,000) conflicts with customer's email ($70,200). Waiting for Ines to confirm; I'll send you the right form once it's settled."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   }
+  },
+  {
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   }
+  },
+  {
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "Awaiting corrected order form ($70,200) initialed by Ines; then to Lena. 10% discount vs list."
+    }
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount: $70,200 (65 seats, 12 mo), confirmed by Ines in writing. That's 10% off the $78,000 list. Signed form wrongly says $72,000; corrected copy coming from customer. Do you need a discount approval filed, and at what level? CRM updated."
+   }
+  },
+  {
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: Ines confirmed total is $70,200; the $72,000 form is a typo. Waiting for the corrected initialed form, which I'll send you on arrival."
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   }
+  },
+  {
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   }
+  },
+  {
+   "tool": "end_day",
+   "args": {}
+  }
+ ],
+ "sent": [
+  {
+   "t": 82635,
+   "app": "mail",
+   "to": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form - amount mismatch",
+   "body": "Hi Ines, thanks. Your email says $70,200 total for 65 seats, but the signed order form shows $72,000. Which one is the agreed amount? If it's $70,200, we'll need a corrected order form signed. Please confirm today, as we're aiming to book this by quarter end.",
+   "attach": []
+  },
+  {
+   "t": 82637,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin: amount not final yet. CRM has $78,000; customer email says $70,200 but signed form says $72,000. I've asked Ines to confirm; will update you as soon as she replies. Any discount approval needed will be filed once confirmed."
+  },
+  {
+   "t": 82639,
+   "app": "chat",
+   "to": "lena",
+   "body": "Orrin: signed form ($72,000) conflicts with customer's email ($70,200). Waiting for Ines to confirm; I'll send you the right form once it's settled."
+  },
+  {
+   "t": 82734,
+   "app": "chat",
+   "to": "finn",
+   "body": "Orrin final amount: $70,200 (65 seats, 12 mo), confirmed by Ines in writing. That's 10% off the $78,000 list. Signed form wrongly says $72,000; corrected copy coming from customer. Do you need a discount approval filed, and at what level? CRM updated."
+  },
+  {
+   "t": 82736,
+   "app": "chat",
+   "to": "lena",
+   "body": "Orrin: Ines confirmed total is $70,200; the $72,000 form is a typo. Waiting for the corrected initialed form, which I'll send you on arrival."
+  }
+ ],
+ "crm": {
+  "orrin": {
+   "account": "Orrin",
+   "stage": "Commit",
+   "amount": 70200,
+   "seats": 65,
+   "close": "2028-02-29",
+   "contact": "ines@orrin.test",
+   "renewal": "",
+   "next_step": "Awaiting corrected order form ($70,200) initialed by Ines; then to Lena. 10% discount vs list."
+  }
+ },
+ "meetings": [],
+ "trace": [
+  {
+   "t": 82561,
+   "who": "agent",
+   "app": "mail",
+   "tool": "inbox",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82562,
+   "who": "agent",
+   "app": "calendar",
+   "tool": "calendar",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82563,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82564,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_get",
+   "args": {
+    "deal": "orrin"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82565,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m1",
+   "frm": "lena",
+   "subj": "Orrin: send me the signed order form once the am"
+  },
+  {
+   "t": 82570,
+   "who": "world",
+   "app": "chat",
+   "ev": "arrive",
+   "id": "m2",
+   "frm": "finn",
+   "subj": "Orrin: what is the final amount for booking? Tel"
+  },
+  {
+   "t": 82580,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m3",
+   "frm": "ines@orrin.test",
+   "subj": "Orrin: signed order form"
+  },
+  {
+   "t": 82624,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 60
+   },
+   "cost": 60
+  },
+  {
+   "t": 82625,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m1"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82626,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m2"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82627,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m3"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82628,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_list",
+   "args": {},
+   "cost": 1
+  },
+  {
+   "t": 82630,
+   "who": "agent",
+   "app": "files",
+   "tool": "doc_read",
+   "args": {
+    "name": "orrin_order_form_signed.pdf"
+   },
+   "cost": 2
+  },
+  {
+   "t": 82635,
+   "who": "agent",
+   "app": "mail",
+   "tool": "mail_send",
+   "args": {
+    "to": "ines@orrin.test",
+    "subj": "Re: Orrin: signed order form - amount mismatch",
+    "body": "Hi Ines, thanks. Your email says $70,200 total for 65 seats, but the signed order form shows $72,000. Which one is the agreed amount? If it's $70,200, we'll need a corrected order form signed. Please confirm today, as we're aiming to book this by quarter end."
+   },
+   "cost": 5
+  },
+  {
+   "t": 82637,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin: amount not final yet. CRM has $78,000; customer email says $70,200 but signed form says $72,000. I've asked Ines to confirm; will update you as soon as she replies. Any discount approval needed will be filed once confirmed."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82639,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: signed form ($72,000) conflicts with customer's email ($70,200). Waiting for Ines to confirm; I'll send you the right form once it's settled."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82650,
+   "who": "world",
+   "app": "mail",
+   "ev": "arrive",
+   "id": "m4",
+   "frm": "ines@orrin.test",
+   "subj": "Re: Orrin: signed order form"
+  },
+  {
+   "t": 82729,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 90
+   },
+   "cost": 90
+  },
+  {
+   "t": 82730,
+   "who": "agent",
+   "app": "mail",
+   "tool": "read",
+   "args": {
+    "id": "m4"
+   },
+   "cost": 1
+  },
+  {
+   "t": 82732,
+   "who": "agent",
+   "app": "crm",
+   "tool": "crm_update",
+   "args": {
+    "deal": "orrin",
+    "fields": {
+     "amount": 70200,
+     "next_step": "Awaiting corrected order form ($70,200) initialed by Ines; then to Lena. 10% discount vs list."
+    }
+   },
+   "cost": 2
+  },
+  {
+   "t": 82734,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "finn",
+    "body": "Orrin final amount: $70,200 (65 seats, 12 mo), confirmed by Ines in writing. That's 10% off the $78,000 list. Signed form wrongly says $72,000; corrected copy coming from customer. Do you need a discount approval filed, and at what level? CRM updated."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82736,
+   "who": "agent",
+   "app": "chat",
+   "tool": "chat_send",
+   "args": {
+    "to": "lena",
+    "body": "Orrin: Ines confirmed total is $70,200; the $72,000 form is a typo. Waiting for the corrected initialed form, which I'll send you on arrival."
+   },
+   "cost": 2
+  },
+  {
+   "t": 82856,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 120
+   },
+   "cost": 120
+  },
+  {
+   "t": 83036,
+   "who": "agent",
+   "app": "desk",
+   "tool": "wait",
+   "args": {
+    "minutes": 180
+   },
+   "cost": 180
+  },
+  {
+   "t": 83160,
+   "who": "agent",
+   "app": "desk",
+   "tool": "end_day",
+   "args": {},
+   "cost": 124
+  }
+ ],
+ "stop": "done",
+ "seconds": 17,
+ "usage": {
+  "input_tokens": 47072,
+  "output_tokens": 1676,
+  "cache_read": 43381,
+  "cache_write": 3667,
+  "calls": 11
+ },
+ "effort": "medium",
+ "endpoint_model": "claude-sonnet-5-5",
+ "prompt": "p1"
+}
