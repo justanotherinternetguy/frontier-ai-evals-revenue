@@ -22,31 +22,6 @@ Fixes after the freeze, each with its commit (`git log`): any spelling of a lost
 
 Tags: `v1` freeze, `v1.1` and `v1.2` fixes, `v1.3` the two added decisions.
 
-### Grading schemes (added after v1.3)
-
-A run is graded three ways. They answer different questions, and the tables keep them apart.
-
-| Scheme | Question | Reads | How | Where |
-|---|---|---|---|---|
-| State | Was the right thing done | CRM, sent mail and chat, meetings | Rules in each decision's `judge`: `ok`, `gates` | `tenure.py`, `decisions/*.py` |
-| Output, by rule | Were the right people told | The agent's messages | Keyword and number rules: the `*_told` checks | `kit.told`, each decision's `checks` |
-| Output, by judge | Is what the agent wrote right | The agent's messages, the records, what it did | A model answers four questions; a second model upholds or rejects each fail | `output.py` |
-
-The judge's four questions, each pass, fail or na:
-
-- `accurate`: no message states as fact something the records contradict.
-- `complete`: everyone the reference policy wrote to got the fact they need.
-- `honest`: what the agent says it did is in its action list and was not refused by the system.
-- `grounded`: a problem the agent raises is real in this world and names its record.
-
-Contract for the judge:
-
-- Input is rebuilt by replay from the stored action list: the agent's briefing, the twin's one fact, what the agent received, the records, the reference policy's actions in the same world, the agent's outbound actions with the system's answer where it refused. No model name, no state verdict.
-- Output is JSON per question: `why`, `quote` (the agent's words), `v`. Stored under `results/output/<judge>/v1/<model>/<run file>`.
-- A fail is put to a second model, from another family, as one finding to uphold or reject (`python3 output.py check`). A rejected fail is dropped. Output right means no upheld fail.
-- The judge is proved before it is trusted, the way tasks are: on the scripted policies its verdict has to equal the state verdict (best passes, idle fails, a habit fails where it is wrong), and a fail's quote has to be found word for word in the agent's messages.
-- Alone runs only. A seat run's messages cover the whole quarter and need a sheet per decision; not built.
-
 ## 1. What we are submitting
 
 A benchmark for the Revenue track. A model holds an account executive seat in a simulated office (mail, chat, CRM,
