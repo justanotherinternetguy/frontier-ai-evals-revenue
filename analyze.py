@@ -21,7 +21,8 @@ from collections import Counter, defaultdict
 
 POLICIES = ["policy-best", "policy-habitA", "policy-habitB", "policy-idle"]
 SUITES = ["alone", "seat"]
-KEEP_STOPS = (None, "done", "step cap")
+# kept: every way a run can end that is the model's own doing. Left out and listed: runs the infrastructure cut short ("error: ...")
+KEEP_STOPS = (None, "done", "step cap", "refusal")
 REPS = 2000
 NAMES = [("disc", "paired discrimination"), ("fault", "fault cost"), ("prop", "propagation"),
          ("gate", "gate rate"), ("reward", "mean reward")]

@@ -38,7 +38,7 @@ def spec(env):
 
 
 def chat(model, messages, tools, tries=6):
-    """One completion. Returns (message, usage). Raises RuntimeError with a short reason when the endpoint will not answer."""
+    """One completion. Returns (message, usage, finish reason). Raises RuntimeError with a short reason when the endpoint will not answer."""
     body = json.dumps(dict(model=model.split(":", 1)[-1], messages=messages, tools=tools)).encode()
     req = urllib.request.Request(os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", data=body,
                                  headers={"Content-Type": "application/json",
@@ -47,7 +47,8 @@ def chat(model, messages, tools, tries=6):
     for n in range(tries):
         try:
             out = json.loads(urllib.request.urlopen(req, timeout=300).read())
-            return out["choices"][0]["message"], out.get("usage") or {}
+            c = out["choices"][0]
+            return c["message"], out.get("usage") or {}, c.get("finish_reason")
         except urllib.error.HTTPError as e:
             why = f"api error {e.code}: {e.read()[:200].decode(errors='replace')}"
             if e.code not in RETRY:
@@ -83,15 +84,18 @@ def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
 
     while not obs["done"] and len(actions) < max_steps:
         try:
-            m, u = chat(model, messages, tools)
+            m, u, why = chat(model, messages, tools)
         except RuntimeError as e:
-            stop = str(e)
+            stop = "error: " + str(e)          # infrastructure: analysis leaves the run out and a rerun replaces it
             break
         use["calls"] += 1
         use["input_tokens"] += u.get("prompt_tokens") or 0
         use["output_tokens"] += u.get("completion_tokens") or 0
-        messages.append(m)
         calls = m.get("tool_calls") or []
+        if not calls and (m.get("refusal") or why in ("content_filter", "refusal")):
+            stop = "refusal"                   # the model's own doing: scored on the actions taken so far, never rerun
+            break
+        messages.append(m)
         if not calls:
             quiet += 1
             if quiet >= 3:
@@ -129,7 +133,7 @@ def one(job):
     p = path(task, model, trial)
     if os.path.exists(p):
         old = json.load(open(p))
-        if old.get("stop") in ("done", "step cap"):
+        if old.get("stop") in ("done", "step cap", "refusal"):
             return job, old, True
     res = run(task, model, trial)
     tenure.save(res)
