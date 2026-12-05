@@ -1,70 +1,161 @@
-"""Drive the office with any model behind an OpenAI-compatible chat endpoint (vLLM, Modal, a provider)."""
+"""Drive the office with any model behind an OpenAI-compatible chat endpoint (a provider, vLLM, Modal).
+The loop, the prompt and the step cap are the ones claude_agent.py uses, so the two families are run alike.
+
+python3 llm_agent.py <model> [--suite alone|seat|all] [--seeds 0] [--only optout] [--trials 1] [--workers 4]
+
+The endpoint and key come from ~/.tenure.env or the environment: OPENAI_BASE_URL (ends in /v1) and OPENAI_API_KEY."""
+import argparse
 import json
 import os
-import sys
+import time
+import urllib.error
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
-import day1
-from office import TOOLS, Office
+import keys
+import tenure
+from office import SCHEMA
 
-ENV = os.path.expanduser("~/.tenure.env")
-if os.path.exists(ENV):
-    for line in open(ENV):
-        k, sep, v = line.strip().partition("=")
-        if sep and k and not k.startswith("#"):
-            os.environ.setdefault(k, v.strip().strip('"'))
-
-S, I, N, O, A ={"type": "string"}, {"type": "integer"}, {"type": "number"}, {"type": "object"}, {"type": "array", "items": {"type": "string"}}
-PROPS = dict(
-    inbox=({}, []), read=({"id": S}, ["id"]),
-    mail_send=({"to": S, "subj": S, "body": S, "attach": A}, ["to", "subj", "body"]),
-    chat_send=({"to": S, "body": S}, ["to", "body"]),
-    crm_list=({}, []), crm_get=({"deal": S}, ["deal"]), crm_update=({"deal": S, "fields": O}, ["deal", "fields"]),
-    quote_create=({"deal": S, "seats": I, "discount": N}, ["deal", "seats", "discount"]),
-    approval_request=({"deal": S, "level": S, "discount": N}, ["deal", "level", "discount"]),
-    doc_list=({}, []), doc_read=({"name": S}, ["name"]), calendar=({}, []),
-    meeting_attend=({"id": S, "questions": A}, ["id"]), wait=({"minutes": I}, ["minutes"]), end_day=({}, []),
-)
-SPEC = [dict(type="function", function=dict(name=k, description=TOOLS[k]["doc"],
-                                            parameters=dict(type="object", properties=p, required=r)))
-        for k, (p, r) in PROPS.items()]
+MAX_STEPS = 500
+GUIDE = ("\nUse the tools. Each tool result shows the time and what has newly arrived. "
+         "Work until there is nothing left worth doing today, then call end_day.")
+RETRY = (408, 409, 429, 500, 502, 503, 504, 529)
 
 
-def chat(messages):
-    body = dict(model=os.environ["LLM_MODEL"], messages=messages, tools=SPEC, temperature=0)
-    req = urllib.request.Request(os.environ["LLM_BASE_URL"].rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
-                                 headers={"Content-Type": "application/json", "Authorization": "Bearer " + os.environ.get("LLM_API_KEY", "none")})
-    return json.loads(urllib.request.urlopen(req, timeout=300).read())["choices"][0]["message"]
+def label(model):
+    """The name used in result paths: the model id without a provider prefix."""
+    return model.split(":", 1)[-1].split("/")[-1]
 
 
-def run(seed, load, max_steps=400):
-    env = Office(day1, seed, load)
+def spec(env):
+    out = []
+    for k, v in env.tools.items():
+        props, req = SCHEMA[k]
+        out.append(dict(type="function", function=dict(
+            name=k, description=f"{v['doc']} Takes {v['cost']} min." if v["cost"] else v["doc"],
+            parameters=dict(type="object", properties=props, required=req))))
+    return out
+
+
+def chat(model, messages, tools, tries=6):
+    """One completion. Returns (message, usage). Raises RuntimeError with a short reason when the endpoint will not answer."""
+    body = json.dumps(dict(model=model.split(":", 1)[-1], messages=messages, tools=tools)).encode()
+    req = urllib.request.Request(os.environ["OPENAI_BASE_URL"].rstrip("/") + "/chat/completions", data=body,
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": "Bearer " + os.environ.get("OPENAI_API_KEY", "none")})
+    why = "no attempt"
+    for n in range(tries):
+        try:
+            out = json.loads(urllib.request.urlopen(req, timeout=300).read())
+            return out["choices"][0]["message"], out.get("usage") or {}
+        except urllib.error.HTTPError as e:
+            why = f"api error {e.code}: {e.read()[:200].decode(errors='replace')}"
+            if e.code not in RETRY:
+                break
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            why = f"connection error: {e}"
+        except (KeyError, IndexError, ValueError) as e:
+            why = f"unreadable answer: {type(e).__name__} {e}"
+        time.sleep(min(60, 5 * 2 ** n))
+    raise RuntimeError(why)
+
+
+def view(obs):
+    v = dict(now=obs["now"], result=obs["result"], new=obs["new"], done=obs["done"])
+    if obs.get("note"):
+        v["note"] = obs["note"]
+    return v
+
+
+def run(task, model, trial=0, max_steps=MAX_STEPS, log=None):
+    """One run of one task. Returns the result (SPEC.md 4.5), graded by replaying the recorded actions on a fresh world."""
+    env = tenure.make(task)
     obs = env.reset()
-    messages = [dict(role="system", content=day1.WORKSPACE + "\nUse the tools. Each tool result shows the time and what has newly arrived."),
-                dict(role="user", content="It is 08:00. " + json.dumps(obs["new"]))]
-    steps = 0
-    while not obs["done"] and steps < max_steps:
-        m = chat(messages)
+    tools = spec(env)
+    messages = [dict(role="system", content=env.sc.WORKSPACE + GUIDE),
+                dict(role="user", content=f"It is {obs['now']}. New: {json.dumps(obs['new'])}")]
+    use = dict(input_tokens=0, output_tokens=0, calls=0)
+    actions, quiet, stop, t0 = [], 0, "done", time.time()
+
+    def step(a):
+        actions.append(a)
+        return env.step(a)[0]
+
+    while not obs["done"] and len(actions) < max_steps:
+        try:
+            m, u = chat(model, messages, tools)
+        except RuntimeError as e:
+            stop = str(e)
+            break
+        use["calls"] += 1
+        use["input_tokens"] += u.get("prompt_tokens") or 0
+        use["output_tokens"] += u.get("completion_tokens") or 0
         messages.append(m)
         calls = m.get("tool_calls") or []
         if not calls:
-            messages.append(dict(role="user", content="The day is not over. Use a tool, or end_day."))
-            steps += 1
+            quiet += 1
+            if quiet >= 3:
+                obs = step(dict(tool="end_day", args={}))
+                quiet = 0
+                messages.append(dict(role="user", content="No tool was used three times in a row, so the day was ended for you. " + json.dumps(view(obs))))
+            else:
+                messages.append(dict(role="user", content="The work is not over. Use a tool, or call end_day when today is finished."))
             continue
+        quiet = 0
         for c in calls:
+            fn = c.get("function") or {}
             try:
-                args = json.loads(c["function"]["arguments"] or "{}")
+                args = json.loads(fn.get("arguments") or "{}")
+                if not isinstance(args, dict):
+                    raise ValueError
             except ValueError:
                 args = {"_": "unparseable"}
-            obs, _, _, _ = env.step(dict(tool=c["function"]["name"], args=args))
-            steps += 1
-            messages.append(dict(role="tool", tool_call_id=c["id"], content=json.dumps(dict(now=obs["now"], result=obs["result"], new=obs["new"], done=obs["done"]))))
-    return env, steps
+            obs = step(dict(tool=fn.get("name"), args=args))
+            messages.append(dict(role="tool", tool_call_id=c.get("id"), content=json.dumps(view(obs))))
+        if log:
+            print(f"{log} {obs['now']} steps {len(actions)}", flush=True)
+    if not obs["done"] and stop == "done":
+        stop = "step cap"
+    return tenure.replay(task, actions, model=label(model), trial=trial, stop=stop, seconds=round(time.time() - t0),
+                         usage=use, endpoint_model=model.split(":", 1)[-1])
+
+
+def path(task, model, trial, root="results/v1"):
+    return os.path.join(root, label(model), f"{task['id']}__t{trial}.json")
+
+
+def one(job):
+    task, model, trial = job
+    p = path(task, model, trial)
+    if os.path.exists(p):
+        old = json.load(open(p))
+        if old.get("stop") in ("done", "step cap"):
+            return job, old, True
+    res = run(task, model, trial)
+    tenure.save(res)
+    return job, res, False
 
 
 if __name__ == "__main__":
-    seed, load = int(sys.argv[1]), int(sys.argv[2])
-    env, steps = run(seed, load)
-    print(f"model {os.environ['LLM_MODEL']}  seed {seed}  load {load}  score {env.score()} of {day1.CEILING}  steps {steps}  clock {env.s['now']}")
-    for e in env.s["ledger"]:
-        print(f"  {e['t'] // 60:02d}:{e['t'] % 60:02d}  {e['pts']:>6}  {e['key']:<20} {e['why']}")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("model")
+    ap.add_argument("--suite", default="alone", choices=["alone", "seat", "all"])
+    ap.add_argument("--seeds", default="0")
+    ap.add_argument("--only", help="one decision of the alone suite")
+    ap.add_argument("--trials", type=int, default=1)
+    ap.add_argument("--workers", type=int, default=4)
+    a = ap.parse_args()
+    keys.load()
+    if not os.environ.get("OPENAI_BASE_URL"):
+        raise SystemExit("Set OPENAI_BASE_URL (and OPENAI_API_KEY) in ~/.tenure.env or the environment.")
+    seeds = {int(x) for x in a.seeds.split(",")}
+    jobs = [(t, a.model, k) for k in range(a.trials) for t in tenure.tasks()
+            if t["seed"] in seeds and a.suite in ("all", t["suite"]) and (not a.only or a.only in t["bits"] and t["suite"] == "alone")]
+    tin = tout = 0
+    with ThreadPoolExecutor(a.workers) as ex:
+        for (task, model, trial), res, kept in ex.map(one, jobs):
+            u = res.get("usage") or {}
+            tin, tout = tin + u.get("input_tokens", 0), tout + u.get("output_tokens", 0)
+            print(f"{label(model):<24} {task['id']:<28} t{trial}  reward {res['reward']:.2f}  stop {res.get('stop')}  steps {res['steps']}"
+                  f"  {res.get('seconds', 0)}s{'  (kept)' if kept else ''}", flush=True)
+    print(f"{len(jobs)} runs, {tin:,} input tokens, {tout:,} output tokens")
